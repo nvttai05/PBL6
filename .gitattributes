@@ -1,0 +1,3 @@
+# Artifact manifests verify exact bytes, including JSON line endings.
+# Preserve the reviewed model even on Windows with core.autocrlf=true.
+models/rescnn64/** -text
