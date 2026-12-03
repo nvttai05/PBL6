@@ -11,6 +11,17 @@
 
 Nếu thấy thông tin mâu thuẫn, giữ yêu cầu mới và ghi chênh lệch trong báo cáo. Không tự chuyển sang thu độc lập/microSD hoặc tự chạy các pha liền nhau theo giờ.
 
+## Phạm vi product được duyệt ngày 02/12/2026
+
+- Hệ thu/web dev bên dưới giữ quy trình thủ công. Hệ sản phẩm User/Admin có entry point riêng trong `product/`; không ghi đè dev hoặc gọi vòng qua HTTP API dev.
+- Căn cứ sản phẩm: `docs/KE_HOACH_ROBONOSE_WEB_USER_ADMIN_V2.md`, `docs/RA_SOAT_PHAM_VI_ROBONOSE_WEB_V2.md` và prompt triển khai mới nhất. Prompt mới cho phép admin kết thúc phiên an toàn, dù không có nút Pause/Resume trong lượt đo.
+- Công nghệ product: FastAPI, React/TypeScript/Vite, SQLite/SQLAlchemy/Alembic, HTTP polling; một process/owner thiết bị. Python riêng `.venv-product`; không thay `.venv` dev/core ESP32.
+- Quy trình product sẽ tự gửi lệnh qua adapter sau ACK: BASELINE 60 s → WAIT_EXPOSURE 90 s (30+60, thu raw liên tục, van SAMPLE, PWM80) → EXPOSURE 120 s → RECOVERY 60 s → FINISH/name/NEXT nội bộ → finalized và DB commit. Đây là yêu cầu Stage 3, không đổi timer/phase owner của MCU.
+- Registration nhập person trước Start; query tên tùy chọn, trống tự đặt `sampleN_YYYY-MM-DD`, không có màn hình chờ tên bắt buộc. UUID/layout kỹ thuật vẫn giữ. Hủy là ABORT lượt, không đồng nghĩa tắt bơm; lỗi/thoát/kết thúc phiên vẫn OFF.
+- AI product chỉ chuẩn bị adapter và trạng thái, không tự chọn thuật toán/threshold/embedding hoặc sửa model. Raw và dữ liệu cũ không được sửa/xóa/di chuyển.
+- Yêu cầu mới nhất đã mở phạm vi **Stage 2–7 product**: triển khai phần mềm và kiểm thử simulation/emulation/MOCK, không mở COM, nạp firmware, bật tải hay đo vật lý. Stage 1 là mốc nền tảng; các chức năng thu hiện tại dùng adapter core thật, dữ liệu thử được tách khỏi hardware.
+- Báo cáo từng Stage00–07 và tổng hợp ở `docs/PRODUCT_FINAL_IMPLEMENTATION_REPORT.md`; chạy theo `docs/PRODUCT_RUN.md`, tích hợp AI theo `docs/PRODUCT_AI_INTEGRATION.md`, chuẩn bị hardware theo `docs/PRODUCT_HARDWARE_PREPARATION.md`. Đã kiểm phần mềm simulation/emulation/MOCK; chưa nghiệm thu hardware/model thật.
+
 ## Yêu cầu đích đã chốt
 
 - ESP32-S3 trực tiếp đọc cảm biến, điều khiển bơm/van và thời gian pha. Laptop Windows luôn kết nối USB, ghi dữ liệu và hiện số đo/biểu đồ/quality.
@@ -61,7 +72,7 @@ không đổi nội dung file dữ liệu cũ. Không dùng tên folder để th
 - Giữ source Pi/test S3 làm tài liệu tham chiếu, không sửa dữ liệu thu cũ. Source S3 test trước gán TGS ở A2; đích mới ở A0.
 - Không khẳng định build/test/hardware passed nếu chưa có lệnh và kết quả thật. Tách kiểm thử mock khỏi đo thực tế.
 
-## Giai đoạn hiện tại
+## Mốc triển khai hệ thu dev (tài liệu tham chiếu)
 
 Giai đoạn `firmware_usb_serial_device`: thực hiện `stage03_input/PROMPT_03_FIRMWARE_USB.md`. Giữ demo và suite bước 02; dùng `python_exe`/Arduino CLI trong `configs/paths.local.json`. Source S3 chỉ đọc tại `stage03_input/reference_s3/RoboNose_ControlTest_v2_1`. Triển khai firmware dataset riêng, SerialDevice, protocol, mock tests và compile; xuất `runtime/STAGE03_REPORT.md`.
 

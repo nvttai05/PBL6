@@ -1,0 +1,63 @@
+{
+  "phase": "before",
+  "issues": [],
+  "measurements": [
+    {
+      "id": "6472a41f-004c-4196-84c9-9aca9b1dcb13",
+      "owner_id": "524c4c5c-8137-4280-8f57-217bd34ee056",
+      "person_id": "5d461786-b07e-4aca-b240-947983362548",
+      "session_id": "c65b1a76-8b8b-405a-92ab-b002f25d9386",
+      "trial_uuid": "b7b15157-a7f0-48fd-bd97-13fbbb06112c",
+      "purpose": "ENROLLMENT",
+      "status": "COMPLETED",
+      "draft_name": "Mẫu đăng ký · Minh Anh",
+      "auto_name": "sample1_2026-12-02",
+      "idempotency_key": "ef63b165-a78c-4ca3-b9f4-247cbbb79162",
+      "config": {
+        "baseline_s": 4,
+        "wait_prepare_s": 2,
+        "wait_stabilize_s": 2,
+        "exposure_s": 4,
+        "recovery_s": 4,
+        "collection_protocol_version": "product_auto_60_90_120_60.v1",
+        "mode": "simulation",
+        "simulation_speed": 2
+      },
+      "error": null,
+      "cancel_requested": false,
+      "created_at": 1796214626,
+      "ended_at": 1796214634,
+      "sample_id": "c70dcb44-c620-4d96-ae07-bce1ac2b8c98",
+      "device": null
+    },
+    {
+      "id": "cbe175e7-7e8f-4e3b-93b4-2980c62d7f12",
+      "owner_id": "524c4c5c-8137-4280-8f57-217bd34ee056",
+      "person_id": null,
+      "session_id": "c65b1a76-8b8b-405a-92ab-b002f25d9386",
+      "trial_uuid": "dc5e609e-23b3-4c4f-91fb-f27968110198",
+      "purpose": "VERIFICATION",
+      "status": "COMPLETED",
+      "draft_name": "Mẫu xác minh · Minh Anh",
+      "auto_name": "sample2_2026-12-02",
+      "idempotency_key": "3a2ab9c8-2d91-4565-b407-2e3398803300",
+      "config": {
+        "baseline_s": 4,
+        "wait_prepare_s": 2,
+        "wait_stabilize_s": 2,
+        "exposure_s": 4,
+        "recovery_s": 4,
+        "collection_protocol_version": "product_auto_60_90_120_60.v1",
+        "mode": "simulation",
+        "simulation_speed": 2
+      },
+      "error": null,
+      "cancel_requested": false,
+      "created_at": 1796214635,
+      "ended_at": 1796214643,
+      "sample_id": "b17d0cec-a279-48e6-866b-9880f9a458d7",
+      "device": null
+    }
+  ],
+  "screenshots": 42
+}

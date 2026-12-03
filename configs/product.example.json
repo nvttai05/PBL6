@@ -1,0 +1,23 @@
+{
+  "database_path": "runtime/product/database/product.sqlite3",
+  "frontend_path": "product/frontend/dist",
+  "log_path": "runtime/product/logs/api.log",
+  "host": "127.0.0.1",
+  "port": 8001,
+  "mode": "simulation",
+  "data_root": "data/product",
+  "backup_root": "runtime/product/backups",
+  "hardware_enabled": false,
+  "serial_port": "",
+  "serial_kind": "native-cdc",
+  "simulation_speed": 1,
+  "baseline_s": 60,
+  "wait_prepare_s": 30,
+  "wait_stabilize_s": 60,
+  "exposure_s": 120,
+  "recovery_s": 60,
+  "ai_adapter": "unconfigured",
+  "session_hours": 8,
+  "cookie_secure": false,
+  "allowed_origins": ["http://127.0.0.1:8001", "http://localhost:8001", "http://127.0.0.1:5173", "http://localhost:5173"]
+}

@@ -3,7 +3,22 @@
   "is_runtime_config": false,
   "config_version": 1,
   "project": "PBL6_RoboNose_Dataset_S3",
-  "current_stage": "firmware_usb_serial_device",
+  "current_stage": "product_stage07_software_verified",
+  "product": {
+    "specification": "docs/RA_SOAT_PHAM_VI_ROBONOSE_WEB_V2.md",
+    "runtime_config": "configs/product.example.json",
+    "entry_point": "product.backend.cli",
+    "current_implementation": "stage02_07_simulation_emulation_mock_verified",
+    "hardware_enabled_in_stage01": false,
+    "automatic_collection_planned_stage": 3,
+    "wait_exposure_s": 90,
+    "registration_person_required_before_start": true,
+    "query_name_optional_auto_save": true,
+    "ai_integration": "configurable_adapter_unconfigured_or_explicit_mock_no_model_changes",
+    "developer_workflow_below": "preserved_manual_terminal_and_dev_dashboard",
+    "hardware_validation": "NOT_PERFORMED",
+    "real_ai_validation": "NOT_INTEGRATED"
+  },
   "collection_architecture": "esp32s3_usb_to_windows_laptop",
   "interface": "terminal_commands_and_live_dashboard",
   "sampling_hz": 1,
@@ -59,25 +74,75 @@
       "scl_gpio": 9,
       "vdd_v_requested": 3.3,
       "mode": "forced",
-      "bring_up_profile": {"heater_c": 300, "heater_ms": 100, "os_t": 2, "os_h": 2, "os_p": 4},
-      "pi_reference_profile": {"heater_c": 320, "heater_ms": 150, "os_t": 8, "os_h": 2, "os_p": 4},
+      "bring_up_profile": {
+        "heater_c": 300,
+        "heater_ms": 100,
+        "os_t": 2,
+        "os_h": 2,
+        "os_p": 4
+      },
+      "pi_reference_profile": {
+        "heater_c": 320,
+        "heater_ms": 150,
+        "os_t": 8,
+        "os_h": 2,
+        "os_p": 4
+      },
       "production_profile": null
     }
   },
   "trial": {
     "phase_start_mode": "manual_terminal_commands",
     "timed_phase_end": "enter_wait_only",
-    "durations_s": {"baseline": 60, "exposure": 120, "recovery": 60},
+    "durations_s": {
+      "baseline": 60,
+      "exposure": 120,
+      "recovery": 60
+    },
     "states": {
-      "MONITOR": {"air_path": "SAMPLE", "command": "start", "next": "BASELINE"},
-      "BASELINE": {"air_path": "SAMPLE", "timeout_next": "WAIT_EXPOSURE"},
-      "WAIT_EXPOSURE": {"air_path": "SAMPLE", "command": "expose", "next": "EXPOSURE"},
-      "EXPOSURE": {"air_path": "SAMPLE", "timeout_next": "WAIT_RECOVERY"},
-      "WAIT_RECOVERY": {"air_path": "SAMPLE", "command": "recover", "next": "RECOVERY"},
-      "RECOVERY": {"air_path": "FILTERED_AIR", "timeout_next": "WAIT_FINISH"},
-      "WAIT_FINISH": {"air_path": "FILTERED_AIR", "command": "finish", "next": "WAIT_NAME"},
-      "WAIT_NAME": {"air_path": "FILTERED_AIR", "name_command_example": "name Mau1", "next_command": "next", "next": "MONITOR"},
-      "BETWEEN_RUNS": {"air_path": "FILTERED_AIR", "command": "next", "next": "MONITOR"}
+      "MONITOR": {
+        "air_path": "SAMPLE",
+        "command": "start",
+        "next": "BASELINE"
+      },
+      "BASELINE": {
+        "air_path": "SAMPLE",
+        "timeout_next": "WAIT_EXPOSURE"
+      },
+      "WAIT_EXPOSURE": {
+        "air_path": "SAMPLE",
+        "command": "expose",
+        "next": "EXPOSURE"
+      },
+      "EXPOSURE": {
+        "air_path": "SAMPLE",
+        "timeout_next": "WAIT_RECOVERY"
+      },
+      "WAIT_RECOVERY": {
+        "air_path": "SAMPLE",
+        "command": "recover",
+        "next": "RECOVERY"
+      },
+      "RECOVERY": {
+        "air_path": "FILTERED_AIR",
+        "timeout_next": "WAIT_FINISH"
+      },
+      "WAIT_FINISH": {
+        "air_path": "FILTERED_AIR",
+        "command": "finish",
+        "next": "WAIT_NAME"
+      },
+      "WAIT_NAME": {
+        "air_path": "FILTERED_AIR",
+        "name_command_example": "name Mau1",
+        "next_command": "next",
+        "next": "MONITOR"
+      },
+      "BETWEEN_RUNS": {
+        "air_path": "FILTERED_AIR",
+        "command": "next",
+        "next": "MONITOR"
+      }
     },
     "wait_counts_toward_phase_duration": false,
     "name_required_before_start": false,

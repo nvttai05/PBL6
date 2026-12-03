@@ -1,0 +1,241 @@
+from contextlib import asynccontextmanager
+import logging
+from logging.handlers import RotatingFileHandler
+import secrets
+import time
+
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import delete, func, select, text
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from .config import Settings
+from .database import make_engine, sessions
+from .models import AuthSession, SystemLog, User, Measurement, OdorSample, Person
+from .schemas import AccountStatus, Credentials, PasswordChange, ProfileUpdate, Registration, UserView
+from .security import (COOKIE, DUMMY_HASH, AuthLimiter, admin_user, csrf_for,
+                       csrf_user, current_user, db_session, digest, new_session, passwords)
+from .services.measurement import StationService
+from .services.ai import AIService
+from .api.workflows import router
+
+
+def audit(db, actor, action, message):
+    db.add(SystemLog(actor_id=actor.id if actor else None, action=action, message=message))
+
+
+def public_user(user):
+    return UserView.model_validate(user).model_dump()
+
+
+def create_app(settings: Settings | None = None):
+    settings = settings or Settings.load()
+
+    @asynccontextmanager
+    async def lifespan(app):
+        settings.log_path.parent.mkdir(parents=True, exist_ok=True)
+        handler = RotatingFileHandler(settings.log_path, maxBytes=1_000_000, backupCount=3, encoding="utf-8")
+        logger = logging.getLogger("robonose.product")
+        logger.setLevel(logging.INFO)
+        logger.addHandler(handler)
+        engine = make_engine(settings.database_path)
+        try:
+            with engine.connect() as connection:
+                revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
+                if revision != "0002_workflows":
+                    raise RuntimeError("Database migration required: python -m product.backend.cli migrate")
+            app.state.sessions = sessions(engine)
+            app.state.limiter = AuthLimiter()
+            app.state.station = StationService(settings, app.state.sessions)
+            app.state.ai = AIService(settings, app.state.sessions)
+            logger.info("Product started; mode=%s; hardware_enabled=%s", settings.mode, settings.hardware_enabled)
+            yield
+        finally:
+            if hasattr(app.state, 'station'): app.state.station.shutdown()
+            if hasattr(app.state, 'ai'): app.state.ai.close()
+            engine.dispose()
+            logger.removeHandler(handler)
+            handler.close()
+
+    app = FastAPI(title="RoboNose Product", version="0.7.0", lifespan=lifespan,
+                  docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+    app.state.settings = settings
+
+    @app.middleware("http")
+    async def boundary(request: Request, call_next):
+        request_id = secrets.token_hex(8)
+        if request.method not in ("GET", "HEAD", "OPTIONS"):
+            origin = request.headers.get("origin")
+            if origin and origin not in settings.allowed_origins:
+                return JSONResponse({"detail": "Nguồn yêu cầu không được phép"}, status_code=403)
+            if request.headers.get("content-type", "").split(";")[0] != "application/json":
+                return JSONResponse({"detail": "Yêu cầu phải dùng application/json"}, status_code=415)
+            try:
+                oversized = int(request.headers.get("content-length", "0")) > 16384
+            except ValueError:
+                return JSONResponse({"detail": "Content-Length không hợp lệ"}, status_code=400)
+            if oversized:
+                return JSONResponse({"detail": "Yêu cầu quá lớn"}, status_code=413)
+        response = await call_next(request)
+        response.headers.update({"X-Request-ID": request_id, "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "same-origin", "X-Frame-Options": "DENY",
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'"})
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_, error):
+        # Pydantic's default error includes the offending input, possibly a password.
+        return JSONResponse({"detail": "Dữ liệu nhập chưa hợp lệ. Vui lòng kiểm tra lại.",
+                             "fields": [".".join(map(str, e["loc"][1:])) for e in error.errors()]}, status_code=422)
+
+    @app.exception_handler(Exception)
+    async def internal_error(_, error):
+        logging.getLogger("robonose.product").error("Request failed: %s", type(error).__name__)
+        return JSONResponse({"detail": "Không thể xử lý yêu cầu. Vui lòng thử lại."}, status_code=500)
+
+    @app.get("/api/v1/health")
+    def health():
+        return {"status": "ok", "stage": 7, "mode": settings.mode.upper(), "hardware_enabled": settings.hardware_enabled}
+
+    @app.post("/api/v1/auth/register", status_code=201, response_model=UserView)
+    def register(data: Registration, request: Request, db: Session = Depends(db_session)):
+        request.app.state.limiter.check(("register", request.client.host if request.client else "local"))
+        user = User(username=data.username, display_name=data.display_name,
+                    password_hash=passwords.hash(data.password), role="USER", status="ACTIVE")
+        db.add(user)
+        try:
+            db.flush()
+            audit(db, user, "ACCOUNT_REGISTERED", "Tài khoản người dùng được tạo")
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(409, "Tên đăng nhập đã được sử dụng")
+        return user
+
+    @app.post("/api/v1/auth/login")
+    def login(data: Credentials, request: Request, response: Response, db: Session = Depends(db_session)):
+        request.app.state.limiter.check(("login", request.client.host if request.client else "local"))
+        user = db.scalar(select(User).where(User.username == data.username))
+        valid = passwords.verify(data.password, user.password_hash if user else DUMMY_HASH)
+        if not user or not valid or user.status != "ACTIVE":
+            raise HTTPException(401, "Tên đăng nhập hoặc mật khẩu không đúng")
+        old_token = request.cookies.get(COOKIE)
+        if old_token:
+            db.execute(delete(AuthSession).where(AuthSession.token_hash == digest(old_token)))
+        db.execute(delete(AuthSession).where(AuthSession.expires_at <= int(time.time())))
+        token = new_session(db, user, settings.session_hours)
+        audit(db, user, "LOGIN", "Đăng nhập thành công")
+        db.commit()
+        response.set_cookie(COOKIE, token, max_age=settings.session_hours * 3600, httponly=True,
+                            secure=settings.cookie_secure, samesite="strict", path="/")
+        return {"user": public_user(user), "csrf_token": csrf_for(token)}
+
+    @app.get("/api/v1/auth/me")
+    def me(request: Request, user: User = Depends(current_user)):
+        return {"user": public_user(user), "csrf_token": csrf_for(request.state.session_token)}
+
+    @app.post("/api/v1/auth/logout")
+    def logout(request: Request, response: Response, user: User = Depends(csrf_user), db: Session = Depends(db_session)):
+        db.execute(delete(AuthSession).where(AuthSession.token_hash == digest(request.state.session_token)))
+        audit(db, user, "LOGOUT", "Đăng xuất")
+        db.commit()
+        response.delete_cookie(COOKIE, path="/")
+        return {"message": "Đã đăng xuất"}
+
+    @app.patch("/api/v1/auth/me", response_model=UserView)
+    def update_profile(data: ProfileUpdate, user: User = Depends(csrf_user), db: Session = Depends(db_session)):
+        user.display_name = data.display_name
+        audit(db, user, "PROFILE_UPDATED", "Cập nhật tên hiển thị")
+        db.commit()
+        return user
+
+    @app.post("/api/v1/auth/change-password")
+    def change_password(data: PasswordChange, response: Response, user: User = Depends(csrf_user), db: Session = Depends(db_session)):
+        if not passwords.verify(data.current_password, user.password_hash):
+            raise HTTPException(400, "Mật khẩu hiện tại không đúng")
+        user.password_hash = passwords.hash(data.new_password)
+        db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+        audit(db, user, "PASSWORD_CHANGED", "Đổi mật khẩu và thu hồi mọi phiên đăng nhập")
+        db.commit()
+        response.delete_cookie(COOKIE, path="/")
+        return {"message": "Đã đổi mật khẩu. Vui lòng đăng nhập lại."}
+
+    @app.get("/api/v1/device/status")
+    def device_status(request: Request, user: User = Depends(current_user)):
+        return request.app.state.station.snapshot(user.role == 'ADMIN')
+
+    @app.get("/api/v1/dashboard")
+    def dashboard(request: Request, user: User = Depends(current_user), db: Session = Depends(db_session)):
+        def count(cls, *filters):
+            return db.scalar(select(func.count()).select_from(cls).where(cls.owner_id == user.id, *filters))
+        rows = db.scalars(select(Measurement).where(Measurement.owner_id == user.id).order_by(Measurement.created_at.desc()).limit(5))
+        return {"display_name": user.display_name, "samples": count(OdorSample), "measurements": count(Measurement),
+                "reference_samples": count(OdorSample, OdorSample.reference_status == 'REGISTERED'),
+                "persons": count(Person), "recent_measurements": [{"id": m.id, "name": m.draft_name or m.auto_name, "status": m.status} for m in rows],
+                "stage": 7, "ai_status": request.app.state.ai.status(), "station_status": request.app.state.station.state}
+
+    @app.get("/api/v1/models/status")
+    def models_status(request: Request, _: User = Depends(current_user)):
+        return request.app.state.ai.status()
+
+    @app.get("/api/v1/admin/dashboard")
+    def admin_dashboard(request: Request, _: User = Depends(admin_user), db: Session = Depends(db_session)):
+        return {"accounts": db.scalar(select(func.count()).select_from(User)),
+                "active_sessions": db.scalar(select(func.count()).select_from(AuthSession).where(AuthSession.expires_at > int(time.time()))),
+                "samples": db.scalar(select(func.count()).select_from(OdorSample)),
+                "persons": db.scalar(select(func.count()).select_from(Person)),
+                "station_status": request.app.state.station.state, "stage": 7,
+                "hardware_enabled": settings.hardware_enabled, "ai_status": request.app.state.ai.status()}
+
+    @app.get("/api/v1/admin/users", response_model=list[UserView])
+    def admin_accounts(_: User = Depends(admin_user), db: Session = Depends(db_session), offset: int = 0):
+        if offset < 0:
+            raise HTTPException(422, "Offset không hợp lệ")
+        return list(db.scalars(select(User).order_by(User.created_at, User.id).offset(offset).limit(50)))
+
+    @app.patch("/api/v1/admin/users/{user_id}/status", response_model=UserView, dependencies=[Depends(admin_user)])
+    def account_status(user_id: str, data: AccountStatus, actor: User = Depends(csrf_user), db: Session = Depends(db_session)):
+        user = db.get(User, user_id)
+        if not user:
+            raise HTTPException(404, "Không tìm thấy tài khoản")
+        if user.role == "ADMIN":
+            raise HTTPException(409, "Tài khoản quản trị được bảo vệ; không khóa qua giao diện nền tảng")
+        user.status = data.status
+        if data.status == "DISABLED":
+            db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+        audit(db, actor, "ACCOUNT_STATUS_CHANGED", f"account={user.id}; status={data.status}")
+        db.commit()
+        return user
+
+    @app.get("/api/v1/admin/logs")
+    def logs(_: User = Depends(admin_user), db: Session = Depends(db_session)):
+        rows = db.scalars(select(SystemLog).order_by(SystemLog.created_at.desc(), SystemLog.id).limit(30))
+        return [{"id": row.id, "action": row.action, "message": row.message,
+                 "actor_id": row.actor_id, "created_at": row.created_at} for row in rows]
+
+    app.include_router(router)
+
+    @app.api_route("/api/{path:path}", methods=["GET", "POST", "PATCH", "PUT", "DELETE"], include_in_schema=False)
+    def unknown_api(path: str):
+        raise HTTPException(404, "Không tìm thấy endpoint")
+
+    if (settings.frontend_path / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=settings.frontend_path / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path.startswith("api/") or path.startswith("assets/"):
+            raise HTTPException(404, "Không tìm thấy endpoint")
+        entry = settings.frontend_path / "index.html"
+        if not entry.is_file():
+            raise HTTPException(503, "Frontend chưa build. Chạy scripts/product.ps1 -Action build")
+        return FileResponse(entry)
+
+    return app
+
+
+app = create_app()

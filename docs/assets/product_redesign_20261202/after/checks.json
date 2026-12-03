@@ -1,0 +1,65 @@
+{
+  "phase": "after",
+  "issues": [],
+  "measurements": [
+    {
+      "id": "91b526b1-e424-4e1b-996b-0c6b1931e15d",
+      "owner_id": "8e30d837-e3bc-44c9-93ee-06c5669cfd6d",
+      "person_id": "6145ee02-5b0a-4353-823b-dc2936556b9d",
+      "session_id": "8f1e3dd0-e94c-492c-8a5d-6ebc24b692f8",
+      "trial_uuid": "8beadfd4-8c7b-4e51-b6f5-e76cd771c76b",
+      "purpose": "ENROLLMENT",
+      "status": "COMPLETED",
+      "draft_name": "Mẫu đăng ký · Minh Anh",
+      "auto_name": "sample1_2026-12-02",
+      "idempotency_key": "c7428fc8-231c-437c-becb-cbf4800d8d06",
+      "config": {
+        "baseline_s": 4,
+        "wait_prepare_s": 2,
+        "wait_stabilize_s": 2,
+        "exposure_s": 4,
+        "recovery_s": 4,
+        "collection_protocol_version": "product_auto_60_90_120_60.v1",
+        "mode": "simulation",
+        "simulation_speed": 2
+      },
+      "error": null,
+      "cancel_requested": false,
+      "created_at": 1796215641,
+      "ended_at": 1796215649,
+      "sample_id": "cf193591-cd11-4e26-8a6e-f7197cf9fbf5",
+      "device": null
+    },
+    {
+      "id": "0b7c16f8-ffb6-424c-948c-d6efc79efea5",
+      "owner_id": "8e30d837-e3bc-44c9-93ee-06c5669cfd6d",
+      "person_id": null,
+      "session_id": "8f1e3dd0-e94c-492c-8a5d-6ebc24b692f8",
+      "trial_uuid": "0cdbc238-9ea7-4b72-bad6-d5d09747cf3b",
+      "purpose": "VERIFICATION",
+      "status": "COMPLETED",
+      "draft_name": "Mẫu xác minh · Minh Anh",
+      "auto_name": "sample2_2026-12-02",
+      "idempotency_key": "8e8d31fe-9fdf-4c43-9125-2f4f22277b1c",
+      "config": {
+        "baseline_s": 4,
+        "wait_prepare_s": 2,
+        "wait_stabilize_s": 2,
+        "exposure_s": 4,
+        "recovery_s": 4,
+        "collection_protocol_version": "product_auto_60_90_120_60.v1",
+        "mode": "simulation",
+        "simulation_speed": 2
+      },
+      "error": null,
+      "cancel_requested": false,
+      "created_at": 1796215650,
+      "ended_at": 1796215659,
+      "sample_id": "227b06dc-a455-47e0-8c9f-b4db4dcb9f31",
+      "device": null
+    }
+  ],
+  "screenshots": 43,
+  "savedSampleRefresh": true,
+  "mobileNavigation": true
+}
