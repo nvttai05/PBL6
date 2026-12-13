@@ -22,7 +22,7 @@ def ensemble_data(tmp_path_factory):
 
 def test_registry_seven_keys_and_snapshot(ensemble_data):
     root,ids,reg,_=ensemble_data
-    assert len(reg.describe())==7
+    assert len(reg.describe())==13
     selected=reg.selection('ensemble_rank')
     assert selected['profile']['weights']=={m:1/3 for m in MEMBERS}
     selected['profile']['k']=1

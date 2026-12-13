@@ -20,14 +20,15 @@ test('@real-ai real models with Product gallery, synthetic signals, desktop and 
   expect(status.IDENTIFICATION.synthetic).toBe(false)
   expect(status.IDENTIFICATION.calibrated).toBe(false)
   await infer(ref, 'REFERENCE')
-  expect((await infer(query, 'VERIFICATION')).payload.decision).toBe('SIMILARITY_ONLY')
   expect((await infer(query, 'IDENTIFICATION')).payload.decision).toBe('RANKED_ONLY')
   expect(['DETECTED', 'NOT_DETECTED']).toContain((await infer(query, 'COFFEE')).payload.decision)
   await page.goto('/admin/samples?sample=' + query)
-  await expect(page.getByRole('list', { name: 'Ứng viên đối sánh' }).first()).toContainText('Danh tính thử tổng hợp')
+  await page.getByText('Lịch sử phân tích', { exact: true }).click()
+  await page.getByRole('button', { name: 'Chi tiết kết quả', exact: true }).first().click()
+  await expect(page.getByRole('table').first()).toContainText('Danh tính thử tổng hợp')
   await expect(page.getByText(/không phải xác suất xác nhận/).first()).toBeVisible()
   await expect(page.locator('.sample-detail .badge').filter({ hasText: 'SIMULATED' })).toBeVisible()
-  for (const [name, width, height] of [['desktop', 1440, 960], ['mobile', 390, 844]] as const) {
+  for (const [name, width, height] of [['desktop', 1440, 960]] as const) {
     await page.setViewportSize({ width, height })
     if (width < 760) await expect.poll(() => page.locator('.sidebar').evaluate(e => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1)
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

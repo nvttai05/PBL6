@@ -13,6 +13,8 @@ Nếu thấy thông tin mâu thuẫn, giữ yêu cầu mới và ghi chênh lệ
 
 ## Web dev: bốn model đối sánh, duyệt 08/12/2026
 
+Cập nhật 13/12/2026: người dùng duyệt chế độ so sánh nhiều pipeline trên desktop, bảng Top3 mẫu/điểm từng pipeline, không sửa layout/nghiệm thu mobile. Có13 mục registry:9 khả dụng nếu legacy cấu hình đủ;4 learned head DMS/MoE/reranker/multi-reranker giữ khóa vì thiếu feature/runtime gốc. Người dùng chọn tái dựng Gallery Z+BME15/57/28 và Fixed Z+BME8/66/26 theo tài liệu, bắt buộc ghi `USER_APPROVED_RECONSTRUCTION_NOT_ORIGINAL_PARITY`; không khẳng định khớp benchmark gốc. Hai bản này dùng dependency V4 không lọc riêng; V4 MA3 và weights1/3 của E1/E2/E3 không đổi. Batch dùng common gallery trước normalization, cache riêng trong job, trace runtime. Xem `docs/DEV_MULTI_PIPELINE_RUN.md` và `docs/DEV_MULTI_PIPELINE_REPORT.md`.
+
 Cập nhật 09/12/2026: người dùng duyệt thêm E1/E2/E3 với trọng số ngoài V3/V4/Features36 đều 1/3. Web dev có bảy lựa chọn, ensemble theo trial UUID, không suy danh tính từ tên. E1 cần 2/3 phiếu, đồng hạng abstain; E2 RRF k60; E3 gallery Min-Max gắn nhãn thử nghiệm, không phải xác suất. Preset ở `configs/dev_ensemble_profiles.json`; không tự tune weights. Gallery hữu hiệu chung, không fallback thiếu model. Trace giới hạn ở runtime riêng. Xem `docs/DEV_ENSEMBLE_RUN.md` và `docs/DEV_ENSEMBLE_IMPLEMENTATION_REPORT.md`. Chưa hiệu chuẩn fixed Z-score/threshold hoặc nghiệm thu accuracy mùi thật.
 
 - Web thu data cũ có registry bốn lựa chọn: legacy_rescnn64, v3, v4, features36; chọn theo từng job đối sánh, không đổi predictor identity hoặc Product.
@@ -22,6 +24,8 @@ Cập nhật 09/12/2026: người dùng duyệt thêm E1/E2/E3 với trọng s�
 - Bỏ chọn tất cả chỉ xóa lựa chọn trong trình duyệt, gồm mẫu đang ẩn; không xóa dữ liệu. Tìm kiếm mẫu có/không dấu, UUID/ngày/nguồn.
 
 ## Phạm vi product được duyệt ngày 02/12/2026
+
+Cập nhật triển khai Product 13/12/2026: User dùng `/app/enroll`, `/app/identify`, `/app/coffee`; bỏ yêu cầu mới VERIFICATION 1:1, giữ lịch sử. Mỗi trang cố định intent, không chọn mục đích/task/target. Enrollment tự link/thay reference cùng person/mode sau finalize hợp lệ trong transaction; hủy/lỗi giữ reference cũ, raw/lịch sử không xóa. Backend tự REFERENCE và tự IDENTIFICATION/COFFEE sau thu, job `auto:` durable/idempotent, chỉ phục hồi AI chứ không thu tiếp hoặc mở COM. Thu mới có8 biểu đồ; kết quả chính chỉ tên gần nhất, Top3 person/điểm sau Chi tiết kết quả. Product identity/reference dùng plugin `product.ai_extensions.gallery_z_bme:GalleryZBMEAI`, bản tái dựng Gallery Z+BME15/57/28, V4 không lọc, giữ cà phê legacy độc lập và artifact legacy. Pin hash/fingerprint, chuẩn bị lại registered references hợp lệ từ raw, không fallback. Chỉ desktop; không thay thiết kế/nghiệm thu mobile. Xem `docs/PRODUCT_SIMPLE_USER_RUN.md` và `docs/PRODUCT_SIMPLE_USER_IMPLEMENTATION_REPORT.md`; không tự mở COM hoặc restart phiên hardware đang chạy.
 
 - Hệ thu/web dev bên dưới giữ quy trình thủ công. Hệ sản phẩm User/Admin có entry point riêng trong `product/`; không ghi đè dev hoặc gọi vòng qua HTTP API dev.
 - Căn cứ sản phẩm: `docs/KE_HOACH_ROBONOSE_WEB_USER_ADMIN_V2.md`, `docs/RA_SOAT_PHAM_VI_ROBONOSE_WEB_V2.md` và prompt triển khai mới nhất. Prompt mới cho phép admin kết thúc phiên an toàn, dù không có nút Pause/Resume trong lượt đo.

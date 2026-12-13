@@ -3,3 +3,7 @@
 models/rescnn64/** -text
 # The handed-off scripts/JSON are also pinned by exact-byte manifests.
 BAN_GIAO_ROBONOSE_3_MODELS/** -text
+# Product Gallery pins these implementation bytes as part of its fingerprint.
+product/ai_extensions/gallery_z_bme/runtime.py -text
+robonose_s3/handoff_bme.py -text
+robonose_s3/ensemble.py -text

@@ -9,5 +9,7 @@
   "ensemble_timeout_s": 180,
   "ensemble_trace_root": "runtime/ensemble_results",
   "ensemble_trace_max_files": 100,
-  "ensemble_trace_max_bytes": 20971520
+  "ensemble_trace_max_bytes": 20971520,
+  "handoff_manifest": "configs/dev_handoff_manifest.json",
+  "enable_reconstructed_bme": true
 }

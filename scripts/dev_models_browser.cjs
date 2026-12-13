@@ -29,8 +29,8 @@ const path = require('node:path');
     await page.screenshot({ path:path.join(out,'library-desktop.png'),fullPage:true,animations:'disabled' });
     await page.locator('[data-page="comparison"]').click();
     await page.locator('#reference-id').fill(ids[0]);
-    await expect(page.locator('#comparison-model option')).toHaveCount(8);
-    await expect(page.locator('#comparison-model optgroup')).toHaveCount(2);
+    await expect(page.locator('#comparison-model option')).toHaveCount(14);
+    await expect(page.locator('#comparison-model optgroup')).toHaveCount(3);
     const identity = (await (await page.request.get('/api/health')).json()).model;
     for (const key of ['legacy_rescnn64','v3','v4','features36','ensemble_vote','ensemble_rank','ensemble_score']) {
       await page.locator('#comparison-model').selectOption(key);

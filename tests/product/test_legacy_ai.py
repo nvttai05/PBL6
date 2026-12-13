@@ -116,7 +116,7 @@ def test_real_models_through_product_api_and_consent(settings):
         result=inference(c,ref['id'],'REFERENCE',p['id'])
         assert result['status']=='SUCCEEDED',result
         with c.app.state.sessions() as db:assert db.get(OdorSample,ref['id']).qc['ai_ready']
-        for task,decision in [('IDENTIFICATION','RANKED_ONLY'),('VERIFICATION','SIMILARITY_ONLY')]:
+        for task,decision in [('IDENTIFICATION','RANKED_ONLY')]:
             result=inference(c,query['id'],task,p['id'] if task=='VERIFICATION' else None)
             assert result['status']=='SUCCEEDED' and result['payload']['decision']==decision,result
             assert result['payload']['candidates'][0]['person_id']==p['id']
@@ -146,8 +146,8 @@ def test_selected_query_is_used_by_real_model_as_new_reference(settings):
         assert changed.status_code==200,changed.text
         assert changed.json()['replaced_sample_ids']==[old['id']]
         assert inference(c,chosen['id'],'REFERENCE',p['id'])['status']=='SUCCEEDED'
-        result=inference(c,query['id'],'VERIFICATION',p['id'])
-        assert result['status']=='SUCCEEDED' and result['payload']['decision']=='SIMILARITY_ONLY',result
+        result=inference(c,query['id'],'IDENTIFICATION')
+        assert result['status']=='SUCCEEDED' and result['payload']['decision']=='RANKED_ONLY',result
         assert result['payload']['candidates'][0]['sample_id']==chosen['id']
         assert [r['sample_id'] for r in result['payload']['reference_snapshot']]==[chosen['id']]
         assert not result['synthetic']
@@ -167,7 +167,7 @@ def test_real_worker_during_emulated_capture(settings):
             seed_sample(db,cfg,owner,ref,True);seed_sample(db,cfg,owner,query)
         c.app.state.station.open()
         m=start(c,'COFFEE')
-        for task in ('IDENTIFICATION','VERIFICATION','COFFEE'):
+        for task in ('IDENTIFICATION','COFFEE'):
             result=inference(c,query['id'],task,p['id'] if task=='VERIFICATION' else None)
             assert result['status']=='SUCCEEDED',result
         row=done(c,m)

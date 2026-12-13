@@ -1,0 +1,25 @@
+{
+  "schema": "robonose.handoff.staged.v1",
+  "root": "docs/2 hướng xử lý/ensemble",
+  "activation": "BLOCKED_PENDING_REVIEWED_RUNTIME_AND_GOLDEN_PARITY",
+  "files": {
+    "gallery_fixed_bme/checkpoint.pt": "82a760dd10a0b93a4b09af017604e21f1cdb6d5920dd28e90bf67d2ffc0063ad",
+    "gallery_fixed_bme/fixed_z_bme.pt": "d4cd6f7cd937c766c23f636590dc897617e5952f6234d7ff21eb97f8426f2d26",
+    "gallery_fixed_bme/gallery_z_bme.pt": "3c3dc8db98eaddf43b9dfca51621ab2ab58de27f6e446ff89749c8f1a142230b",
+    "gallery_fixed_bme/KIEN_TRUC_GALLERY_Z_VA_FIXED_Z_BME.md": "fccd76ca789094e68e5ef39660d3666d3fce8234c229da48973d26fa6ef2367a",
+    "gallery_fixed_bme/preprocess_fixed_z_bme.py": "b44fb14d9bd333c501173d8053ddf0562dab0ac97caab760bb452aa1d756cc5d",
+    "gallery_fixed_bme/preprocess_gallery_z_bme.py": "141206d1470ec9d893cd02b713ec2b3d2f90cee746b3e89a6a9b34605503f9c2",
+    "gallery_fixed_bme/results.json": "b4b0b44f4e67423aafb0567dcf2a6fd678dba4f8e4cf228def670318c06441e2",
+    "learned_fusion/01_dynamic_model_selection.pt": "4d42930c604538e2d21f28e7afbe961532f1047828f0f40d4ba7d7a1a6b662e1",
+    "learned_fusion/02_mixture_of_experts.pt": "77bcee4af0c82c7316e3fd4a428786360a0a94eee2816e3afb54f80252e305e6",
+    "learned_fusion/03_candidate_reranking.pt": "fb3e3882b9cb39f59cbdb82033e10f69083bd6322c4afa37fb102f3981d1f228",
+    "learned_fusion/04_multi_preprocessing_reranking.pt": "10b43e930a9fdf5025babf5b9b2bef19a8c8a511be985b393b608a49a0cd3672",
+    "learned_fusion/checkpoint.pt": "0d73a21d5ff680dc8f27e133e3c33cdf8bdab527d156a8f7d2a2ac9f8ca484f7",
+    "learned_fusion/preprocess_candidate_reranking.py": "d624f698776e5c5406569251cecdbab26b85d50d7c6672813faa5ec5cca853a0",
+    "learned_fusion/preprocess_dms.py": "fabced199518792e86426c08e427f06db221a6329bfa88ab17935dfc617a6537",
+    "learned_fusion/preprocess_moe.py": "16cbb58cd99f83b4a525f45ff26d6f06848db91eac3bf559ffd5cf2a2091b710",
+    "learned_fusion/preprocess_multi_preprocessing_reranking.py": "e46df31f98fedfaa6d500ec1a315281022c53db2b7ad44ec0bc7c9dc5171d697",
+    "learned_fusion/results.json": "9a164085523719ffb797323e8f927a708b1007f4aaa71a52c5dc6c79dbf31d33",
+    "learned_fusion/tam hợp + 4 hướng.md": "431a677a53618d066f4d3ea1a5f7d20b2ad2877361246cfaececce03d2f748ee"
+  }
+}

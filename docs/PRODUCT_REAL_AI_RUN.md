@@ -1,5 +1,7 @@
 # Chạy Product với AI thật và chuẩn bị test hardware
 
+**Cập nhật 13/12/2026:** Luồng User hiện hành và pipeline mặc định đã chuyển sang Gallery Z+BME. Dùng [PRODUCT_SIMPLE_USER_RUN.md](PRODUCT_SIMPLE_USER_RUN.md) để chạy và thao tác; các bước 1:1/adapter legacy bên dưới chỉ còn là tài liệu lịch sử và rollback. Không yêu cầu VERIFICATION READY cho hệ mới.
+
 Cập nhật 04/12/2026. Model thật đã nối vào Product; phần mềm được kiểm trên fixture tổng hợp và emulator. Chưa đo mùi thật bằng Product, chưa kiểm chứng accuracy/hiệu chuẩn ngưỡng.
 
 ## 1. Trạng thái máy hiện tại

@@ -63,9 +63,8 @@ function ReadinessSummary({ device }: { device: ReturnType<typeof useResource<De
 }
 
 const actions = [
-  ['ENROLLMENT', 'fingerprint', 'Đăng ký mẫu mùi', 'Tạo hồ sơ và lưu mẫu tham chiếu.', 'cyan', '/app/identity?purpose=ENROLLMENT'],
-  ['VERIFICATION', 'shield', 'Xác minh danh tính', 'Đối sánh mẫu với một danh tính — 1:1.', 'indigo', '/app/identity?purpose=VERIFICATION'],
-  ['IDENTIFICATION', 'scan', 'Nhận diện danh tính', 'Tìm danh tính trong tập tham chiếu — 1:N.', 'violet', '/app/identity?purpose=IDENTIFICATION'],
+  ['ENROLLMENT', 'fingerprint', 'Đăng ký mẫu mùi', 'Tạo hồ sơ và lưu mẫu tham chiếu.', 'cyan', '/app/enroll'],
+  ['IDENTIFICATION', 'scan', 'Nhận diện danh tính', 'Tìm danh tính trong tập tham chiếu — 1:N.', 'violet', '/app/identify'],
   ['COFFEE', 'wave', 'Phát hiện cà phê', 'Kiểm tra dấu hiệu cà phê từ mẫu mùi.', 'amber', '/app/coffee'],
 ]
 export function UserDashboard() {

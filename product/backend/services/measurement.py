@@ -69,6 +69,8 @@ class StationService:
                 raise
 
     def create(self, owner, purpose, person_id, name, key):
+        if purpose not in ('ENROLLMENT','IDENTIFICATION','COFFEE','MAINTENANCE'):
+            raise ValueError('Chức năng xác minh 1:1 đã bỏ')
         with self.lock, self.sessions() as db:
             existing=db.scalar(select(Measurement).where(Measurement.owner_id==owner.id,Measurement.idempotency_key==key))
             if existing:
@@ -94,7 +96,7 @@ class StationService:
                 auto_name=f'sample{count}_{day}',idempotency_key=key,station_slot=1,
                 session_id=self.gateway.session.engine.recorder.session_id,
                 config={**self.config,'collection_protocol_version':PROTOCOL,'mode':self.settings.mode,
-                        'simulation_speed':self.settings.simulation_speed})
+                        'simulation_speed':self.settings.simulation_speed,'user_workflow_version':'simple_user.v1'})
             db.add(m)
             try: db.commit()
             except IntegrityError:
@@ -214,6 +216,7 @@ class StationService:
 
     def _finalize(self,m,interrupted=False):
         with self.sessions() as db:
+            db.connection().exec_driver_sql('BEGIN IMMEDIATE')
             ds=db.get(DeviceSession,m.session_id)
             if not ds or not m.trial_uuid: return False
             base=(self.settings.data_root/ds.path).resolve()
@@ -235,11 +238,28 @@ class StationService:
                 ref=m.purpose=='ENROLLMENT' and status=='COMPLETE' and not m.cancel_requested
                 person=db.get(Person,m.person_id) if ref else None
                 ref=bool(ref and person and person.consent and person.status=='ACTIVE')
-                db.add(OdorSample(measurement_id=m.id,owner_id=m.owner_id,
+                invalid_reference=None
+                if ref and self.settings.ai_adapter=='plugin:product.ai_extensions.gallery_z_bme:GalleryZBMEAI':
+                    try:
+                        from robonose_s3.rescnn64 import prepare_trial
+                        contract=json.loads((Path(__file__).resolve().parents[3]/'BAN_GIAO_ROBONOSE_3_MODELS/shared_rescnn64/bundle_artifact.json').read_text(encoding='utf-8'))
+                        prepare_trial(folder,baseline_warn=True,compatibility=contract['compatibility'])
+                    except (ValueError,OSError,KeyError) as exc:
+                        ref=False;invalid_reference='Mẫu đã lưu nhưng chưa đủ điều kiện đăng ký. Mẫu đăng ký cũ được giữ.'
+                sample=OdorSample(measurement_id=m.id,owner_id=m.owner_id,
                     reference_person_id=m.person_id if ref else None,reference_status='REGISTERED' if ref else 'QUERY',
                     display_name=m.draft_name or m.auto_name,mode=meta['mode'],
                     folder=str(folder.relative_to(self.settings.data_root.resolve())),raw_sha256=digest,
-                    process_status=status,finalized=True,qc={'quality':summary.get('quality'),'reasons':summary.get('quality_reasons',[]),'ai_ready':False}))
+                    process_status=status,finalized=True,qc={'quality':summary.get('quality'),'reasons':summary.get('quality_reasons',[]),'ai_ready':False})
+                db.add(sample);db.flush()
+                if invalid_reference:db.get(Measurement,m.id).error=invalid_reference
+                if ref:
+                    previous=list(db.scalars(select(OdorSample).where(OdorSample.reference_person_id==m.person_id,
+                        OdorSample.mode==meta['mode'],OdorSample.reference_status=='REGISTERED',OdorSample.id!=sample.id)))
+                    for old in previous:
+                        old.reference_status='REVOKED';old.qc={**old.qc,'ai_ready':False}
+                    db.add(SystemLog(actor_id=m.owner_id,action='AUTO_REFERENCE_REGISTERED',message=json.dumps({
+                        'person_id':m.person_id,'sample_id':sample.id,'replaced_sample_ids':[r.id for r in previous]},ensure_ascii=False)))
             current=db.get(Measurement,m.id)
             current.status='CANCELLED' if m.cancel_requested else 'FAILED' if status!='COMPLETE' else 'COMPLETED'
             current.station_slot=None;current.ended_at=int(time.time())

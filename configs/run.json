@@ -2,7 +2,7 @@
   "mode": "hardware",
   "interface": "web",
   "hardware": {
-    "port": "COM11",
+    "port": "COM8",
     "serial_kind": "native-cdc"
   },
   "web": {
@@ -11,9 +11,7 @@
   },
   "model": {
     "directory": "models/rescnn64/20261119_053351_6b8717",
-    "sample_roots": [
-      "data/hardware"
-    ],
+    "sample_roots": ["data/hardware"],
     "similarity_threshold": null,
     "margin_threshold": null
   },

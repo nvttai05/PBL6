@@ -10,6 +10,8 @@ let comparisonModels = [];
 let comparisonRegistry = false;
 let comparisonModelsLoaded = false;
 let comparisonMaxCandidates = 100;
+let multiPipelineKeys = new Set(['v3','v4','features36','ensemble_vote','ensemble_rank','ensemble_score']);
+let lastMultiResult;
 let trialCatalogJson;
 const selectionKey = "robonose.comparison-selection.v1";
 let savedSelection = readComparisonSelection();
@@ -429,6 +431,8 @@ async function runIdentity(sampleId) {
 }
 
 function renderComparison(result) {
+  if (result.schema === 'robonose.comparison.multi.v1') { renderMultiComparison(result); return; }
+  if (result.schema === 'robonose.comparison.reconstructed_bme.v1') { renderReconstructed(result); return; }
   const names = new Map(state.trials.map(item => [item.trial_id, item.name || "Chưa đặt tên"]));
   if (result.schema === 'robonose.comparison.ensemble.v1') {
     renderEnsemble(result, names);
@@ -476,6 +480,44 @@ function renderComparison(result) {
   target.scrollTop = 0;
 }
 
+function renderReconstructed(result) {
+  const names=new Map(state.trials.map(item=>[item.trial_id,item.name || item.trial_id]));
+  byId('comparison-ranking-title').textContent='Z-score + BME · tái dựng thử nghiệm';
+  byId('comparison-result').innerHTML=`<div class="result-trace"><strong>THỬ NGHIỆM — chưa xác nhận khớp runtime gốc</strong><p>${escapeHtml(result.model_id)} · V4 không lọc · weights ${escapeHtml(JSON.stringify(result.weights))}</p><p>${escapeHtml(result.status)} · ${result.used_count}/${result.requested_count} ứng viên. Điểm không phải cosine hoặc xác suất.</p><p>BME: ${escapeHtml(result.bme_diagnostics.reason)}${result.bme_diagnostics.applied ? ' · có điều chỉnh hạng' : ' · giữ hạng nền'}</p><p>Nền query: ${escapeHtml(result.reference_baseline)}</p></div>${result.ranking.map(row=>`<div class="rank-item"><span class="rank-number">${row.rank}</span><div class="rank-identity"><strong>${escapeHtml(names.get(row.candidate_id) || row.candidate_id)}</strong><code>${escapeHtml(row.candidate_id)}</code></div><div><strong>${Number(row.final_score).toPrecision(9)}</strong><p>Nền ${Number(row.base_score).toPrecision(9)} · hạng cũ ${row.base_rank}</p></div></div>`).join('')}<details class="result-trace"><summary>Chẩn đoán BME, điểm thành phần và provenance</summary><pre>${escapeHtml(JSON.stringify(result,null,2))}</pre></details>`;
+}
+
+function multiMode() {
+  return window.matchMedia('(min-width:1024px)').matches && byId('comparison-multi-mode').checked;
+}
+
+function renderPipelineChoices() {
+  const active = item => ['READY','AVAILABLE_UNLOADED','LOADING'].includes(item.status);
+  byId('comparison-pipeline-options').innerHTML = '<legend>Pipeline đối sánh</legend>' + comparisonModels.map(item => `<label title="${escapeHtml(item.reason || item.configuration || '')}"><input type="checkbox" data-multi-pipeline="${escapeHtml(item.model_key)}" ${active(item) ? '' : 'disabled'} ${multiPipelineKeys.has(item.model_key) && active(item) ? 'checked' : ''}>${escapeHtml(item.display_name)}${active(item) ? '' : ' · chưa khả dụng'}</label>`).join('');
+  byId('handoff-availability').innerHTML = comparisonModels.filter(item => item.type==='handoff').map(item => `<p><strong>${escapeHtml(item.display_name)}</strong><br>${escapeHtml(item.reason || item.status)}</p>`).join('');
+}
+
+function renderMultiComparison(result) {
+  lastMultiResult = result;
+  byId('multi-pipeline-selector').open=false;
+  const names = new Map(state.trials.map(item => [item.trial_id, item.name || item.trial_id]));
+  const name = id => escapeHtml(names.get(id) || id);
+  const scoreCell = (row, pipeline) => {
+    if (!row) return '<td>—</td><td>—</td>';
+    const metric=pipeline.metric;
+    const value=metric==='negative_euclidean' ? row.distance : row.votes !== undefined ? row.votes : row.score;
+    const label=metric==='negative_euclidean' ? 'Euclid ↓' : metric==='cosine' ? 'Cosine ↑' : row.votes !== undefined ? 'phiếu /3' : metric==='ensemble_rrf' ? 'RRF ↑' : 'Fusion ↑';
+    return `<td><strong>${name(row.candidate_id)}</strong><code title="${escapeHtml(row.candidate_id)}">${escapeHtml(row.candidate_id.slice(0,8))}…</code><small>Hạng ${row.rank}${pipeline.result.top_tied_ids?.includes(row.candidate_id) ? ' · đồng hạng đầu' : ''}</small></td><td class="multi-score">${row.votes !== undefined ? row.votes : Number(value).toPrecision(8)}<small>${escapeHtml(label)}</small></td>`;
+  };
+  const rows=result.rows.map((pipeline,index) => `<tr><td><strong>${escapeHtml(pipeline.display_name)}</strong><small>${escapeHtml(pipeline.status)}${pipeline.status==='NO_CONSENSUS' ? ' · chưa có người thắng' : ''}</small><button type="button" data-multi-details="${index}">Chi tiết</button></td>${[0,1,2].map(i=>scoreCell(pipeline.top3[i],pipeline)).join('')}</tr>`).join('');
+  const skipped=(result.skipped_candidates || []).map(item=>`<li>${name(item.candidate_id)} · ${escapeHtml(item.reason)}</li>`).join('');
+  byId('comparison-ranking-title').textContent='So sánh nhiều pipeline · Top 3';
+  byId('comparison-result').innerHTML=`<div class="result-trace"><strong>Cùng query và cùng ${result.used_count}/${result.requested_count} ứng viên hợp lệ</strong><p>Điểm khác metric không so trực tiếp với nhau. Đây là xếp hạng mẫu, không phải xác suất danh tính. ${result.used_count===1 ? 'Chỉ một ứng viên: không đủ cạnh tranh.' : ''}</p><p>${escapeHtml(result.profile_note || 'E1/E2/E3 giữ trọng số 1/3 và V4 MA3. Hai bản BME dùng V4 không lọc, tái dựng thử nghiệm/chưa xác nhận khớp runtime gốc.')}</p></div><div class="multi-table-wrap"><table class="multi-table"><thead><tr><th>Pipeline / trạng thái</th><th>Top 1</th><th>Điểm</th><th>Top 2</th><th>Điểm</th><th>Top 3</th><th>Điểm</th></tr></thead><tbody>${rows}</tbody></table></div><details class="result-trace"><summary>Gallery bị loại và thông tin thực thi</summary><ul>${skipped}</ul><p>Tổng thời gian tính ${Number(result.total_compute_s).toFixed(3)}s; thời gian mỗi dependency được dùng chung, không quy thành latency độc lập của từng pipeline.</p><code>${escapeHtml(JSON.stringify(result.cache_stats))}</code><p>${result.trace_saved ? 'Đã lưu: '+escapeHtml(result.trace_path) : 'Chưa lưu trace: '+escapeHtml(result.trace_error || '')}</p><code>${escapeHtml(result.pipeline_fingerprint)}</code></details><div id="multi-result-detail"></div>`;
+  byId('comparison-result').querySelectorAll('[data-multi-details]').forEach(button=>button.addEventListener('click',()=>{
+    const row=lastMultiResult.rows[Number(button.dataset.multiDetails)];
+    byId('multi-result-detail').innerHTML=`<details open class="result-trace"><summary>${escapeHtml(row.display_name)} · toàn bộ thứ hạng / QC / cấu hình</summary><pre>${escapeHtml(JSON.stringify(row.result,null,2))}</pre></details>`;
+  }));
+}
+
 function renderEnsemble(result, names) {
   const profile = result.profile;
   const labels = {CONSENSUS:'Có đa số phiếu',NO_CONSENSUS:'Chưa đồng thuận',TIED:'Đồng hạng — chưa có mẫu đứng đầu duy nhất',RANKED:'Đã xếp hạng mẫu',UNAVAILABLE:'Không có ứng viên hợp lệ'};
@@ -516,17 +558,23 @@ async function loadComparisonModels() {
     } else {
       const labels = {READY:'Đã kiểm tra',AVAILABLE_UNLOADED:'Sẵn sàng nạp',LOADING:'Đang nạp',UNAVAILABLE:'Không khả dụng'};
       const option = item => `<option value="${escapeHtml(item.model_key)}" ${['READY', 'AVAILABLE_UNLOADED', 'LOADING'].includes(item.status) ? '' : 'disabled'}>${escapeHtml(item.display_name)} · ${escapeHtml(labels[item.status] || item.status)}${item.reason ? ' · ' + escapeHtml(item.reason) : ''}</option>`;
-      select.innerHTML = '<option value="">Chọn model đối sánh</option><optgroup label="Model đơn">' + comparisonModels.filter(m => m.type !== 'late_fusion').map(option).join('') + '</optgroup><optgroup label="Ensemble">' + comparisonModels.filter(m => m.type === 'late_fusion').map(option).join('') + '</optgroup>';
+      select.innerHTML = '<option value="">Chọn model đối sánh</option><optgroup label="Model đơn">' + comparisonModels.filter(m => !['late_fusion','handoff'].includes(m.type)).map(option).join('') + '</optgroup><optgroup label="Ensemble">' + comparisonModels.filter(m => m.type === 'late_fusion').map(option).join('') + '</optgroup><optgroup label="Pipeline mới — thử nghiệm">' + comparisonModels.filter(m=>m.type==='handoff').map(option).join('') + '</optgroup>';
       select.value = comparisonModels.some(m => m.model_key === previous && ['READY', 'AVAILABLE_UNLOADED', 'LOADING'].includes(m.status)) ? previous : '';
     }
-    renderChosenModel(); renderComparisonSelection();
+    renderPipelineChoices(); renderChosenModel(); renderComparisonSelection();
   } catch (error) { byId('comparison-model-detail').textContent = 'Không đọc được registry: ' + error.message; }
 }
 
 function renderChosenModel() {
+  if(multiMode()){
+    byId('comparison-model-detail').textContent='Chạy các pipeline đã tick trên cùng query/gallery; xem Top 3 và điểm riêng từng metric.';
+    byId('comparison-model-banner').innerHTML='<strong>SO SÁNH NHIỀU PIPELINE</strong><span>Cùng query, cùng gallery hợp lệ · Top 3 và điểm theo từng pipeline.</span>';
+    return;
+  }
   const model = comparisonModels.find(m => m.model_key === byId('comparison-model').value);
   byId('comparison-model-detail').textContent = model ? (model.type === 'late_fusion' ? `Late fusion theo mẫu · mỗi model 1/3 · ${model.configuration || ''}. ${model.profile?.experimental ? 'THỬ NGHIỆM: Min-Max theo gallery, thêm/bớt mẫu có thể đổi kết quả.' : model.profile?.k ? 'RRF k=' + model.profile.k : 'Cần ít nhất 2/3 phiếu; đồng hạng không bỏ phiếu.'} Chưa có ngưỡng danh tính/Unknown.` : `${model.vector_dims} chiều · ${model.metric} · ${model.configuration || ''}. ${model.smoothing_note || model.baseline_note || ''} Chưa hiệu chuẩn ngưỡng.`) : 'Chọn model trước khi đối sánh. Đổi model không tự chạy lại kết quả.';
   if (comparisonRegistry) byId('comparison-model-banner').innerHTML = `<strong>${escapeHtml(model?.display_name || 'CHỌN MODEL ĐỐI SÁNH')}</strong><span>Model được chốt theo từng lần chạy, độc lập với model nhận diện danh tính.</span>`;
+  if(model?.type==='handoff')byId('comparison-model-detail').textContent=model.reconstruction_note || model.reason || model.configuration;
 }
 
 async function pollInference() {
@@ -619,8 +667,17 @@ function renderComparisonSelection() {
   if (comparisonRegistry && candidateCount > comparisonMaxCandidates) notes.push(`Vượt giới hạn ${comparisonMaxCandidates} ứng viên/lần; hãy bỏ bớt mẫu`);
   byId("comparison-selection-status").textContent = notes.join(" · ");
   const chosen = comparisonModels.find(m => m.model_key === byId("comparison-model").value);
-  byId("comparison-button").disabled = !comparisonModelsLoaded || comparisonBusy || candidateCount === 0 || (comparisonRegistry && (!chosen || !['READY','AVAILABLE_UNLOADED','LOADING'].includes(chosen.status) || candidateCount > comparisonMaxCandidates));
-  byId("comparison-model").disabled = comparisonBusy;
+  const multi=multiMode();
+  const selected=comparisonModels.filter(m=>multiPipelineKeys.has(m.model_key) && ['READY','AVAILABLE_UNLOADED','LOADING'].includes(m.status));
+  byId('comparison-multi-controls').hidden=!multi;
+  byId('page-comparison').querySelector('.comparison-layout').classList.toggle('multi-layout',multi);
+  byId('comparison-multi-mode').disabled=comparisonBusy;
+  byId('comparison-pipeline-options').disabled=comparisonBusy;
+  byId('multi-select-available').disabled=comparisonBusy;byId('multi-clear').disabled=comparisonBusy;
+  byId("comparison-button").disabled = !comparisonModelsLoaded || comparisonBusy || candidateCount === 0 || (comparisonRegistry && ((multi ? !selected.length : !chosen || !['READY','AVAILABLE_UNLOADED','LOADING'].includes(chosen.status)) || candidateCount > comparisonMaxCandidates));
+  byId("comparison-model").disabled = comparisonBusy || multi;
+  byId('comparison-button').textContent=multi ? 'Chạy so sánh nhiều pipeline' : 'Chạy đối sánh';
+  renderChosenModel();
   byId("clear-comparison-selection").disabled = draftSelection.size === 0 && savedSelection.size === 0;
 }
 
@@ -684,6 +741,16 @@ function initControls() {
     try { localStorage.setItem('robonose.comparison-model.v1', byId('comparison-model').value); } catch {}
     renderChosenModel(); renderComparisonSelection();
   });
+  byId('comparison-multi-mode').addEventListener('change',renderComparisonSelection);
+  byId('comparison-pipeline-options').addEventListener('change',event=>{
+    const key=event.target.dataset.multiPipeline;if (!key)return;
+    if(event.target.checked)multiPipelineKeys.add(key);else multiPipelineKeys.delete(key);
+    renderComparisonSelection();
+  });
+  byId('multi-select-available').addEventListener('click',()=>{
+    multiPipelineKeys=new Set(comparisonModels.filter(m=>['READY','AVAILABLE_UNLOADED','LOADING'].includes(m.status)).map(m=>m.model_key));renderPipelineChoices();renderComparisonSelection();
+  });
+  byId('multi-clear').addEventListener('click',()=>{multiPipelineKeys.clear();renderPipelineChoices();renderComparisonSelection();});
   byId('clear-comparison-selection').addEventListener('click', () => {
     try {
       localStorage.setItem(selectionKey, '[]');
@@ -783,7 +850,7 @@ function initControls() {
     target.innerHTML = '<div class="empty-state">Đang mã hóa và xếp hạng.</div>';
     try {
       const job = await api("/api/inference/compare", {method: "POST", body: JSON.stringify({
-        reference_id: referenceId, candidate_ids: candidates, ...(comparisonRegistry ? {model_key: byId("comparison-model").value} : {})
+        reference_id: referenceId, candidate_ids: candidates, ...(comparisonRegistry ? (multiMode() ? {model_keys: comparisonModels.filter(m=>multiPipelineKeys.has(m.model_key) && ['READY','AVAILABLE_UNLOADED','LOADING'].includes(m.status)).map(m=>m.model_key)} : {model_key: byId("comparison-model").value}) : {})
       })});
       comparisonJob = job.job_id;
     } catch (error) {

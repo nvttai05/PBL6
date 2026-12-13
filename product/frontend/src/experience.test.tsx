@@ -47,9 +47,10 @@ describe('AI / IoT redesign keeps system state honest', () => {
   it('opens each primary task with its own purpose', async () => {
     mockAPI(); render(<BrowserRouter><UserDashboard /></BrowserRouter>)
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Xin chào, Test' })).toBeInTheDocument())
-    for (const [label, purpose] of [['Đăng ký mẫu mùi', 'ENROLLMENT'], ['Xác minh danh tính', 'VERIFICATION'], ['Nhận diện danh tính', 'IDENTIFICATION']]) {
-      expect(screen.getByRole('link', { name: new RegExp(label) })).toHaveAttribute('href', '/app/identity?purpose=' + purpose)
+    for (const [label, route] of [['Đăng ký mẫu mùi', '/app/enroll'], ['Nhận diện danh tính', '/app/identify']]) {
+      expect(screen.getByRole('link', { name: new RegExp(label) })).toHaveAttribute('href', route)
     }
+    expect(screen.queryByRole('link', { name: /Xác minh danh tính/ })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Phát hiện cà phê/ })).toHaveAttribute('href', '/app/coffee')
     expect(screen.getByRole('img', { name: /Biểu đồ chung 5 cảm biến/ })).toBeInTheDocument()
     expect(screen.queryByText('AI INFERENCE')).not.toBeInTheDocument()

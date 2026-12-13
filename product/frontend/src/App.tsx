@@ -4,7 +4,9 @@ import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, use
 import { api, ApiError, setCsrf } from './api'
 import { Empty, Glyph, Mark } from './components'
 import type { AuditLog, Auth, User } from './types'
-import { Backups, Capture, Help, Library, MeasurementPage, MeasurementTracker, ModeBanner, People } from './workflows'
+import { Backups, Help, Library, MeasurementPage, MeasurementTracker, ModeBanner, People } from './workflows'
+
+import { Capture } from './simple-workflows'
 
 import { AdminDashboardView, DevicePage, MonitoringPage, ScentFingerprint, UserDashboard } from './experience'
 
@@ -51,6 +53,14 @@ function AuthPage({ register = false }: { register?: boolean }) {
   </div>
 }
 
+function LegacyCaptureRoute() {
+  const location = useLocation(), params = new URLSearchParams(location.search)
+  const route = params.get('purpose') === 'ENROLLMENT' || !params.has('purpose') ? '/app/enroll' : '/app/identify'
+  if (params.get('purpose') === 'VERIFICATION') params.set('notice', 'verification-removed')
+  params.delete('purpose')
+  return <Navigate to={route + (params.size ? '?' + params.toString() : '')} replace />
+}
+
 function Protected({ admin = false, children }: { admin?: boolean; children: ReactNode }) {
   const { auth } = useAuth()
   if (!auth) return <Navigate to="/login" replace />
@@ -65,7 +75,7 @@ function Layout({ admin = false }: { admin?: boolean }) {
   const links = admin ? [
     ['', 'grid', 'Tổng quan'], ['/device', 'wave', 'Thiết bị & tín hiệu'], ['/users', 'person', 'Tài khoản'], ['/persons', 'fingerprint', 'Hồ sơ danh tính'], ['/samples', 'database', 'Mẫu mùi'], ['/backups', 'shield', 'Sao lưu'], ['/logs', 'clock', 'Nhật ký'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
   ] : [
-    ['', 'grid', 'Tổng quan'], ['/identity?purpose=ENROLLMENT', 'fingerprint', 'Đăng ký mẫu mùi'], ['/identity?purpose=VERIFICATION', 'shield', 'Xác minh danh tính'], ['/identity?purpose=IDENTIFICATION', 'scan', 'Nhận diện danh tính'], ['/coffee', 'wave', 'Phát hiện cà phê'], ['/history', 'database', 'Thư viện mẫu'], ['/persons', 'person', 'Hồ sơ danh tính'], ['/monitor', 'wave', 'Giám sát cảm biến'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
+    ['', 'grid', 'Tổng quan'], ['/enroll', 'fingerprint', 'Đăng ký mẫu mùi'], ['/identify', 'scan', 'Nhận diện danh tính'], ['/coffee', 'wave', 'Phát hiện cà phê'], ['/history', 'database', 'Thư viện mẫu'], ['/persons', 'person', 'Hồ sơ danh tính'], ['/monitor', 'wave', 'Giám sát cảm biến'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
   ]
   function selectedPath(path: string) { const [url, query] = path.split('?'); return location.pathname === prefix + url && (!query || new URLSearchParams(location.search).get('purpose') === new URLSearchParams(query).get('purpose') || (!location.search && query.includes('ENROLLMENT'))) }
   const selected = links.find(([path]) => selectedPath(path))?.[2] || (location.pathname.includes('/measurements/') ? 'Theo dõi lượt đo' : 'RoboNose')
@@ -84,7 +94,7 @@ function Layout({ admin = false }: { admin?: boolean }) {
       <main className="main" id="main-content"><ModeBanner />{!location.pathname.includes('/measurements/') && <MeasurementTracker key={auth!.user.id} userId={auth!.user.id} compact />}
         <Routes><Route index element={admin ? <AdminDashboardView /> : <UserDashboard />} /><Route path="account" element={<Account />} /><Route path="help" element={<Help />} />
           <Route path="measurements/:identifier" element={<MeasurementPage userId={auth!.user.id} />} />
-          {admin ? <><Route path="users" element={<Accounts />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Quản lý thông tin và sự đồng ý sử dụng mẫu." /><People /></>} /><Route path="samples" element={<Library admin />} /><Route path="backups" element={<Backups />} /><Route path="device" element={<DevicePage />} /><Route path="logs" element={<Logs />} /></> : <><Route path="identity" element={<Capture />} /><Route path="coffee" element={<Capture key="coffee" coffee />} /><Route path="history" element={<Library />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Tạo hồ sơ trước khi đăng ký mẫu mùi." /><People /></>} /><Route path="monitor" element={<MonitoringPage />} /></>}
+          {admin ? <><Route path="users" element={<Accounts />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Quản lý thông tin và sự đồng ý sử dụng mẫu." /><People /></>} /><Route path="samples" element={<Library admin />} /><Route path="backups" element={<Backups />} /><Route path="device" element={<DevicePage />} /><Route path="logs" element={<Logs />} /></> : <><Route path="identity" element={<LegacyCaptureRoute />} /><Route path="enroll" element={<Capture key="enroll" />} /><Route path="identify" element={<Capture key="identify" purpose="IDENTIFICATION" />} /><Route path="coffee" element={<Capture key="coffee" coffee />} /><Route path="history" element={<Library />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Tạo hồ sơ trước khi đăng ký mẫu mùi." /><People /></>} /><Route path="monitor" element={<MonitoringPage />} /></>}
           <Route path="*" element={<Navigate to={prefix} replace />} />
         </Routes>
       </main><footer><span>RoboNose / AI-powered Electronic Nose System</span><span>PBL6 · Một trạm, một lượt đo</span></footer>

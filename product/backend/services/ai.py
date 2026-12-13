@@ -8,7 +8,8 @@ import time
 from typing import Protocol
 
 from sqlalchemy import select
-from ..models import InferenceResult, Measurement, OdorSample, Person
+from sqlalchemy.exc import SQLAlchemyError
+from ..models import InferenceResult, Measurement, OdorSample, Person, User
 
 
 class AIAdapter(Protocol):
@@ -44,7 +45,7 @@ def load_adapter(settings):
     if settings.ai_adapter=='unconfigured':return UnconfiguredAI()
     _,module,cls=settings.ai_adapter.split(':',2)
     adapter_class=getattr(importlib.import_module(module),cls)
-    instance=adapter_class(settings) if settings.ai_adapter=='plugin:product.ai_extensions.legacy_models:LegacyModelsAI' else adapter_class()
+    instance=adapter_class(settings) if settings.ai_adapter in ('plugin:product.ai_extensions.legacy_models:LegacyModelsAI','plugin:product.ai_extensions.gallery_z_bme:GalleryZBMEAI') else adapter_class()
     for method in ('get_model_status','prepare_reference','verify','identify','detect_coffee'):
         if not callable(getattr(instance,method,None)):raise ValueError('AI plugin is missing '+method)
     return instance
@@ -56,14 +57,19 @@ class AIService:
         self.adapter=load_adapter(settings)
         self.queue=queue.Queue(16);self.stop=threading.Event();self.stalled=False
         self.submit_lock=threading.Lock()
+        self.enqueued=set();self.auto_offset=0
         with sessions() as db:
             for row in db.scalars(select(InferenceResult).where(InferenceResult.status.in_(('PENDING','RUNNING')))):
-                row.status='FAILED';row.payload={'reason':'BACKEND_INTERRUPTED'};row.finished_at=int(time.time())
+                if row.idempotency_key.startswith('auto:'):
+                    row.status='PENDING';row.payload={};row.finished_at=None
+                else:
+                    row.status='FAILED';row.payload={'reason':'BACKEND_INTERRUPTED'};row.finished_at=int(time.time())
             db.commit()
         self.worker=threading.Thread(target=self._run,daemon=True,name='product-ai');self.worker.start()
+        self.automation=threading.Thread(target=self._automate,daemon=True,name='product-ai-workflow');self.automation.start()
 
     def status(self):
-        return {t:self.adapter.get_model_status(t) for t in ('IDENTIFICATION','VERIFICATION','COFFEE','REFERENCE')}
+        return {t:self.adapter.get_model_status(t) for t in ('IDENTIFICATION','COFFEE','REFERENCE')}
 
     def sample_input(self,db,sample):
         m=db.get(Measurement,sample.measurement_id)
@@ -77,9 +83,10 @@ class AIService:
         return {'id':sample.id,'person_id':sample.reference_person_id,'raw_path':str(raw),
             'metadata':metadata,'raw_sha256':sample.raw_sha256,'config':m.config,
             'phase_intervals':metadata.get('intervals',[]),'collection_protocol_version':m.config['collection_protocol_version'],
-            'mode':sample.mode,'qc':sample.qc}
+            'mode':sample.mode,'qc':{} if getattr(self.adapter,'prepare_existing',False) else sample.qc}
 
     def submit(self,owner,sample,task,target,key):
+        if task=='VERIFICATION':raise ValueError('Chức năng xác minh 1:1 đã bỏ; sử dụng nhận diện danh tính')
         with self.submit_lock,self.sessions() as db:
             previous=db.scalar(select(InferenceResult).where(InferenceResult.requested_by==owner.id,InferenceResult.idempotency_key==key))
             if previous:
@@ -87,7 +94,58 @@ class AIService:
                 return previous
             if self.stalled or self.queue.full():raise ValueError('AI worker is busy; retry later')
             row=InferenceResult(sample_id=sample.id,requested_by=owner.id,task=task,target_person_id=target,idempotency_key=key)
-            db.add(row);db.commit();self.queue.put_nowait(row.id);return row
+            db.add(row);db.commit();self.queue.put_nowait(row.id);self.enqueued.add(row.id);return row
+
+    def _automate(self):
+        while not self.stop.wait(.6):
+            if self.stalled:continue
+            try:
+                # Durable PENDING jobs survive a restart; never resume acquisition here.
+                with self.submit_lock,self.sessions() as db:
+                    for row in db.scalars(select(InferenceResult).where(InferenceResult.status=='PENDING').order_by(InferenceResult.created_at).limit(32)):
+                        if row.id not in self.enqueued and not self.queue.full():
+                            self.queue.put_nowait(row.id);self.enqueued.add(row.id)
+                with self.sessions() as db:
+                    pairs=list(db.execute(select(OdorSample,Measurement).join(Measurement,Measurement.id==OdorSample.measurement_id)
+                        .where(OdorSample.finalized.is_(True),OdorSample.process_status=='COMPLETE')
+                        .order_by(OdorSample.created_at.desc(),OdorSample.id).offset(self.auto_offset).limit(64)))
+                    self.auto_offset=self.auto_offset+64 if len(pairs)==64 else 0
+                    # Prepare references before submitting query jobs. No UI tab is required.
+                    pairs.sort(key=lambda pair:pair[0].reference_status!='REGISTERED')
+                    for sample,m in pairs:
+                        if self.stop.is_set() or self.queue.full():break
+                        automatic=m.config.get('user_workflow_version')=='simple_user.v1'
+                        if sample.reference_status=='REGISTERED':
+                            if not automatic and not getattr(self.adapter,'prepare_existing',False):continue
+                            person=db.get(Person,sample.reference_person_id)
+                            if not person or not person.consent or person.status!='ACTIVE':continue
+                            task='REFERENCE';target=person.id
+                        elif automatic and m.purpose in ('IDENTIFICATION','COFFEE'):
+                            task=m.purpose;target=None
+                        else:continue
+                        status=self.adapter.get_model_status(task)
+                        if status.get('status')!='READY':continue
+                        version=status.get('model_version') or 'configured'
+                        key='auto:'+sample.id+':'+task+':'+hashlib.sha256(version.encode()).hexdigest()[:12] if task=='REFERENCE' else 'auto:'+m.id+':'+task
+                        existing=db.scalar(select(InferenceResult.id).where(InferenceResult.requested_by==sample.owner_id,InferenceResult.idempotency_key==key))
+                        if existing:continue
+                        if task=='IDENTIFICATION':
+                            refs=list(db.scalars(select(OdorSample).where(OdorSample.owner_id==sample.owner_id,OdorSample.mode==sample.mode,OdorSample.reference_status=='REGISTERED')))
+                            pending=False
+                            for ref in refs:
+                                p=db.get(Person,ref.reference_person_id)
+                                if not p or not p.consent or p.status!='ACTIVE':continue
+                                ref_version=self.adapter.get_model_status('REFERENCE').get('model_version') or 'configured'
+                                if ref_version in ref.qc.get('pipeline_artifacts',{}):continue
+                                ref_key='auto:'+ref.id+':REFERENCE:'+hashlib.sha256(ref_version.encode()).hexdigest()[:12]
+                                ref_job=db.scalar(select(InferenceResult).where(InferenceResult.sample_id==ref.id,InferenceResult.idempotency_key==ref_key))
+                                if not ref_job or ref_job.status in ('PENDING','RUNNING'):pending=True
+                            if pending:continue
+                        owner=db.get(User,sample.owner_id)
+                        if owner and owner.status=='ACTIVE':self.submit(owner,sample,task,target,key)
+            except (ValueError,OSError,RuntimeError,SQLAlchemyError):
+                # Persisted requests are revisited next tick, without losing raw or reopening COM.
+                continue
 
     def _compute(self,identifier):
         with self.sessions() as db:
@@ -107,7 +165,9 @@ class AIService:
                     if not p or not p.consent or p.status!='ACTIVE' or p.owner_id!=sample.owner_id:continue
                     if row.task=='VERIFICATION' and p.id!=row.target_person_id:continue
                     if r.id==sample.id or r.raw_sha256==sample.raw_sha256:continue
-                    refs.append(self.sample_input(db,r))
+                    if getattr(self.adapter,'prepare_existing',False) and info['model_version'] not in r.qc.get('pipeline_artifacts',{}):continue
+                    try:refs.append(self.sample_input(db,r))
+                    except (ValueError,OSError,KeyError):continue
                 if not refs:return 'NO_REFERENCE',{'reason':'No usable reference in permitted gallery'},False
             if row.task=='COFFEE':result=self.adapter.detect_coffee(query)
             elif row.task=='VERIFICATION':result=self.adapter.verify(query,row.target_person_id,refs)
@@ -133,6 +193,9 @@ class AIService:
             payload={**result,'model_version':info.get('model_version'),'preprocessing_version':info.get('preprocessing_version'),
                 'raw_sha256':sample.raw_sha256,'collection_protocol_version':query['collection_protocol_version'],
                 'reference_snapshot':[{'sample_id':r['id'],'person_id':r['person_id'],'raw_sha256':r['raw_sha256']} for r in refs]}
+            for candidate in payload.get('candidates',[]):
+                p=db.get(Person,candidate.get('person_id'))
+                if p and p.owner_id==sample.owner_id and p.consent and p.status=='ACTIVE':candidate['display_name']=p.display_name
             # JSON/finite validation avoids persisting NaN or arbitrary objects.
             json.dumps(payload,allow_nan=False)
             return 'SUCCEEDED',payload,bool(info.get('synthetic'))
@@ -170,15 +233,20 @@ class AIService:
                         person=db.get(Person,sample.reference_person_id) if sample.reference_person_id else None
                         if (sample.reference_status=='REGISTERED' and sample.reference_person_id==row.target_person_id
                                 and person and person.consent and person.status=='ACTIVE'):
-                            sample.qc={**sample.qc,'ai_ready':True,'feature_artifact':payload,'model_version':payload.get('model_version')}
+                            version=payload.get('model_version')
+                            artifacts={**sample.qc.get('pipeline_artifacts',{}),version:payload}
+                            sample.qc={**sample.qc,'ai_ready':True,'pipeline_artifacts':artifacts,'model_version':version,
+                                **({} if getattr(self.adapter,'prepare_existing',False) else {'feature_artifact':payload})}
                         else:
                             row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_CHANGED_OR_REVOKED_DURING_JOB'}
                     db.commit()
             except Exception:
                 self.stalled=True
-            finally:self.queue.task_done()
+            finally:
+                with self.submit_lock:self.enqueued.discard(identifier)
+                self.queue.task_done()
 
     def close(self):
-        self.stop.set();self.worker.join(self.settings.ai_timeout_s+1)
+        self.stop.set();self.automation.join(timeout=2);self.worker.join(self.settings.ai_timeout_s+1)
         close=getattr(self.adapter,'close',None)
         if callable(close):close()

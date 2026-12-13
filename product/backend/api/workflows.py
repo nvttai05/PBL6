@@ -6,7 +6,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import Field
-from sqlalchemy import select, func, or_
+from sqlalchemy import select, func, or_, literal_column
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -25,7 +25,7 @@ class PersonInput(StrictInput):
 
 
 class MeasureInput(StrictInput):
-    purpose: str = Field(pattern='^(ENROLLMENT|VERIFICATION|IDENTIFICATION|COFFEE)$')
+    purpose: str = Field(pattern='^(ENROLLMENT|IDENTIFICATION|COFFEE)$')
     person_id: str | None = None
     name: str = Field(default='',max_length=100)
     idempotency_key: str = Field(min_length=8,max_length=100)
@@ -57,7 +57,7 @@ class TimingInput(StrictInput):
 
 
 class InferInput(StrictInput):
-    task: str = Field(pattern='^(REFERENCE|VERIFICATION|IDENTIFICATION|COFFEE)$')
+    task: str = Field(pattern='^(REFERENCE|IDENTIFICATION|COFFEE)$')
     target_person_id: str | None = None
     idempotency_key: str = Field(min_length=8,max_length=100)
 
@@ -185,7 +185,14 @@ def measurement(identifier:str,request:Request,user:User=Depends(current_user),d
     m=owned(db,Measurement,identifier,user)
     sample=db.scalar(select(OdorSample).where(OdorSample.measurement_id==m.id))
     s=request.app.state.station.snapshot(user.role=='ADMIN')
-    return {**view(m), 'sample_id':sample.id if sample else None,'device':s if s['active_measurement_id']==m.id else None}
+    person=db.get(Person,m.person_id) if m.person_id else None
+    task='REFERENCE' if m.purpose=='ENROLLMENT' else m.purpose
+    job=db.scalar(select(InferenceResult).where(InferenceResult.sample_id==sample.id,InferenceResult.task==task)
+        .order_by(InferenceResult.created_at.desc(),literal_column('inference_results.rowid').desc())) if sample else None
+    return {**view(m), 'sample_id':sample.id if sample else None,'person_name':person.display_name if person else None,
+        'reference_status':sample.reference_status if sample else None,'workflow_job':view(job) if job else None,
+        'ai_status':request.app.state.ai.adapter.get_model_status(task),
+        'device':s if s['active_measurement_id']==m.id else None}
 
 
 @router.patch('/measurements/{identifier}')
@@ -235,7 +242,10 @@ def revoke(identifier:str,user:User=Depends(csrf_user),db:Session=Depends(db_ses
 def infer(identifier:str,data:InferInput,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
     s=owned(db,OdorSample,identifier,user)
     if not s.finalized or s.process_status!='COMPLETE':raise HTTPException(409,'Chỉ chạy AI trên mẫu COMPLETE đã chốt')
-    if data.task in ('VERIFICATION','REFERENCE'):
+    if data.idempotency_key.startswith('auto:'):raise HTTPException(422,'Idempotency key dành cho hệ thống')
+    if data.task=='REFERENCE':
+        data.target_person_id=s.reference_person_id
+        if not data.target_person_id:raise HTTPException(409,'Mẫu chưa đăng ký cho hồ sơ')
         p=owned(db,Person,data.target_person_id,user)
         if not p.consent:raise HTTPException(409,'Đồng ý sử dụng hồ sơ đã thu hồi')
     elif data.target_person_id:raise HTTPException(422,'Task này không nhận danh tính đích')

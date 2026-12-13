@@ -9,9 +9,10 @@ import sys
 import threading
 import uuid
 from .ensemble import MEMBERS, ENSEMBLES, validate_profile
+from .handoff_catalog import HANDOFF_KEYS, RECONSTRUCTED_KEYS, staged_entries
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = ('legacy_rescnn64', 'v3', 'v4', 'features36') + ENSEMBLES
+KEYS = ('legacy_rescnn64', 'v3', 'v4', 'features36') + ENSEMBLES + HANDOFF_KEYS
 FOLDERS = {'v3': '01_V3', 'v4': '02_V4', 'features36': '03_Features36_Euclid'}
 
 
@@ -43,6 +44,8 @@ class ComparisonModels:
         if not 1 <= self.ensemble_timeout <= 300:
             raise ValueError('Invalid ensemble timeout')
         self._ensemble_preflight()
+        self.items.update(staged_entries(ROOT, self.config))
+        self._reconstructed_preflight()
         model_dir=getattr(legacy,'model_dir',None) or getattr(legacy,'options',{}).get('model_dir')
         self.legacy_dir=Path(model_dir).resolve() if model_dir else None
         self.legacy_files={}
@@ -66,6 +69,20 @@ class ComparisonModels:
         return names
 
     def _verify(self, key):
+        if key=='v4_unfiltered':
+            return hashlib.sha256((self._verify('v4')+'unfiltered_bundle.v1').encode()).hexdigest()
+        if key in RECONSTRUCTED_KEYS:
+            path=ROOT/self.config.get('handoff_manifest','configs/dev_handoff_manifest.json')
+            manifest=json.loads(path.read_text(encoding='utf-8'))
+            root=(ROOT/manifest['root']).resolve()
+            for name,expected in manifest['files'].items():
+                target=(root/name).resolve()
+                if not target.is_relative_to(root) or sha(target)!=expected:
+                    raise ValueError('Handoff artifact changed: '+name)
+            snapshot={'key':key,'manifest':manifest,'manifest_sha256':sha(path),
+                      'members':{m:self._verify('v4_unfiltered' if m=='v4' else m) for m in MEMBERS},
+                      'source':sha(Path(__file__).with_name('handoff_bme.py'))}
+            return hashlib.sha256(json.dumps(snapshot,sort_keys=True).encode()).hexdigest()
         if key in ENSEMBLES:
             if not self.profiles_path or sha(self.profiles_path) != self.profiles_hash:
                 raise ValueError('Ensemble profiles changed; restart required')
@@ -173,6 +190,29 @@ class ComparisonModels:
             'reason':self.dependency_error or (None if old.get('synthetic_prediction') is False else 'Legacy real model not configured')}
         return [items[k] for k in KEYS]
 
+    def _reconstructed_preflight(self):
+        if not self.config.get('enable_reconstructed_bme'):return
+        for key in RECONSTRUCTED_KEYS:
+            item=self.items[key]
+            try:
+                if not item.get('artifact_verified'):raise ValueError(item.get('reason','Invalid handoff artifacts'))
+                members={m:deepcopy(self.items[m]) for m in MEMBERS}
+                if any(v['status']=='UNAVAILABLE' for v in members.values()):
+                    raise ValueError('Base model unavailable')
+                members['v4'].update(model_key='v4_unfiltered',runtime_smoothing='none',
+                    configuration='V4/median60/std_base/none',pipeline_fingerprint=self._verify('v4_unfiltered'),
+                    smoothing_note='Không lọc: dependency riêng cho BME tái dựng; không thay V4 MA3 hiện tại.')
+                item.update(status='AVAILABLE_UNLOADED',members=members,
+                    pipeline_fingerprint=self._verify(key),metric='reconstructed_z_bme',
+                    runtime_provenance='USER_APPROVED_RECONSTRUCTION_NOT_ORIGINAL_PARITY',
+                    runtime_smoothing='v4_unfiltered',
+                    experimental=True,original_runtime_parity=False,configuration=key+'/reconstructed.v1',
+                    display_name=item['display_name']+' · tái dựng thử nghiệm',
+                    reconstruction_note='Tái dựng theo tài liệu; chưa xác nhận khớp runtime gốc. V4 không lọc.')
+                item.pop('reason',None);item.pop('blocker',None)
+            except (OSError,ValueError,KeyError) as exc:
+                item.update(status='UNAVAILABLE',reason=str(exc))
+
     def selection(self, key):
         if key not in KEYS:raise ValueError('Unknown comparison model')
         if key == 'legacy_rescnn64':
@@ -186,15 +226,44 @@ class ComparisonModels:
             raise ValueError(item.get('reason') or 'Comparison model unavailable')
         return item
 
+    def batch_selection(self, keys):
+        if not isinstance(keys, list) or not 1 <= len(keys) <= len(KEYS):
+            raise ValueError('Select at least one pipeline, within registry limit')
+        if not all(isinstance(k, str) for k in keys) or len(set(keys))!=len(keys):
+            raise ValueError('Pipeline keys must be unique strings')
+        selections = [self.selection(key) for key in keys]
+        dependencies = {}
+        for selection in selections:
+            if selection['model_key'] in ENSEMBLES or selection['model_key'] in RECONSTRUCTED_KEYS:
+                dependencies.update({m['model_key']:m for m in selection['members'].values()})
+            else:
+                dependencies[selection['model_key']] = selection
+        value = {'selections': selections, 'dependencies': dependencies}
+        fingerprint = hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+        return dict(value, model_key='multi_pipeline', configuration='common_gallery_top3.v1',
+                    pipeline_fingerprint=fingerprint)
+
+    def _selection_fingerprint(self, selection):
+        key = selection['model_key']
+        if key == 'multi_pipeline':
+            for member in [*selection['selections'], *selection['dependencies'].values()]:
+                if self._selection_fingerprint(member)!=member['pipeline_fingerprint']:
+                    raise ValueError('Batch pipeline changed after enqueue')
+            value = {name: selection[name] for name in ('selections','dependencies')}
+            return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+        return self._legacy_hash() if key=='legacy_rescnn64' else self._verify(key)
+
     def compare(self, reference_id, candidate_ids, selection):
         key=selection['model_key']
-        actual=self._legacy_hash() if key=='legacy_rescnn64' else self._verify(key)
+        actual=self._selection_fingerprint(selection)
         if actual!=selection['pipeline_fingerprint']:
             raise ValueError('Comparison artifact no longer matches queued job')
         request={'bundle':str(self.bundle),'roots':self.roots,'selection':selection,
                  'reference_id':reference_id,'candidate_ids':candidate_ids,
                  'manifest':self.manifest,'v4_smoothing':self.config.get('v4_smoothing'),
                  'legacy_dir':str(self.legacy_dir) if self.legacy_dir else None,'legacy_files':self.legacy_files}
+        needs_handoff=key in RECONSTRUCTED_KEYS or (key=='multi_pipeline' and any(s['model_key'] in RECONSTRUCTED_KEYS for s in selection['selections']))
+        request['handoff']=json.loads((ROOT/self.config.get('handoff_manifest','configs/dev_handoff_manifest.json')).read_text(encoding='utf-8')) if needs_handoff else None
         with self.lock:
             if self.closed:raise RuntimeError('Comparison worker is closed')
             if key in self.items:self.items[key]['status']='LOADING'
@@ -203,14 +272,14 @@ class ComparisonModels:
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             self.process=child
         try:
-            timeout = self.ensemble_timeout if key in ENSEMBLES else self.timeout
+            timeout = self.ensemble_timeout if key in ENSEMBLES or key in RECONSTRUCTED_KEYS or key=='multi_pipeline' else self.timeout
             stdout,stderr=child.communicate(json.dumps(request).encode(),timeout=timeout)
             if child.returncode:raise ValueError(stderr.decode('utf-8',errors='replace').strip()[-2000:] or 'Comparison child failed')
             result=json.loads(stdout)
-            actual=self._legacy_hash() if key=='legacy_rescnn64' else self._verify(key)
+            actual=self._selection_fingerprint(selection)
             if actual!=selection['pipeline_fingerprint']:
                 raise ValueError('Comparison assets changed during inference')
-            if key in ENSEMBLES:
+            if key in ENSEMBLES or key in RECONSTRUCTED_KEYS or key=='multi_pipeline':
                 self._save_trace(result)
             with self.lock:
                 if key in self.items:self.items[key]['status']='READY'

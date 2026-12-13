@@ -16,7 +16,7 @@
   "wait_stabilize_s": 60,
   "exposure_s": 120,
   "recovery_s": 60,
-  "ai_adapter": "plugin:product.ai_extensions.legacy_models:LegacyModelsAI",
+  "ai_adapter": "plugin:product.ai_extensions.gallery_z_bme:GalleryZBMEAI",
   "session_hours": 8,
   "cookie_secure": false,
   "allowed_origins": [
@@ -26,6 +26,6 @@
     "http://localhost:5173"
   ],
   "ai_cpu_threads": 1,
-  "ai_timeout_s": 30,
+  "ai_timeout_s": 120,
   "ai_model_dir": "models/rescnn64/20261119_053351_6b8717"
 }

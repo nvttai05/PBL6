@@ -44,7 +44,7 @@ def test_replace_query_preserves_raw_history_and_other_modes(ready,fast):
     assert ready.get('/api/v1/samples/'+old).json()['reference_status']=='REVOKED'
     assert ready.get('/api/v1/samples/'+new).json()['reference_status']=='REGISTERED'
     assert inference(ready,new,'REFERENCE',p['id'])['status']=='SUCCEEDED'
-    result=inference(ready,query,'VERIFICATION',p['id'])
+    result=inference(ready,query,'IDENTIFICATION')
     assert result['status']=='SUCCEEDED'
     assert [r['sample_id'] for r in result['payload']['reference_snapshot']]==[new]
     with ready.app.state.sessions() as db:

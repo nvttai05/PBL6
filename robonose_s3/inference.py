@@ -169,7 +169,7 @@ class InferenceCoordinator:
         except (OSError, UnicodeError, csv.Error) as error:
             return {"status": "UNAVAILABLE", "reason": f"Không đọc được tín hiệu. {error}"}
 
-    def submit_comparison(self, reference_id, candidate_ids, model_key=None):
+    def submit_comparison(self, reference_id, candidate_ids, model_key=None, model_keys=None):
         reference_id = str(reference_id or "").strip()
         candidates = [str(value).strip() for value in candidate_ids if str(value).strip()]
         if not reference_id:
@@ -184,9 +184,12 @@ class InferenceCoordinator:
             if reference_id in candidates or len(set(candidates))!=len(candidates):
                 raise ValueError('Duplicate or self trial in comparison')
             if len(candidates)>self.comparison_models.max_candidates:raise ValueError('Too many comparison candidates')
+            if model_keys is not None and model_key is not None:
+                raise ValueError('Use model_key or model_keys, not both')
             payload.update(reference_id=reference_id,candidate_ids=candidates,
-                selection=self.comparison_models.selection(model_key or 'legacy_rescnn64'))
-        elif model_key is not None:
+                selection=self.comparison_models.batch_selection(model_keys) if model_keys is not None
+                else self.comparison_models.selection(model_key or 'legacy_rescnn64'))
+        elif model_key is not None or model_keys is not None:
             raise ValueError('Comparison model registry is not configured')
         return self._submit("reference_comparison",payload)
 

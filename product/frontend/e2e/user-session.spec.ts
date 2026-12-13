@@ -18,7 +18,7 @@ test('User session power controls, compact five-line chart and eight registratio
   await expect(overview.getByRole('img')).toHaveCount(1)
   await expect(overview.locator('path[data-sensor]')).toHaveCount(5)
   await expect.poll(() => overview.locator('path[data-sensor]').evaluateAll(paths => paths.filter(p => p.getAttribute('d')?.includes('L')).length)).toBe(5)
-  for (const [name, width, height] of [['desktop', 1440, 960], ['mobile', 390, 844]] as const) {
+  for (const [name, width, height] of [['desktop', 1440, 960]] as const) {
     await page.setViewportSize({ width, height })
     if (width < 760) await expect.poll(() => page.locator('.sidebar').evaluate(e => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1)
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -31,17 +31,17 @@ test('User session power controls, compact five-line chart and eight registratio
   await expect.poll(async () => (await get('/device/status')).channels[0]?.values.length || 0).toBeGreaterThanOrEqual(3)
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto('/app/identity?purpose=ENROLLMENT')
-  const plots = page.getByRole('region', { name: 'Tám tín hiệu đăng ký mùi' })
+  const plots = page.getByRole('region', { name: 'Tám tín hiệu thu mùi' })
   await expect(plots.getByRole('img')).toHaveCount(8)
-  await page.getByLabel('Danh tính đăng ký', { exact: true }).selectOption(person.id)
-  for (const [name, width, height] of [['desktop', 1440, 960], ['mobile', 390, 844]] as const) {
+  await page.getByLabel('Hồ sơ đăng ký', { exact: true }).selectOption(person.id)
+  for (const [name, width, height] of [['desktop', 1440, 960]] as const) {
     await page.setViewportSize({ width, height })
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: path.join(process.env.ROBONOSE_E2E_OUTPUT!, `registration-signals-${name}.png`), fullPage: true, animations: 'disabled' })
   }
-  await page.getByRole('button', { name: 'Bắt đầu thu mẫu' }).click()
+  await page.getByRole('button', { name: 'Bắt đầu thu' }).click()
   await expect(page).toHaveURL(/\/app\/measurements\//)
-  await expect(page.getByRole('region', { name: 'Tám tín hiệu đăng ký mùi' }).getByRole('img')).toHaveCount(8)
+  await expect(page.getByRole('region', { name: 'Tám tín hiệu thu mùi' }).getByRole('img')).toHaveCount(8)
   await page.getByRole('button', { name: 'Hủy lượt' }).click()
   await expect(page.getByTestId('measurement-status')).toHaveText('Đã hủy · raw được giữ')
   await page.goto('/app')

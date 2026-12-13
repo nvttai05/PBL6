@@ -94,7 +94,7 @@ def test_unconfigured_model_and_consent_revocation(settings):
         result=inference(c,ref['sample_id'],'COFFEE');assert result['status']=='MODEL_NOT_CONFIGURED' and not result['synthetic']
         assert c.patch('/api/v1/persons/'+p['id'],json={'display_name':'An','consent':False}).status_code==200
         assert c.get('/api/v1/samples/'+ref['sample_id']).json()['reference_status']=='REVOKED'
-        assert c.post('/api/v1/samples/'+ref['sample_id']+'/inferences',json={'task':'VERIFICATION','target_person_id':p['id'],'idempotency_key':str(uuid.uuid4())}).status_code==409
+        assert c.post('/api/v1/samples/'+ref['sample_id']+'/inferences',json={'task':'REFERENCE','target_person_id':p['id'],'idempotency_key':str(uuid.uuid4())}).status_code==409
 
 
 def test_admin_configuration_maintenance_export_and_backup(settings):
@@ -105,6 +105,7 @@ def test_admin_configuration_maintenance_export_and_backup(settings):
         timing={'baseline_s':1,'wait_prepare_s':1,'wait_stabilize_s':1,'exposure_s':1,'recovery_s':1}
         assert c.patch('/api/v1/admin/settings',json=timing).status_code==200
         assert c.post('/api/v1/admin/device/actions',json={'action':'open'}).status_code==200
+        until(lambda:c.app.state.station.state=='READY')
         assert c.post('/api/v1/admin/device/actions',json={'action':'clean','seconds':2}).status_code==200
         until(lambda:c.app.state.station.active_id is None)
         rows=c.get('/api/v1/measurements').json();assert rows[0]['purpose']=='MAINTENANCE' and rows[0]['status']=='CANCELLED'

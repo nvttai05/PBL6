@@ -275,6 +275,16 @@
             <h2>Mẫu cần đối sánh</h2>
             <label>Model đối sánh<select id="comparison-model" aria-label="Model đối sánh"><option value="">Đang đọc model…</option></select></label>
             <p id="comparison-model-detail" class="model-detail"></p>
+            <div class="desktop-multi-tools">
+              <label><input type="checkbox" id="comparison-multi-mode"> So sánh nhiều pipeline (Top 3)</label>
+              <div id="comparison-multi-controls" hidden>
+                <details open id="multi-pipeline-selector"><summary>Chọn các pipeline cần so sánh</summary>
+                <div class="comparison-actions"><button type="button" id="multi-select-available">Chọn tất cả khả dụng</button><button type="button" id="multi-clear">Bỏ chọn pipeline</button></div>
+                <fieldset id="comparison-pipeline-options"><legend>Pipeline đối sánh</legend></fieldset>
+                </details>
+              </div>
+              <details><summary>Trạng thái gói pipeline mới</summary><div id="handoff-availability"></div></details>
+            </div>
             <label>Mẫu tham chiếu<input id="reference-id" list="trial-options" placeholder="Chọn hoặc nhập trial_id"></label>
             <p id="comparison-selection-status"></p>
             <div class="comparison-actions">

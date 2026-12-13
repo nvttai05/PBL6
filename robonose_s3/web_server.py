@@ -246,7 +246,7 @@ class RoboNoseWebApplication:
     def _record_inference(self, result):
         session = self.session
         details = result
-        if result.get('schema') == 'robonose.comparison.ensemble.v1':
+        if result.get('schema') in ('robonose.comparison.ensemble.v1','robonose.comparison.multi.v1','robonose.comparison.reconstructed_bme.v1'):
             details = {key: result.get(key) for key in ('model_key','model_id','status','winner_id',
                        'pipeline_fingerprint','trace_path','trace_saved','requested_count','used_count')}
         if session is not None and not session.stop_requested.is_set() and not session.finished.is_set():
@@ -473,7 +473,7 @@ class WebRequestHandler(BaseHTTPRequestHandler):
                 if not isinstance(candidates, list):
                     raise ValueError("candidate_ids must be a list")
                 self._json(self.app.inference.submit_comparison(
-                    payload.get("reference_id"), candidates,payload.get('model_key')), HTTPStatus.ACCEPTED)
+                    payload.get("reference_id"), candidates,payload.get('model_key'),payload.get('model_keys')), HTTPStatus.ACCEPTED)
             else:
                 self._error(HTTPStatus.NOT_FOUND, "Not found")
         except ValueError as error:

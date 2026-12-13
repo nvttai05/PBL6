@@ -308,6 +308,15 @@ footer { display: flex; justify-content: space-between; gap: 1rem; color: #60757
   footer { flex-direction: column; }
 }
 
+/* New comparison tools are desktop-only; existing mobile layout is preserved. */
+.desktop-multi-tools{display:none}
+@media(min-width:1024px){
+  .desktop-multi-tools{display:grid;gap:12px}.desktop-multi-tools label{display:flex;align-items:center;gap:10px}.desktop-multi-tools input[type=checkbox]{width:auto;min-height:0;accent-color:var(--teal)}
+  #comparison-pipeline-options{border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px;padding:12px}#comparison-pipeline-options label{font-size:.92rem}#comparison-pipeline-options label:has(input:disabled){opacity:.6}
+  #handoff-availability p{overflow-wrap:anywhere;font-size:.9rem}.comparison-layout.multi-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(400px,1fr);overflow:auto}.multi-layout .inference-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.multi-layout .inference-form h2,.multi-layout .desktop-multi-tools{grid-column:1/-1}.multi-layout .comparison-ranking{min-height:430px}
+  .multi-table-wrap{overflow-x:auto}.multi-table{border-collapse:collapse;width:100%;min-width:900px;font-size:.95rem}.multi-table th,.multi-table td{border-bottom:1px solid var(--line);padding:13px 10px;text-align:left;vertical-align:top}.multi-table th{color:var(--teal)}.multi-table td code{display:block;font-size:.76rem;overflow-wrap:anywhere;color:var(--muted)}.multi-table .multi-score{font-family:monospace;white-space:nowrap}.multi-table small{display:block;color:var(--muted);margin-top:5px}.multi-table button{padding:7px 12px}
+  #comparison-result pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:.85rem}
+}
 /* Sample-level late fusion uses its own scale, never a cosine track. */
 .rank-item.ensemble-item{grid-template-columns:38px minmax(0,1fr)}.ensemble-score{grid-column:2;min-width:0;overflow-wrap:anywhere}.ensemble-score span,.ensemble-score strong{display:block}.ensemble-score strong{font:600 1.1rem monospace}.ensemble-components{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font:0.85rem/1.5 monospace;overflow-wrap:anywhere}.ensemble-components span{min-width:0;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ensemble-summary p{margin:8px 0}.ensemble-warning{color:#fbbf24;font-weight:600}
 @media(max-width:600px){.ensemble-components{grid-template-columns:1fr}.rank-item.ensemble-item{gap:10px}}

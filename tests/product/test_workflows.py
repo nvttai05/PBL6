@@ -91,12 +91,12 @@ def test_register_two_references_query_reuse_all_ai_and_raw_integrity(ready,fast
     assert q['status']=='COMPLETED',q
     s=ready.get('/api/v1/samples/'+q['sample_id']).json()
     assert s['display_name'].startswith('sample3_') and s['reference_status']=='QUERY'
-    assert len(ready.get('/api/v1/samples?status=REGISTERED').json())==2
-    for task,target in [('REFERENCE',p['id']),('VERIFICATION',p['id']),('IDENTIFICATION',None),('COFFEE',None)]:
-        result=inference(ready,references[0] if task=='REFERENCE' else s['id'],task,target)
+    assert len(ready.get('/api/v1/samples?status=REGISTERED').json())==1
+    for task,target in [('REFERENCE',p['id']),('IDENTIFICATION',None),('COFFEE',None)]:
+        result=inference(ready,references[-1] if task=='REFERENCE' else s['id'],task,target)
         assert result['status']=='SUCCEEDED',result
         assert result['synthetic'] and result['payload']['model_version'].startswith('MOCK')
-    repeat=inference(ready,s['id'],'VERIFICATION',p['id']);assert repeat['status']=='SUCCEEDED'
+    repeat=inference(ready,s['id'],'IDENTIFICATION');assert repeat['status']=='SUCCEEDED'
     assert ready.app.state.station.state=='READY'
     with ready.app.state.sessions() as db:
         row=db.get(OdorSample,s['id']);folder=fast.data_root/row.folder
