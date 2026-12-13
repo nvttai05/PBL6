@@ -1,5 +1,7 @@
 # RoboNose local web dashboard
 
+Cập nhật 08/12/2026: trang Đối sánh có bốn model (ResCNN64 cũ, V3, V4, Features36), điểm theo metric và model chốt theo job. Danh sách mẫu có tìm kiếm không dấu và Bỏ chọn tất cả. V4 dùng MA3 đệm lặp biên chỉ nhánh filtered theo phê duyệt người dùng; Features36 giữ nền sát EXPOSURE kể cả WAIT có mùi. Cách chạy: [DEV_FOUR_MODELS_RUN.md](DEV_FOUR_MODELS_RUN.md); bằng chứng/giới hạn: [DEV_FOUR_MODELS_REPORT.md](DEV_FOUR_MODELS_REPORT.md). Các mô tả chỉ ResCNN64 bên dưới là nền tảng legacy.
+
 Web là presentation adapter của host hiện có. Nó không mở COM, không sở hữu
 timer pha, không điều khiển GPIO trực tiếp và không ghi/sửa raw. Mọi lệnh web
 được đưa vào `Session.post()` giống terminal; ESP32-S3 vẫn là phase owner trong

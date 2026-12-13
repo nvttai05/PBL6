@@ -1,0 +1,26 @@
+{
+  "model_id": "rescnn64:20261119_053351_6b8717",
+  "compatibility": {
+    "schema": "robonose.dataset.v1",
+    "sampling_hz": 1,
+    "pump_pwm_pct": 80,
+    "channel_map": {
+      "A0": "tgs2602",
+      "A1": "mq3_1",
+      "A2": "mq135_2",
+      "A3": "mq3_2"
+    },
+    "ads_lsb_v": 0.0001875,
+    "divider_factor": 1,
+    "profile_id": "s3_bringup_300_100_t2h2p4.v1",
+    "heater_requested_c": 300,
+    "heater_requested_ms": 100,
+    "os_t_applied": 2,
+    "os_h_applied": 2,
+    "os_p_applied": 4
+  },
+  "sha256": {
+    "model.pt": "50e0d6ee1c2a3edd3c0b1f2cd794e83adffe6202395789190d7bb5a3c3d2ea4a",
+    "model.json": "d5674a73901b1662f8e19cc9fb8c227d74153625966daae9146dc5f1a78ed064"
+  }
+}

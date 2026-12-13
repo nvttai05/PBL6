@@ -1,0 +1,3749 @@
+{
+  "oof_count": 47,
+  "results": {
+    "november_hardware": {
+      "fixed": {
+        "metrics": {
+          "n": 13,
+          "top1": 7,
+          "macro": 0.5125,
+          "mrr": 0.7205128205128205,
+          "query_auc": 0.5528846153846154,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              2,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.05,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6666666666666666,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.1111111111111111,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.8333333333333334,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "gallery": {
+        "metrics": {
+          "n": 13,
+          "top1": 10,
+          "macro": 0.8125,
+          "mrr": 0.8461538461538461,
+          "query_auc": 0.5896367521367522,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              5,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.2,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.05555555555555555,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "anchored_gate": {
+        "metrics": {
+          "n": 13,
+          "top1": 10,
+          "macro": 0.8125,
+          "mrr": 0.8397435897435898,
+          "query_auc": 0.5879273504273504,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              5,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7,
+            "state": "RANKED",
+            "weights": [
+              0.16952026174570187,
+              0.5551292507892487,
+              0.2753504874650495
+            ]
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED",
+            "weights": [
+              0.1750261367208964,
+              0.5510685631565407,
+              0.27390530012256276
+            ]
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.2,
+            "state": "RANKED",
+            "weights": [
+              0.17634083135891082,
+              0.541997179560152,
+              0.28166198908093704
+            ]
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "weights": [
+              0.17104710932965267,
+              0.5629247035270462,
+              0.26602818714330123
+            ]
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "weights": [
+              0.16633499812388125,
+              0.5603014111338043,
+              0.2733635907423144
+            ]
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5666666666666667,
+            "state": "RANKED",
+            "weights": [
+              0.1653842167453154,
+              0.5632127564442083,
+              0.2714030268104764
+            ]
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED",
+            "weights": [
+              0.16679682289928657,
+              0.5601771296617214,
+              0.27302604743899206
+            ]
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.25,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "weights": [
+              0.17221372011949504,
+              0.5502199021590508,
+              0.2775663777214542
+            ]
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.1666372517904049,
+              0.5596380661449593,
+              0.2737246820646358
+            ]
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "weights": [
+              0.16936548679392496,
+              0.5507802996301298,
+              0.2798542135759452
+            ]
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.1693443842524171,
+              0.5524607091796565,
+              0.27819490656792634
+            ]
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED",
+            "weights": [
+              0.17673201328889523,
+              0.5383098854638102,
+              0.2849581012472946
+            ]
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.17206397850747424,
+              0.5488075191564188,
+              0.279128502336107
+            ]
+          }
+        ]
+      },
+      "fixed_bme": {
+        "metrics": {
+          "n": 13,
+          "top1": 7,
+          "macro": 0.5125,
+          "mrr": 0.7205128205128205,
+          "query_auc": 0.5528846153846154,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              2,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.05,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6666666666666666,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.1111111111111111,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.8333333333333334,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "gallery_bme": {
+        "metrics": {
+          "n": 13,
+          "top1": 10,
+          "macro": 0.8125,
+          "mrr": 0.8461538461538461,
+          "query_auc": 0.5896367521367522,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              5,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.2,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.05555555555555555,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "anchored_bme": {
+        "metrics": {
+          "n": 13,
+          "top1": 10,
+          "macro": 0.8125,
+          "mrr": 0.8397435897435898,
+          "query_auc": 0.5879273504273504,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              5,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16952026174570187,
+              0.5551292507892487,
+              0.2753504874650495
+            ]
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1750261367208964,
+              0.5510685631565407,
+              0.27390530012256276
+            ]
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.2,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17634083135891082,
+              0.541997179560152,
+              0.28166198908093704
+            ]
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17104710932965267,
+              0.5629247035270462,
+              0.26602818714330123
+            ]
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16633499812388125,
+              0.5603014111338043,
+              0.2733635907423144
+            ]
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5666666666666667,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1653842167453154,
+              0.5632127564442083,
+              0.2714030268104764
+            ]
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16679682289928657,
+              0.5601771296617214,
+              0.27302604743899206
+            ]
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.25,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17221372011949504,
+              0.5502199021590508,
+              0.2775663777214542
+            ]
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1666372517904049,
+              0.5596380661449593,
+              0.2737246820646358
+            ]
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16936548679392496,
+              0.5507802996301298,
+              0.2798542135759452
+            ]
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1693443842524171,
+              0.5524607091796565,
+              0.27819490656792634
+            ]
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17673201328889523,
+              0.5383098854638102,
+              0.2849581012472946
+            ]
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17206397850747424,
+              0.5488075191564188,
+              0.279128502336107
+            ]
+          }
+        ]
+      },
+      "fixed_a1_bme": {
+        "metrics": {
+          "n": 13,
+          "top1": 7,
+          "macro": 0.5125,
+          "mrr": 0.7205128205128205,
+          "query_auc": 0.5528846153846154,
+          "coverage": 13,
+          "by_label": {
+            "Phúc": [
+              5,
+              8
+            ],
+            "Tài": [
+              2,
+              5
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "0e3e2d1a-423c-46d2-baf4-63ffb732844b",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.65,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.05,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "ff7458e9-b174-48a8-b20b-32909ed34844",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "afa070e7-f04d-4554-ae09-99dd7323977d",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5333333333333333,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "b6d5a321-7539-4a69-81af-ee6d06fc3975",
+            "label": "Phúc",
+            "day": "2026-11-23",
+            "winner": "00e04a6f-81c9-4c9b-929d-0f845d6d1892",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6666666666666666,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "3c6f33f0-68fc-487e-a3c4-1a6ccfe6efba",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.16666666666666666,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "9297af5a-77a8-4846-b7bc-42f06d1da100",
+            "label": "Phúc",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.1111111111111111,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "2966df95-142e-42ee-911b-5cd4323317f6",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.8333333333333334,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "6cbc63d5-9b86-4b0f-8004-f3a31c7d75bb",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "56b6a5d4-af97-4447-a0b0-df674d9f133c",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9375,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "215e0f49-a0ce-44c7-ba9b-f6238b96efc8",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "b72e106a-c812-4cc5-adc6-4520bceafcb4",
+            "label": "Tài",
+            "day": "2026-11-25",
+            "winner": "852e9296-b978-4f6c-bfb2-dd4cf778bbfb",
+            "prediction": "Phúc",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.875,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          }
+        ]
+      }
+    },
+    "december_cross": {
+      "fixed": {
+        "metrics": {
+          "n": 18,
+          "top1": 10,
+          "macro": 0.5119047619047619,
+          "mrr": 0.6263227513227513,
+          "query_auc": 0.6305803243159565,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              1,
+              4
+            ],
+            "toan": [
+              5,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "9189b8d3-35fb-40d1-8097-9c78b1ed064f",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.08333333333333333,
+            "query_auc": 0.3466666666666667,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.26666666666666666,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.25,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5576923076923077,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.74,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5933333333333334,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.3448275862068966,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9318181818181818,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8636363636363636,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.14285714285714285,
+            "query_auc": 0.7954545454545454,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8585858585858586,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "gallery": {
+        "metrics": {
+          "n": 18,
+          "top1": 9,
+          "macro": 0.46428571428571425,
+          "mrr": 0.6026353276353277,
+          "query_auc": 0.6447965210608889,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              1,
+              4
+            ],
+            "toan": [
+              4,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "9189b8d3-35fb-40d1-8097-9c78b1ed064f",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.08333333333333333,
+            "query_auc": 0.3466666666666667,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.29333333333333333,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.2692307692307692,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5961538461538461,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.74,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "7ad3d344-922a-479e-9418-488b64f850c1",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.58,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.39080459770114945,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8787878787878788,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.8409090909090909,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9292929292929293,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.898989898989899,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "anchored_gate": {
+        "metrics": {
+          "n": 18,
+          "top1": 8,
+          "macro": 0.41666666666666663,
+          "mrr": 0.5748575498575499,
+          "query_auc": 0.6454038766682445,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              1,
+              4
+            ],
+            "toan": [
+              3,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "9189b8d3-35fb-40d1-8097-9c78b1ed064f",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.08333333333333333,
+            "query_auc": 0.3466666666666667,
+            "state": "RANKED",
+            "weights": [
+              0.17061956029001163,
+              0.5556217888862406,
+              0.2737586508237478
+            ]
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.30666666666666664,
+            "state": "RANKED",
+            "weights": [
+              0.16880661695102422,
+              0.5538889961997272,
+              0.2773043868492485
+            ]
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5,
+            "state": "RANKED",
+            "weights": [
+              0.1748420348353808,
+              0.5387534410721524,
+              0.28640452409246686
+            ]
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.2692307692307692,
+            "state": "RANKED",
+            "weights": [
+              0.16942851386483312,
+              0.5497384202437914,
+              0.28083306589137547
+            ]
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "weights": [
+              0.16678566850823784,
+              0.5594690803483137,
+              0.27374525114344844
+            ]
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED",
+            "weights": [
+              0.1698418285256564,
+              0.5522066693689667,
+              0.2779515021053769
+            ]
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.5769230769230769,
+            "state": "RANKED",
+            "weights": [
+              0.17014705573595185,
+              0.5544343487232631,
+              0.2754185955407851
+            ]
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7466666666666667,
+            "state": "RANKED",
+            "weights": [
+              0.16864943264642662,
+              0.552619055848758,
+              0.27873151150481534
+            ]
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "7ad3d344-922a-479e-9418-488b64f850c1",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.5866666666666667,
+            "state": "RANKED",
+            "weights": [
+              0.15320026150849755,
+              0.598374379497408,
+              0.24842535899409457
+            ]
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED",
+            "weights": [
+              0.1574727973874524,
+              0.5787596251581292,
+              0.26376757745441853
+            ]
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.39080459770114945,
+            "state": "RANKED",
+            "weights": [
+              0.1697646325633103,
+              0.554457479240214,
+              0.2757778881964757
+            ]
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "weights": [
+              0.16966616413757185,
+              0.5550089409780075,
+              0.27532489488442063
+            ]
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8863636363636364,
+            "state": "RANKED",
+            "weights": [
+              0.17073432035895353,
+              0.5486657749603914,
+              0.28059990468065515
+            ]
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.8560606060606061,
+            "state": "RANKED",
+            "weights": [
+              0.16691130560060322,
+              0.5582193652121624,
+              0.2748693291872343
+            ]
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9292929292929293,
+            "state": "RANKED",
+            "weights": [
+              0.16637600555062637,
+              0.5626358537760626,
+              0.27098814067331106
+            ]
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "weights": [
+              0.169373712096858,
+              0.5528846140266815,
+              0.2777416738764605
+            ]
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "weights": [
+              0.16911331716217012,
+              0.5538609866372715,
+              0.2770256962005584
+            ]
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.898989898989899,
+            "state": "RANKED",
+            "weights": [
+              0.16805491190062677,
+              0.5575484556372012,
+              0.27439663246217205
+            ]
+          }
+        ]
+      },
+      "fixed_bme": {
+        "metrics": {
+          "n": 18,
+          "top1": 12,
+          "macro": 0.6785714285714286,
+          "mrr": 0.7288359788359788,
+          "query_auc": 0.6571192770618058,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              3,
+              4
+            ],
+            "toan": [
+              5,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.56,
+            "state": "RANKED",
+            "bme_reference": "72e8f501-2b55-417f-b153-3fdd58e655b7"
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.26666666666666666,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.25,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5576923076923077,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.74,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5933333333333334,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6091954022988506,
+            "state": "RANKED",
+            "bme_reference": "711de148-4dd3-4ac4-81b3-e4408ce64aef"
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9318181818181818,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8636363636363636,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.14285714285714285,
+            "query_auc": 0.7954545454545454,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8585858585858586,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "gallery_bme": {
+        "metrics": {
+          "n": 18,
+          "top1": 11,
+          "macro": 0.6309523809523809,
+          "mrr": 0.7048433048433048,
+          "query_auc": 0.6699561634619106,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              3,
+              4
+            ],
+            "toan": [
+              4,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5466666666666666,
+            "state": "RANKED",
+            "bme_reference": "72e8f501-2b55-417f-b153-3fdd58e655b7"
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.29333333333333333,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.2692307692307692,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5961538461538461,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.74,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "7ad3d344-922a-479e-9418-488b64f850c1",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.58,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6436781609195402,
+            "state": "RANKED",
+            "bme_reference": "711de148-4dd3-4ac4-81b3-e4408ce64aef"
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8787878787878788,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.8409090909090909,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9292929292929293,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.898989898989899,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "anchored_bme": {
+        "metrics": {
+          "n": 18,
+          "top1": 10,
+          "macro": 0.5833333333333333,
+          "mrr": 0.677065527065527,
+          "query_auc": 0.6705635190692661,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              3,
+              4
+            ],
+            "toan": [
+              3,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5466666666666666,
+            "state": "RANKED",
+            "bme_reference": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "weights": [
+              0.17061956029001163,
+              0.5556217888862406,
+              0.2737586508237478
+            ]
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.30666666666666664,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16880661695102422,
+              0.5538889961997272,
+              0.2773043868492485
+            ]
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1748420348353808,
+              0.5387534410721524,
+              0.28640452409246686
+            ]
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07692307692307693,
+            "query_auc": 0.2692307692307692,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16942851386483312,
+              0.5497384202437914,
+              0.28083306589137547
+            ]
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16678566850823784,
+              0.5594690803483137,
+              0.27374525114344844
+            ]
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1698418285256564,
+              0.5522066693689667,
+              0.2779515021053769
+            ]
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.5769230769230769,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17014705573595185,
+              0.5544343487232631,
+              0.2754185955407851
+            ]
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.7466666666666667,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16864943264642662,
+              0.552619055848758,
+              0.27873151150481534
+            ]
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "7ad3d344-922a-479e-9418-488b64f850c1",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.5,
+            "query_auc": 0.5866666666666667,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.15320026150849755,
+              0.598374379497408,
+              0.24842535899409457
+            ]
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1574727973874524,
+              0.5787596251581292,
+              0.26376757745441853
+            ]
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6436781609195402,
+            "state": "RANKED",
+            "bme_reference": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "weights": [
+              0.1697646325633103,
+              0.554457479240214,
+              0.2757778881964757
+            ]
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16966616413757185,
+              0.5550089409780075,
+              0.27532489488442063
+            ]
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8863636363636364,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17073432035895353,
+              0.5486657749603914,
+              0.28059990468065515
+            ]
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.2,
+            "query_auc": 0.8560606060606061,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16691130560060322,
+              0.5582193652121624,
+              0.2748693291872343
+            ]
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9292929292929293,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16637600555062637,
+              0.5626358537760626,
+              0.27098814067331106
+            ]
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.169373712096858,
+              0.5528846140266815,
+              0.2777416738764605
+            ]
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9393939393939394,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16911331716217012,
+              0.5538609866372715,
+              0.2770256962005584
+            ]
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.898989898989899,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.16805491190062677,
+              0.5575484556372012,
+              0.27439663246217205
+            ]
+          }
+        ]
+      },
+      "fixed_a1_bme": {
+        "metrics": {
+          "n": 18,
+          "top1": 12,
+          "macro": 0.6785714285714286,
+          "mrr": 0.7288359788359788,
+          "query_auc": 0.6571192770618058,
+          "coverage": 18,
+          "by_label": {
+            "Huy": [
+              4,
+              7
+            ],
+            "Tài": [
+              3,
+              4
+            ],
+            "toan": [
+              5,
+              7
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.56,
+            "state": "RANKED",
+            "bme_reference": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "a1_guard": false
+          },
+          {
+            "uuid": "5ff2a5fd-ea1d-4bb9-9277-57ef4e24752f",
+            "label": "Tài",
+            "day": "2026-12-01",
+            "winner": "64d7c5fd-046b-474d-804e-66687bf4a8bf",
+            "prediction": "son",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.26666666666666666,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "35cef7b6-19d9-419b-829e-6161ca7a163e",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.07142857142857142,
+            "query_auc": 0.25,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "23a4ca54-c8c3-4f89-9c63-f8b36bb620a2",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5192307692307693,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "95a43bb9-a6a0-4ed9-a905-87617d273ad5",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "prediction": "Huy",
+            "correct": false,
+            "reciprocal_rank": 0.16666666666666666,
+            "query_auc": 0.40384615384615385,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "label": "toan",
+            "day": "2026-12-01",
+            "winner": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5576923076923077,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "a7913a9a-7629-4759-a1b7-9221a76837d9",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "8a08f4ec-1276-4b72-9432-3767bb799f26",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.74,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "1c4ca369-a60f-43ab-ac19-de6d25c857ee",
+            "label": "toan",
+            "day": "2026-12-02",
+            "winner": "6eb8bd81-f390-4af5-a269-e584efd2795b",
+            "prediction": "toan",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.5933333333333334,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "379c91a7-4189-42f5-9200-a3ec3308f8c5",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.632183908045977,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "label": "Tài",
+            "day": "2026-12-03",
+            "winner": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.6091954022988506,
+            "state": "RANKED",
+            "bme_reference": "711de148-4dd3-4ac4-81b3-e4408ce64aef",
+            "a1_guard": false
+          },
+          {
+            "uuid": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9318181818181818,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "d938cc62-1172-41ab-9c54-bd7b9e604928",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.8636363636363636,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "214b8fbb-ab33-4eea-ac95-22631d275b96",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "72e8f501-2b55-417f-b153-3fdd58e655b7",
+            "prediction": "Tài",
+            "correct": false,
+            "reciprocal_rank": 0.14285714285714285,
+            "query_auc": 0.7954545454545454,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "ae433ea9-8690-4fde-a6f5-6be3821ab2de",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "2c413eba-6fbb-4375-9fe9-1addd5641ed7",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8888888888888888,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "d3c7658b-4f11-4dd4-a57a-4ab62e1d0840",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "db6c1e4a-b792-4ea5-845f-7c236c2db05c",
+            "prediction": "tuan",
+            "correct": false,
+            "reciprocal_rank": 0.3333333333333333,
+            "query_auc": 0.9191919191919192,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "2909e155-1fcf-4629-8d20-c5b55c2e59aa",
+            "label": "Huy",
+            "day": "2026-12-04",
+            "winner": "a4dbe1ea-6476-47ae-b7ed-80d5c07efca9",
+            "prediction": "Huy",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 0.8585858585858586,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          }
+        ]
+      }
+    },
+    "december_verify": {
+      "fixed": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "gallery": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED"
+          }
+        ]
+      },
+      "anchored_gate": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.1620954648400944,
+              0.5744102541521976,
+              0.263494281007708
+            ]
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.17198260363594936,
+              0.5494571607358539,
+              0.27856023562819676
+            ]
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.15555676133527097,
+              0.5895094667796175,
+              0.25493377188511146
+            ]
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "weights": [
+              0.1771218942617391,
+              0.5431626064383861,
+              0.27971549929987477
+            ]
+          }
+        ]
+      },
+      "fixed_bme": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "gallery_bme": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null
+          }
+        ]
+      },
+      "anchored_bme": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1620954648400944,
+              0.5744102541521976,
+              0.263494281007708
+            ]
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.17198260363594936,
+              0.5494571607358539,
+              0.27856023562819676
+            ]
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.15555676133527097,
+              0.5895094667796175,
+              0.25493377188511146
+            ]
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "weights": [
+              0.1771218942617391,
+              0.5431626064383861,
+              0.27971549929987477
+            ]
+          }
+        ]
+      },
+      "fixed_a1_bme": {
+        "metrics": {
+          "n": 4,
+          "top1": 4,
+          "macro": 1.0,
+          "mrr": 1.0,
+          "query_auc": 1.0,
+          "coverage": 4,
+          "by_label": {
+            "Dương": [
+              1,
+              1
+            ],
+            "Phúc": [
+              1,
+              1
+            ],
+            "Tài": [
+              2,
+              2
+            ]
+          }
+        },
+        "queries": [
+          {
+            "uuid": "ae4c9651-3b88-44b9-bd4a-f48601319d45",
+            "label": "Dương",
+            "day": "2026-12-04",
+            "winner": "24c5e36a-7964-4cdc-98d3-231c9b740048",
+            "prediction": "Dương",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "ee5096a8-ac02-4a23-bc56-a7c3febf316e",
+            "label": "Phúc",
+            "day": "2026-12-04",
+            "winner": "48024965-dcd4-46a1-a6c1-b7c94c2149a6",
+            "prediction": "Phúc",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "031ec545-959e-47c8-8818-896de6b7893a",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          },
+          {
+            "uuid": "2c98945e-87dc-484b-8ad6-6c9568457603",
+            "label": "Tài",
+            "day": "2026-12-04",
+            "winner": "09d5a2be-6058-483d-b07d-efa351f37435",
+            "prediction": "Tài",
+            "correct": true,
+            "reciprocal_rank": 1.0,
+            "query_auc": 1.0,
+            "state": "RANKED",
+            "bme_reference": null,
+            "a1_guard": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -21,6 +21,19 @@ test('@visual all user/admin screens on laptop and mobile', async ({ page }) => 
       if (after) {
         const tiny = await page.locator('main button, main label, main p, .sidebar nav a').evaluateAll(nodes => nodes.filter(n => n.getClientRects().length && parseFloat(getComputedStyle(n).fontSize) < 14).map(n => n.textContent?.slice(0, 60)))
         expect(tiny, 'Task text below 14px on ' + name).toEqual([])
+        expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(243, 246, 251)')
+        if (name === 'user-dashboard') {
+          await expect(page.locator('.hero, .monitoring, .ai-engine, .sensor-health, .stats')).toHaveCount(0)
+          const columns = await page.locator('.action-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+          expect(columns).toBe(size === 'desktop' ? 2 : 1)
+          expect(await page.locator('.action-card h2').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(20)
+        }
+        if (name === 'monitoring' || name === 'admin-signals' || name === 'measurement') {
+          await expect(page.getByRole('img', { name: /Biểu đồ/ })).toHaveCount(5)
+          const columns = await page.locator('.channels').first().evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+          expect(columns).toBe(size === 'desktop' ? 2 : 1)
+          expect(await page.locator('.trace').first().evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(220)
+        }
       }
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.screenshot({ path: path.join(output, name + '-' + size + '.png'), fullPage: true })
@@ -38,8 +51,14 @@ test('@visual all user/admin screens on laptop and mobile', async ({ page }) => 
   const sample = await collect('VERIFICATION', 'Mẫu xác minh · Minh Anh')
   const job = await post('/samples/' + sample + '/inferences', { task: 'VERIFICATION', target_person_id: person.id, idempotency_key: crypto.randomUUID() })
   await expect.poll(async () => (await (await page.request.get('/api/v1/inferences/' + job.id)).json()).status).toBe('SUCCEEDED')
-  for (const [name, route] of [['user-dashboard', '/app'], ['enrollment', '/app/identity?purpose=ENROLLMENT'], ['verification', '/app/identity?purpose=VERIFICATION'], ['identification', '/app/identity?purpose=IDENTIFICATION'], ['coffee', '/app/coffee'], ['library', '/app/history'], ['ai-result', '/app/history?sample=' + sample], ['user-account', '/app/account'], ['user-help', '/app/help']]) await capture(name, route)
+  for (const [name, route] of [['user-dashboard', '/app'], ['enrollment', '/app/identity?purpose=ENROLLMENT'], ['verification', '/app/identity?purpose=VERIFICATION'], ['identification', '/app/identity?purpose=IDENTIFICATION'], ['coffee', '/app/coffee'], ['library', '/app/history'], ['measurement-history', '/app/history?view=measurements'], ['monitoring', '/app/monitor'], ['user-persons', '/app/persons'], ['ai-result', '/app/history?sample=' + sample], ['user-account', '/app/account'], ['user-help', '/app/help']]) await capture(name, route)
   if (after) {
+    await page.goto('/app/monitor')
+    await page.getByRole('button', { name: 'Môi trường · T / RH / P' }).click()
+    await expect(page.getByRole('img', { name: /Biểu đồ/ })).toHaveCount(3)
+    await page.getByRole('button', { name: 'Trạng thái AI Engine', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'AI Engine', exact: true })).toBeVisible()
+    await expect(page.getByRole('img', { name: /Biểu đồ/ })).toHaveCount(0)
     await page.goto('/app/identity?purpose=VERIFICATION')
     await page.getByRole('group', { name: 'Nguồn mẫu' }).getByRole('button', { name: /Sử dụng mẫu đã lưu/ }).click()
     await page.getByLabel('Chọn mẫu', { exact: true }).selectOption(sample)
@@ -58,10 +77,10 @@ test('@visual all user/admin screens on laptop and mobile', async ({ page }) => 
     await expect(page.getByRole('button', { name: 'Mở điều hướng' })).toHaveAttribute('aria-expanded', 'false')
   }
   const active = await post('/measurements', { purpose: 'COFFEE', name: 'Đang thu · mẫu kiểm tra', idempotency_key: crypto.randomUUID() })
-  await capture('measurement', '/app/coffee')
+  await capture('measurement', '/app/measurements/' + active.id)
   await expect.poll(async () => (await (await page.request.get('/api/v1/measurements/' + active.id)).json()).status, { timeout: 15000 }).toBe('COMPLETED')
   await login(true)
-  for (const [name, route] of [['admin-dashboard', '/admin'], ['admin-users', '/admin/users'], ['admin-persons', '/admin/persons'], ['admin-samples', '/admin/samples?sample=' + sample], ['admin-device', '/admin/device'], ['admin-backups', '/admin/backups'], ['admin-logs', '/admin/logs'], ['admin-account', '/admin/account'], ['admin-help', '/admin/help']]) await capture(name, route)
+  for (const [name, route] of [['admin-dashboard', '/admin'], ['admin-users', '/admin/users'], ['admin-persons', '/admin/persons'], ['admin-samples', '/admin/samples?sample=' + sample], ['admin-device', '/admin/device'], ['admin-signals', '/admin/device?tab=signals'], ['admin-timing', '/admin/device?tab=timing'], ['admin-ai', '/admin/device?tab=ai'], ['admin-backups', '/admin/backups'], ['admin-logs', '/admin/logs'], ['admin-account', '/admin/account'], ['admin-help', '/admin/help']]) await capture(name, route)
   if (after) {
     await page.goto('/admin/device'); await page.setViewportSize({ width: 1366, height: 768 })
     await expect(page.getByRole('button', { name: 'Kết thúc phiên an toàn' })).toBeVisible()

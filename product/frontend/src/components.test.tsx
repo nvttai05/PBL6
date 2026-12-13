@@ -9,7 +9,7 @@ describe('Raw sensor display', () => {
     expect(screen.getByText('1,25')).toBeInTheDocument()
   })
   it('preserves null gaps and never draws zero for an error', () => {
-    const { container } = render(<Trace channel={{ key:'gap',label:'MQ3',source:'A1',unit:'V',value:null,color:'#167866',values:[1.2,null,1.3] }} />)
+    const { container } = render(<Trace channel={{ key:'gap',label:'MQ3',source:'A1',unit:'V',value:null,color:'#167866',values:[1.2,null,NaN,1.3] }} />)
     expect(screen.getByText('—')).toBeInTheDocument()
     const path=container.querySelector('svg path:last-child')?.getAttribute('d')
     expect(path?.match(/M/g)).toHaveLength(2)

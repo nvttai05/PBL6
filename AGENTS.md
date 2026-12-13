@@ -11,6 +11,16 @@
 
 Nếu thấy thông tin mâu thuẫn, giữ yêu cầu mới và ghi chênh lệch trong báo cáo. Không tự chuyển sang thu độc lập/microSD hoặc tự chạy các pha liền nhau theo giờ.
 
+## Web dev: bốn model đối sánh, duyệt 08/12/2026
+
+Cập nhật 09/12/2026: người dùng duyệt thêm E1/E2/E3 với trọng số ngoài V3/V4/Features36 đều 1/3. Web dev có bảy lựa chọn, ensemble theo trial UUID, không suy danh tính từ tên. E1 cần 2/3 phiếu, đồng hạng abstain; E2 RRF k60; E3 gallery Min-Max gắn nhãn thử nghiệm, không phải xác suất. Preset ở `configs/dev_ensemble_profiles.json`; không tự tune weights. Gallery hữu hiệu chung, không fallback thiếu model. Trace giới hạn ở runtime riêng. Xem `docs/DEV_ENSEMBLE_RUN.md` và `docs/DEV_ENSEMBLE_IMPLEMENTATION_REPORT.md`. Chưa hiệu chuẩn fixed Z-score/threshold hoặc nghiệm thu accuracy mùi thật.
+
+- Web thu data cũ có registry bốn lựa chọn: legacy_rescnn64, v3, v4, features36; chọn theo từng job đối sánh, không đổi predictor identity hoặc Product.
+- Người dùng xác nhận WAIT_EXPOSURE có thể đã đặt mẫu 1–3 phút; Features36 vẫn dùng cửa sổ sát exposure/fallback đúng bundle, ghi baseline thực tế, không ép thành nền sạch.
+- V4 được duyệt dùng MA3, đệm lặp biên, chỉ nhánh filtered trên model_input trước corrector. Tên phiên bản `light3_ma3_replicate_filtered.v1`; checkpoint chỉ ghi light3 và không có công thức gốc, không tuyên bố parity train hoặc parity với CLI V4 không lọc.
+- Giữ nguyên weights/source bundle, raw, firmware và môi trường Product. Worker đối sánh dùng `.venv`, không sở hữu Serial. Chạy `scripts/run_robonose.py`, cấu hình registry `configs/dev_comparison_models.json`; xem `docs/DEV_FOUR_MODELS_RUN.md`.
+- Bỏ chọn tất cả chỉ xóa lựa chọn trong trình duyệt, gồm mẫu đang ẩn; không xóa dữ liệu. Tìm kiếm mẫu có/không dấu, UUID/ngày/nguồn.
+
 ## Phạm vi product được duyệt ngày 02/12/2026
 
 - Hệ thu/web dev bên dưới giữ quy trình thủ công. Hệ sản phẩm User/Admin có entry point riêng trong `product/`; không ghi đè dev hoặc gọi vòng qua HTTP API dev.
@@ -19,6 +29,8 @@ Nếu thấy thông tin mâu thuẫn, giữ yêu cầu mới và ghi chênh lệ
 - Quy trình product sẽ tự gửi lệnh qua adapter sau ACK: BASELINE 60 s → WAIT_EXPOSURE 90 s (30+60, thu raw liên tục, van SAMPLE, PWM80) → EXPOSURE 120 s → RECOVERY 60 s → FINISH/name/NEXT nội bộ → finalized và DB commit. Đây là yêu cầu Stage 3, không đổi timer/phase owner của MCU.
 - Registration nhập person trước Start; query tên tùy chọn, trống tự đặt `sampleN_YYYY-MM-DD`, không có màn hình chờ tên bắt buộc. UUID/layout kỹ thuật vẫn giữ. Hủy là ABORT lượt, không đồng nghĩa tắt bơm; lỗi/thoát/kết thúc phiên vẫn OFF.
 - AI product chỉ chuẩn bị adapter và trạng thái, không tự chọn thuật toán/threshold/embedding hoặc sửa model. Raw và dữ liệu cũ không được sửa/xóa/di chuyển.
+- Cập nhật theo yêu cầu ngày 04/12/2026: đã được phép tích hợp hai model dev hiện có vào Product qua `product/ai_extensions/legacy_models/`, giữ nguyên trọng số/preprocessing. Plugin dùng gallery Product, danh tính chỉ SIMILARITY_ONLY/RANKED_ONLY vì chưa hiệu chuẩn. Đã kiểm phần mềm bằng model thật/tín hiệu tổng hợp/emulation; không tự mở COM, đo vật lý, train hoặc chọn ngưỡng. Chạy theo `docs/PRODUCT_REAL_AI_RUN.md`; trạng thái mới tại `docs/PRODUCT_REAL_AI_INTEGRATION_REPORT.md`.
+- Yêu cầu User UI mới 04/12: User được mở/đóng phiên từ tổng quan qua API chỉ open/close, có login/CSRF; không được đóng lượt đang đo của tài khoản khác (admin vẫn có quyền vận hành). Tổng quan có một đồ thị 5 đường với trục V/kΩ riêng; đăng ký và lượt ENROLLMENT có đủ 8 biểu đồ. Không mở COM/tác động tải khi triển khai; không thay quy trình pha, firmware hoặc AI.
 - Yêu cầu mới nhất đã mở phạm vi **Stage 2–7 product**: triển khai phần mềm và kiểm thử simulation/emulation/MOCK, không mở COM, nạp firmware, bật tải hay đo vật lý. Stage 1 là mốc nền tảng; các chức năng thu hiện tại dùng adapter core thật, dữ liệu thử được tách khỏi hardware.
 - Báo cáo từng Stage00–07 và tổng hợp ở `docs/PRODUCT_FINAL_IMPLEMENTATION_REPORT.md`; chạy theo `docs/PRODUCT_RUN.md`, tích hợp AI theo `docs/PRODUCT_AI_INTEGRATION.md`, chuẩn bị hardware theo `docs/PRODUCT_HARDWARE_PREPARATION.md`. Đã kiểm phần mềm simulation/emulation/MOCK; chưa nghiệm thu hardware/model thật.
 

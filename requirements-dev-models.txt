@@ -1,0 +1,3 @@
+# Optional comparison models for the development web. Does not alter core/Arduino.
+numpy==2.4.6
+torch==2.15.0

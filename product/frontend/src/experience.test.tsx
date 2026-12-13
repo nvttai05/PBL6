@@ -1,8 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AIEngine, ScentFingerprint, SensorHealth, UserDashboard } from './experience'
-import { ModeBanner } from './workflows'
+import { AIEngine, ScentFingerprint, SensorHealth, Telemetry, UserDashboard } from './experience'
+import { AIResultDetails, ModeBanner } from './workflows'
 import type { Device } from './types'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -11,6 +11,13 @@ function mockAPI(models: Record<string, unknown> = { VERIFICATION: { status: 'MO
   vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith('/models/status') ? models : url.endsWith('/dashboard') ? { display_name: 'Test', samples: 0, reference_samples: 0, measurements: 0, recent_measurements: [] } : offline), { status: 200, headers: { 'Content-Type': 'application/json' } })))
 }
 describe('AI / IoT redesign keeps system state honest', () => {
+  it('shows real candidate names and cosine without claiming calibrated identity', () => {
+    render(<AIResultDetails payload={{ calibrated: false, candidates: [{ person_id: 'p1', sample_id: 's1', similarity: .923456 }], warnings: ['Chưa nghiệm thu protocol'] }} people={[{ id: 'p1', display_name: 'Nguyễn An' }]} />)
+    expect(screen.getByText('Nguyễn An')).toBeInTheDocument()
+    expect(screen.getByText('0.923456')).toBeInTheDocument()
+    expect(screen.getByText(/không phải xác suất/)).toBeInTheDocument()
+    expect(screen.getByText('Chưa nghiệm thu protocol')).toBeInTheDocument()
+  })
   it('marks the scent fingerprint as an illustration', () => {
     render(<ScentFingerprint />)
     expect(screen.getByRole('img', { name: /không phải kết quả đo/ })).toBeInTheDocument()
@@ -44,5 +51,16 @@ describe('AI / IoT redesign keeps system state honest', () => {
       expect(screen.getByRole('link', { name: new RegExp(label) })).toHaveAttribute('href', '/app/identity?purpose=' + purpose)
     }
     expect(screen.getByRole('link', { name: /Phát hiện cà phê/ })).toHaveAttribute('href', '/app/coffee')
+    expect(screen.getByRole('img', { name: /Biểu đồ chung 5 cảm biến/ })).toBeInTheDocument()
+    expect(screen.queryByText('AI INFERENCE')).not.toBeInTheDocument()
+  })
+  it('shows odor and environmental signals in separate views', async () => {
+    mockAPI()
+    const channels = ['TGS2602', 'MQ3 #1', 'MQ135 #2', 'MQ3 #2', 'BME688 · Gas', 'Nhiệt độ', 'Độ ẩm', 'Áp suất'].map((label, i) => ({ key: String(i), label, source: i < 4 ? 'A' + i : 'BME', value: 1, values: [1, 2], unit: 'V', color: '#123' }))
+    render(<Telemetry device={{ ...offline, channels }} />)
+    expect(screen.getAllByRole('img')).toHaveLength(5)
+    fireEvent.click(screen.getByRole('button', { name: 'Môi trường · T / RH / P' }))
+    await waitFor(() => expect(screen.getAllByRole('img')).toHaveLength(3))
+    expect(screen.queryByRole('img', { name: 'Biểu đồ TGS2602' })).not.toBeInTheDocument()
   })
 })

@@ -1,0 +1,25 @@
+{
+  "schema": "robonose.ensemble.profiles.v1",
+  "profiles": {
+    "ensemble_vote": {
+      "version": "sample_vote_equal.v1",
+      "method": "vote",
+      "weights": {"v3": 0.3333333333333333, "v4": 0.3333333333333333, "features36": 0.3333333333333333},
+      "tie_policy": "anchored_midrank_atol1e-7_rtol1e-6.v1"
+    },
+    "ensemble_rank": {
+      "version": "sample_rrf60_equal.v1",
+      "method": "rrf",
+      "k": 60,
+      "weights": {"v3": 0.3333333333333333, "v4": 0.3333333333333333, "features36": 0.3333333333333333},
+      "tie_policy": "anchored_midrank_atol1e-7_rtol1e-6.v1"
+    },
+    "ensemble_score": {
+      "version": "sample_gallery_minmax_equal.v1",
+      "method": "gallery_minmax",
+      "experimental": true,
+      "weights": {"v3": 0.3333333333333333, "v4": 0.3333333333333333, "features36": 0.3333333333333333},
+      "tie_policy": "anchored_midrank_atol1e-7_rtol1e-6.v1"
+    }
+  }
+}

@@ -43,7 +43,8 @@ def load_adapter(settings):
     if settings.ai_adapter=='mock':return MockAI()
     if settings.ai_adapter=='unconfigured':return UnconfiguredAI()
     _,module,cls=settings.ai_adapter.split(':',2)
-    instance=getattr(importlib.import_module(module),cls)()
+    adapter_class=getattr(importlib.import_module(module),cls)
+    instance=adapter_class(settings) if settings.ai_adapter=='plugin:product.ai_extensions.legacy_models:LegacyModelsAI' else adapter_class()
     for method in ('get_model_status','prepare_reference','verify','identify','detect_coffee'):
         if not callable(getattr(instance,method,None)):raise ValueError('AI plugin is missing '+method)
     return instance
@@ -121,6 +122,11 @@ class AIService:
                 if hashlib.sha256(__import__('pathlib').Path(reference['raw_path']).read_bytes()).hexdigest()!=reference['raw_sha256']:
                     raise ValueError('Adapter modified reference raw')
             if not isinstance(result,dict):raise ValueError('Adapter must return an object')
+            if result.get('status') in ('UNAVAILABLE','NO_REFERENCE','MODEL_NOT_CONFIGURED','FAILED'):
+                json.dumps(result,allow_nan=False)
+                return result['status'],{**result,'model_version':info.get('model_version'),
+                    'preprocessing_version':info.get('preprocessing_version'),
+                    'raw_sha256':sample.raw_sha256,'collection_protocol_version':query['collection_protocol_version']},bool(info.get('synthetic'))
             decision=result.get('decision')
             allowed={'IDENTIFICATION':{'MATCHED','UNKNOWN','RANKED_ONLY','UNCERTAIN'},'VERIFICATION':{'VERIFIED','NOT_VERIFIED','SIMILARITY_ONLY','UNCERTAIN'},'COFFEE':{'DETECTED','NOT_DETECTED'},'REFERENCE':{None}}
             if decision not in allowed[row.task]:raise ValueError('Invalid adapter decision')
@@ -159,11 +165,14 @@ class AIService:
                             revoked=revoked or not s or s.reference_status!='REGISTERED' or not p or not p.consent
                         if revoked:
                             row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_OR_CONSENT_REVOKED_DURING_JOB'}
-                    if row.task=='REFERENCE' and status=='SUCCEEDED':
+                    if row.task=='REFERENCE' and row.status=='SUCCEEDED':
                         sample=db.get(OdorSample,row.sample_id)
                         person=db.get(Person,sample.reference_person_id) if sample.reference_person_id else None
-                        if sample.reference_status=='REGISTERED' and person and person.consent:
+                        if (sample.reference_status=='REGISTERED' and sample.reference_person_id==row.target_person_id
+                                and person and person.consent and person.status=='ACTIVE'):
                             sample.qc={**sample.qc,'ai_ready':True,'feature_artifact':payload,'model_version':payload.get('model_version')}
+                        else:
+                            row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_CHANGED_OR_REVOKED_DURING_JOB'}
                     db.commit()
             except Exception:
                 self.stalled=True
@@ -171,3 +180,5 @@ class AIService:
 
     def close(self):
         self.stop.set();self.worker.join(self.settings.ai_timeout_s+1)
+        close=getattr(self.adapter,'close',None)
+        if callable(close):close()

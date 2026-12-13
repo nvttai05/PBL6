@@ -1,4 +1,5 @@
 """Run browser checks against an isolated DB/server, then stop that server."""
+import argparse
 import json
 import http.cookiejar
 import os
@@ -18,6 +19,9 @@ from product.backend.database import migrate
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--grep',help='Run selected browser tests on an isolated server, without restart scenario')
+    args=parser.parse_args()
     run = ROOT / "runtime/product/e2e" / secrets.token_hex(5)
     run.mkdir(parents=True)
     with socket.socket() as sock:
@@ -60,10 +64,13 @@ def main():
                     time.sleep(.1)
             if not ready:
                 raise RuntimeError("E2E server readiness timed out")
+            selection=['--grep',args.grep] if args.grep else ['--grep-invert','@restart|@visual']
             result = subprocess.run([str(node_dir / "node.exe"),
-                str(ROOT / "product/frontend/node_modules/@playwright/test/cli.js"), "test", '--grep-invert', '@restart|@visual'],
+                str(ROOT / "product/frontend/node_modules/@playwright/test/cli.js"), "test", *selection],
                 cwd=ROOT / "product/frontend", env=environment)
-            if result.returncode: return result.returncode
+            if result.returncode or args.grep:
+                print('E2E artifacts:',run)
+                return result.returncode
             # Crash only this runner's isolated process, after a real API START.
             jar=http.cookiejar.CookieJar()
             client=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(jar))

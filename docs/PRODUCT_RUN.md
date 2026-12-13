@@ -1,8 +1,10 @@
 # Chạy RoboNose Product trên Windows
 
-Product nằm riêng trong `product/`, dùng `.venv-product`, FastAPI + React + SQLite. Hệ dev, firmware, dữ liệu/model cũ được giữ nguyên. Đã có thu tự động qua core adapter, hồ sơ, thư viện, User/Admin và AI adapter. **AI thật và hardware thật chưa được nghiệm thu.** Mặc định simulation, AI chưa cấu hình; không cần cắm ESP để dùng thử.
+Product nằm riêng trong `product/`, dùng `.venv-product`, FastAPI + React + SQLite. Hệ dev, firmware, dữ liệu/model cũ được giữ nguyên. Đã có thu tự động qua core adapter, hồ sơ, thư viện, User/Admin và AI adapter. **Cập nhật 04/12: đã nối model ResCNN64/cà phê cũ, kiểm phần mềm bằng model thật và emulation; chưa nghiệm thu accuracy mùi thật hoặc hardware.** Example nền tảng vẫn unconfigured; local hiện tại dùng AI thật/simulation. Xem [chạy AI thật và test hardware](PRODUCT_REAL_AI_RUN.md).
 
-Frontend hiện dùng thiết kế dark AI/IoT, font Inter local và bốn chức năng trực tiếp. Xem [báo cáo redesign và ảnh trước/sau](PRODUCT_UI_REDESIGN_REPORT.md). Quy trình đo và các lệnh bên dưới giữ nguyên.
+Frontend hiện dùng vùng làm việc sáng, sidebar navy, font Inter local và bố cục tách theo từng tác vụ. Xem [bản cập nhật giao diện sáng và giảm mật độ](PRODUCT_UI_LIGHT_SPACIOUS_REPORT.md); [bản redesign dark trước đó](PRODUCT_UI_REDESIGN_REPORT.md) là mốc lịch sử. Quy trình đo và các lệnh bên dưới giữ nguyên.
+
+Cập nhật User monitoring 04/12: tổng quan có Bật/Tắt hệ thống thu mùi và đồ thị chung 5 đường (4 điện áp V, BME gas trục kΩ riêng). User chỉ mở/đóng phiên, không có quyền cấu hình/vệ sinh/giả lập lỗi; không được tắt khi tài khoản khác đang đo. Đăng ký và màn hình đang thu ENROLLMENT có 8 biểu đồ riêng, min–max và đánh giá chất lượng. Sau cập nhật phải kết thúc phiên cũ an toàn rồi restart backend để nạp API mới; không chỉ refresh trang. Xem [báo cáo](PRODUCT_USER_MONITORING_REPORT.md).
 
 ## Chạy trên máy hiện tại
 

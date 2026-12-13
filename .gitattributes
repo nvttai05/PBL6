@@ -1,3 +1,5 @@
 # Artifact manifests verify exact bytes, including JSON line endings.
 # Preserve the reviewed model even on Windows with core.autocrlf=true.
 models/rescnn64/** -text
+# The handed-off scripts/JSON are also pinned by exact-byte manifests.
+BAN_GIAO_ROBONOSE_3_MODELS/** -text

@@ -14,10 +14,10 @@
     "wait_exposure_s": 90,
     "registration_person_required_before_start": true,
     "query_name_optional_auto_save": true,
-    "ai_integration": "configurable_adapter_unconfigured_or_explicit_mock_no_model_changes",
+    "ai_integration": "legacy_rescnn64_coffee_product_plugin_real_weights_software_verified_uncalibrated",
     "developer_workflow_below": "preserved_manual_terminal_and_dev_dashboard",
     "hardware_validation": "NOT_PERFORMED",
-    "real_ai_validation": "NOT_INTEGRATED"
+    "real_ai_validation": "REAL_WEIGHTS_SYNTHETIC_AND_EMULATION_VERIFIED_NOT_HARDWARE_ACCURACY"
   },
   "collection_architecture": "esp32s3_usb_to_windows_laptop",
   "interface": "terminal_commands_and_live_dashboard",

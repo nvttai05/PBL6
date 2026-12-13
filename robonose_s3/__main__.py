@@ -23,6 +23,7 @@ def main(argv=None):
     parser.add_argument("--web-port", type=int, default=8000, help="Local web port (default: 8000)")
     parser.add_argument("--model-dir", type=Path,
                         help="Versioned ResCNN64 artifact directory; overrides the local web model")
+    parser.add_argument('--comparison-config',type=Path,help='Optional four-model comparison registry config')
     parser.add_argument("--model-python", type=Path,
                         help="Python with PyTorch for ResCNN64 when the acquisition environment lacks it")
     parser.add_argument("--model-sample-root", type=Path, action="append", default=[],
@@ -58,6 +59,7 @@ def main(argv=None):
     model_options = (args.model_similarity_threshold, args.model_margin_threshold)
     if args.model_dir and not args.web:
         parser.error("--model-dir applies only to --web")
+    if args.comparison_config and not args.web:parser.error('--comparison-config applies only to --web')
     if (args.model_sample_root or args.model_python) and not args.model_dir:
         parser.error("--model-sample-root and --model-python require --model-dir")
     if any(value is not None for value in model_options) and not args.model_dir:
@@ -133,12 +135,17 @@ def main(argv=None):
     if args.web:
         from .web_server import RoboNoseWebServer
         try:
+            comparisons=None
+            if args.comparison_config:
+                from .comparison_models import ComparisonModels
+                comparisons=ComparisonModels(root/args.comparison_config,
+                    list(dict.fromkeys([hardware_root,data_root.resolve(),*model_sample_roots])),predictor)
             web = RoboNoseWebServer(
                 None, data_root, args.web_host, args.web_port, predictor=predictor,
                 session_factory=create_session,
                 idle_snapshot={"mode": mode, "device_info": {
                     "port": args.port, "transport": args.serial_kind or "SIMULATED"}},
-                catalog_roots=list(dict.fromkeys([hardware_root, data_root.resolve(), *model_sample_roots])))
+                catalog_roots=list(dict.fromkeys([hardware_root, data_root.resolve(), *model_sample_roots])),comparison_models=comparisons)
         except Exception as error:
             print(f"Web startup failed: {error}", file=sys.stderr)
             return 1

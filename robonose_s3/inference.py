@@ -118,8 +118,9 @@ class MockPredictor:
 class InferenceCoordinator:
     """One bounded worker; future real inference cannot block acquisition."""
 
-    def __init__(self, predictor=None, event_sink=None, queue_size=16):
+    def __init__(self, predictor=None, event_sink=None, queue_size=16, comparison_models=None):
         self.predictor = predictor or MockPredictor()
+        self.comparison_models = comparison_models
         self.event_sink = event_sink
         self.queue = queue.Queue(queue_size)
         self.results = deque(maxlen=128)
@@ -168,7 +169,7 @@ class InferenceCoordinator:
         except (OSError, UnicodeError, csv.Error) as error:
             return {"status": "UNAVAILABLE", "reason": f"Không đọc được tín hiệu. {error}"}
 
-    def submit_comparison(self, reference_id, candidate_ids):
+    def submit_comparison(self, reference_id, candidate_ids, model_key=None):
         reference_id = str(reference_id or "").strip()
         candidates = [str(value).strip() for value in candidate_ids if str(value).strip()]
         if not reference_id:
@@ -177,8 +178,17 @@ class InferenceCoordinator:
             raise ValueError("At least one candidate is required")
         if len(set(candidates)) != len(candidates):
             raise ValueError("Candidate UUIDs must be unique")
-        return self._submit("reference_comparison", {
-            "reference_id": reference_id, "candidate_ids": candidates})
+        payload={"reference_id": reference_id, "candidate_ids": candidates}
+        if self.comparison_models:
+            reference_id=str(uuid.UUID(reference_id));candidates=[str(uuid.UUID(v)) for v in candidates]
+            if reference_id in candidates or len(set(candidates))!=len(candidates):
+                raise ValueError('Duplicate or self trial in comparison')
+            if len(candidates)>self.comparison_models.max_candidates:raise ValueError('Too many comparison candidates')
+            payload.update(reference_id=reference_id,candidate_ids=candidates,
+                selection=self.comparison_models.selection(model_key or 'legacy_rescnn64'))
+        elif model_key is not None:
+            raise ValueError('Comparison model registry is not configured')
+        return self._submit("reference_comparison",payload)
 
     def snapshot(self, after=0):
         with self.lock:
@@ -209,8 +219,11 @@ class InferenceCoordinator:
                         job["coffee_check"] = coffee
                     result = self.predictor.predict_identity(job["payload"]["sample_id"])
                 else:
-                    result = self.predictor.compare(
-                        job["payload"]["reference_id"], job["payload"]["candidate_ids"])
+                    payload=job['payload']
+                    if self.comparison_models:
+                        result=self.comparison_models.compare(payload['reference_id'],payload['candidate_ids'],payload['selection'])
+                    else:
+                        result = self.predictor.compare(payload['reference_id'],payload['candidate_ids'])
                 with self.lock:
                     job["state"] = "SUCCEEDED"
                     job["result"] = result
@@ -231,5 +244,6 @@ class InferenceCoordinator:
 
     def close(self, timeout=2):
         self.stopping.set()
+        if self.comparison_models:self.comparison_models.close()
         if self.started:
             self.thread.join(timeout)

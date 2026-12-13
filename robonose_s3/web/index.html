@@ -222,13 +222,14 @@
         <article class="panel library-head">
           <div><p class="eyebrow">Sample Library · hardware ưu tiên</p><h2>Danh sách phiên và mẫu đã lưu</h2><small id="library-source">Đang đọc data/hardware trước các nguồn khác.</small></div>
           <div class="library-tools">
-            <input id="library-search" type="search" aria-label="Tìm mẫu" placeholder="Tìm tên hoặc trial_id">
+            <input id="library-search" type="search" aria-label="Tìm mẫu" placeholder="Tìm tên, UUID, ngày hoặc nguồn · có/không dấu">
             <select id="library-status" aria-label="Lọc trạng thái">
               <option value="ALL">Tất cả trạng thái</option>
               <option value="COMPLETE">COMPLETE</option>
               <option value="ABORTED">ABORTED</option>
             </select>
             <button class="primary" type="button" id="save-comparison-selection" disabled>Lưu lựa chọn</button>
+            <button type="button" id="clear-comparison-selection" disabled>Bỏ chọn tất cả</button>
             <small id="library-selection-status" role="status">Chưa có mẫu được lưu.</small>
           </div>
         </article>
@@ -272,6 +273,8 @@
         <div class="inference-layout comparison-layout">
           <article class="panel inference-form">
             <h2>Mẫu cần đối sánh</h2>
+            <label>Model đối sánh<select id="comparison-model" aria-label="Model đối sánh"><option value="">Đang đọc model…</option></select></label>
+            <p id="comparison-model-detail" class="model-detail"></p>
             <label>Mẫu tham chiếu<input id="reference-id" list="trial-options" placeholder="Chọn hoặc nhập trial_id"></label>
             <p id="comparison-selection-status"></p>
             <div class="comparison-actions">

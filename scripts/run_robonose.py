@@ -43,6 +43,11 @@ def build_argv(config):
         argv += ["--web", "--web-host", str(web.get("host", "127.0.0.1")),
                  "--web-port", str(web.get("port", 8000))]
         model = config.get("model") or {}
+        comparisons=config.get('comparison_models') or {}
+        if comparisons.get('enabled'):
+            registry=str(comparisons.get('config') or '').strip()
+            if not registry:fail('comparison_models.config chưa được đặt')
+            argv += ['--comparison-config',registry]
         directory = str(model.get("directory") or "").strip()
         if directory:
             argv += ["--model-dir", directory]

@@ -165,8 +165,15 @@ def create_app(settings: Settings | None = None):
         return {"message": "Đã đổi mật khẩu. Vui lòng đăng nhập lại."}
 
     @app.get("/api/v1/device/status")
-    def device_status(request: Request, user: User = Depends(current_user)):
-        return request.app.state.station.snapshot(user.role == 'ADMIN')
+    def device_status(request: Request, user: User = Depends(current_user), db: Session = Depends(db_session)):
+        station=request.app.state.station
+        with station.lock:
+            result=station.snapshot(user.role == 'ADMIN')
+            active=db.get(Measurement,station.active_id) if station.active_id else None
+            result['session_controls']={'open':station.state=='OFFLINE',
+                'close':station.state not in ('OFFLINE','WARMING_UP') and not station.closing
+                    and (not station.active_id or user.role=='ADMIN' or bool(active and active.owner_id==user.id))}
+            return result
 
     @app.get("/api/v1/dashboard")
     def dashboard(request: Request, user: User = Depends(current_user), db: Session = Depends(db_session)):

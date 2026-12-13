@@ -1,0 +1,13 @@
+{
+  "bundle_root": "BAN_GIAO_ROBONOSE_3_MODELS",
+  "manifest": "configs/dev_comparison_manifest.json",
+  "python": ".venv/Scripts/python.exe",
+  "timeout_s": 60,
+  "max_candidates": 100,
+  "v4_smoothing": "light3_ma3_replicate_filtered.v1",
+  "ensemble_profiles": "configs/dev_ensemble_profiles.json",
+  "ensemble_timeout_s": 180,
+  "ensemble_trace_root": "runtime/ensemble_results",
+  "ensemble_trace_max_files": 100,
+  "ensemble_trace_max_bytes": 20971520
+}

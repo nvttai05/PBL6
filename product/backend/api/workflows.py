@@ -6,11 +6,11 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import Field
-from sqlalchemy import select, func
+from sqlalchemy import select, func, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ..models import DeviceSession, InferenceResult, Measurement, OdorSample, Person, User
+from ..models import DeviceSession, InferenceResult, Measurement, OdorSample, Person, SystemLog, User
 from ..schemas import StrictInput
 from ..security import admin_user, csrf_user, current_user, db_session
 from ..services.backup import create_backup, restore_backup
@@ -35,9 +35,17 @@ class NameInput(StrictInput):
     display_name: str = Field(max_length=100)
 
 
+class ReferenceSelection(StrictInput):
+    sample_id: str = Field(min_length=36,max_length=36)
+
+
 class ActionInput(StrictInput):
     action: str = Field(pattern='^(open|close|clean|fault)$')
     seconds: int = Field(default=60,ge=1,le=3600)
+
+
+class UserSessionAction(StrictInput):
+    action: str = Field(pattern='^(open|close)$')
 
 
 class TimingInput(StrictInput):
@@ -97,6 +105,65 @@ def person_update(identifier:str,data:PersonInput,user:User=Depends(csrf_user),d
         for sample in db.scalars(select(OdorSample).where(OdorSample.reference_person_id==person.id)):
             sample.reference_status='REVOKED';sample.qc={**sample.qc,'ai_ready':False}
     db.commit();return view(person)
+
+
+@router.get('/persons/{identifier}/reference-options')
+def reference_options(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session),
+                      q:str='',offset:int=0,mode:str=''):
+    person=owned(db,Person,identifier,user)
+    mode=mode or {'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
+    if mode not in ('SIMULATED','EMULATED','HARDWARE') or offset<0:raise HTTPException(422,'Chế độ hoặc phân trang không hợp lệ')
+    base=select(OdorSample).where(OdorSample.owner_id==person.owner_id,OdorSample.mode==mode)
+    eligible=base.where(OdorSample.process_status=='COMPLETE',OdorSample.finalized.is_(True),
+        or_(OdorSample.reference_person_id.is_(None),OdorSample.reference_person_id==person.id))
+    if q:eligible=eligible.where(OdorSample.display_name.contains(q,autoescape=True))
+    rows=list(db.scalars(eligible.order_by(OdorSample.created_at.desc(),OdorSample.id).offset(offset).limit(101)))
+    active=db.scalars(base.where(OdorSample.reference_person_id==person.id,OdorSample.reference_status=='REGISTERED'))
+    return {'samples':[view(s) for s in rows[:100]],'active_samples':[view(s) for s in active],
+            'mode':mode,'offset':offset,'has_more':len(rows)>100}
+
+
+@router.post('/persons/{identifier}/reference')
+def select_reference(identifier:str,data:ReferenceSelection,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    actor_id,actor_role=user.id,user.role
+    # Serialize competing reference changes, consent changes and AI commits.
+    # File/model inference never runs here; only the finalized raw integrity check.
+    db.rollback()
+    db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+    try:
+        person=db.get(Person,identifier)
+        if not person or (actor_role!='ADMIN' and person.owner_id!=actor_id):
+            raise HTTPException(404,'Không tìm thấy hồ sơ được phép truy cập')
+        if not person.consent or person.status!='ACTIVE':raise HTTPException(409,'Hồ sơ chưa có sự đồng ý còn hiệu lực')
+        sample=db.get(OdorSample,data.sample_id)
+        if not sample or sample.owner_id!=person.owner_id:raise HTTPException(404,'Không tìm thấy mẫu thuộc tài khoản của hồ sơ')
+        if sample.reference_person_id not in (None,person.id):
+            raise HTTPException(409,'Mẫu đã gắn với danh tính khác; không thể chuyển sang hồ sơ này')
+        if not sample.finalized or sample.process_status!='COMPLETE':
+            raise HTTPException(409,'Chỉ chọn mẫu COMPLETE đã chốt file và lưu database')
+        duplicate=db.scalar(select(OdorSample.id).where(OdorSample.owner_id==person.owner_id,
+            OdorSample.mode==sample.mode,OdorSample.raw_sha256==sample.raw_sha256,
+            OdorSample.reference_status=='REGISTERED',OdorSample.reference_person_id!=person.id))
+        if duplicate:raise HTTPException(409,'Cùng dữ liệu raw đã được đăng ký cho danh tính khác')
+        try:request.app.state.ai.sample_input(db,sample)
+        except (OSError,ValueError,KeyError):raise HTTPException(409,'File mẫu không đầy đủ, UUID hoặc hash không khớp; giữ nguyên mẫu để kiểm tra')
+        previous=list(db.scalars(select(OdorSample).where(OdorSample.reference_person_id==person.id,
+            OdorSample.mode==sample.mode,OdorSample.reference_status=='REGISTERED',OdorSample.id!=sample.id)))
+        changed=sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id or bool(previous)
+        for old in previous:
+            old.reference_status='REVOKED';old.qc={**old.qc,'ai_ready':False}
+        if sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id:
+            sample.qc={k:v for k,v in sample.qc.items() if k not in ('feature_artifact','model_version')}
+            sample.qc={**sample.qc,'ai_ready':False}
+        sample.reference_status='REGISTERED';sample.reference_person_id=person.id
+        if changed:
+            db.add(SystemLog(actor_id=actor_id,action='PERSON_REFERENCE_CHANGED',message=json.dumps({
+                'person_id':person.id,'sample_id':sample.id,'mode':sample.mode,'raw_sha256':sample.raw_sha256,
+                'replaced_sample_ids':[old.id for old in previous]},ensure_ascii=False)))
+        db.commit()
+        return {'sample':view(sample),'replaced_sample_ids':[old.id for old in previous],'changed':changed}
+    except Exception:
+        db.rollback();raise
 
 
 @router.post('/measurements',status_code=202)
@@ -189,6 +256,22 @@ def result(identifier:str,user:User=Depends(current_user),db:Session=Depends(db_
     r=db.get(InferenceResult,identifier)
     if not r or (user.role!='ADMIN' and r.requested_by!=user.id):raise HTTPException(404,'Không tìm thấy kết quả')
     return view(r)
+
+
+@router.post('/device/actions')
+def user_session_action(data:UserSessionAction,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    station=request.app.state.station
+    with station.lock:
+        if data.action=='close' and station.active_id:
+            active=db.get(Measurement,station.active_id)
+            if user.role!='ADMIN' and (not active or active.owner_id!=user.id):
+                raise HTTPException(409,'Tài khoản khác đang đo; không thể tắt phiên của họ')
+        try:
+            if data.action=='open':station.open()
+            else:station.end()
+            station.log(data.action+' by '+user.id,'USER_DEVICE_ACTION')
+        except (ValueError,RuntimeError,TimeoutError) as e:bad_request(e)
+        return station.snapshot(user.role=='ADMIN')
 
 
 @router.post('/admin/device/actions',dependencies=[Depends(admin_user)])

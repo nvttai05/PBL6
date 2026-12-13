@@ -1,5 +1,7 @@
 # Chuẩn bị kiểm thử hardware product
 
+Cập nhật AI 04/12/2026: đã có plugin model thật; dùng `plugin:product.ai_extensions.legacy_models:LegacyModelsAI` thay unconfigured khi cần test AI. Cấu hình đầy đủ và từng bước tại [PRODUCT_REAL_AI_RUN.md](PRODUCT_REAL_AI_RUN.md). Hardware vẫn chưa được chạy trong lần tích hợp này.
+
 Phần mềm adapter đã kiểm bằng simulation và byte-protocol emulator; **chưa mở COM, bật bơm/van, nạp firmware hay kiểm thiết bị thật trong lần triển khai này**. Không dùng kết quả test phần mềm thay nghiệm thu vật lý.
 
 ## Trước khi chọn hardware mode

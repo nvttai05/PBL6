@@ -1,6 +1,22 @@
 # Tích hợp AI vào RoboNose Product
 
-Ngày bàn giao phần mềm: 02/12/2026. **Chưa tích hợp hoặc kiểm chứng model thật.** Không có embedding, khoảng cách, threshold hay huấn luyện mặc định trong product.
+Mốc nền tảng: 02/12/2026. **Cập nhật 04/12/2026: đã tích hợp ResCNN64 và model cà phê cũ qua plugin Product**, kiểm bằng trọng số thật trên tín hiệu tổng hợp và core emulation. Chưa nghiệm thu accuracy trên mùi thật/protocol mới hoặc ngưỡng danh tính. Contract plugin tổng quát bên dưới vẫn giữ nguyên.
+
+## Plugin model cũ đã triển khai
+
+- Module: `product/ai_extensions/legacy_models/`; cấu hình mẫu `configs/product.ai.example.json`.
+- Adapter: `plugin:product.ai_extensions.legacy_models:LegacyModelsAI`. Plugin này nhận Settings qua loader nội bộ; plugin bên ngoài vẫn giữ constructor không tham số.
+- Cài dependency riêng: `.\scripts\product.ps1 -Action setup-ai`, hoặc `.\.venv-product\Scripts\python.exe -m pip install -r product/backend/requirements-ai.txt`.
+- Preflight không mở Serial: `.\.venv-product\Scripts\python.exe -m product.ai_extensions.legacy_models.check`.
+- ResCNN64 dùng nguyên prepare_trial, center/scale và encoder; gallery lấy từ các reference Product đã được service lọc. Không suy danh tính Product từ nhãn train hoặc tự nhập references.json vào DB.
+- Reference chuẩn bị ra embedding 64 chiều và version/hash. Query có thể encode reference hợp lệ chưa chuẩn bị trong worker; không tự đổi reference_status/ai_ready.
+- Chưa hiệu chuẩn: verify trả SIMILARITY_ONLY, identify trả RANKED_ONLY. Cosine là điểm tương đồng, không phải xác suất. Coffee trả DETECTED/NOT_DETECTED; dữ liệu không hợp lệ trả UNAVAILABLE.
+- Chỉ nhận protocol mặc định 60/90/120/60, 30+60 WAIT, clock speed 1 và profile S3 khớp artifact. Không nội suy/cắt/gộp WAIT để ép model chạy. Timing tùy chỉnh không phù hợp vẫn thu/lưu bình thường nhưng AI từ chối có lý do.
+- Hash manifest mới ghim artifact identity và coffee; không sửa artifact cũ. Đường dẫn model có thể cấu hình bằng ai_model_dir nhưng phải chứa đúng bộ đã ghim; model khác cần tích hợp/version riêng.
+- Một subprocess nạp model, một yêu cầu mỗi lần, cache 256 embedding, CPU threads mặc định 1. Polling readiness không suy luận. Timeout nội bộ 80% ai_timeout_s rồi dừng worker; trạng thái offline yêu cầu restart backend. Backend thu hồi worker khi đóng.
+- Mỗi kết quả ghi cảnh báo protocol chưa được đánh giá accuracy. Cà phê độc lập với readiness Torch/identity. Không tự train hoặc hiệu chuẩn.
+
+Xem hướng dẫn thử phần cứng ở [PRODUCT_REAL_AI_RUN.md](PRODUCT_REAL_AI_RUN.md) và bằng chứng tại [báo cáo tích hợp](PRODUCT_REAL_AI_INTEGRATION_REPORT.md).
 
 ## Điểm mở rộng
 

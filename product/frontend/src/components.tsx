@@ -30,17 +30,18 @@ export function Glyph({ kind }: { kind: string }) {
 }
 
 export function Trace({ channel }: { channel: Channel }) {
-  const color = ({ A0: '#22D3EE', A1: '#A5B4FC', A2: '#D8B4FE', A3: '#FDBA74', BME: '#67E8F9' } as Record<string, string>)[channel.source] || '#7DD3FC'
+  const color = ({ A0: '#0E7490', A1: '#4F46E5', A2: '#7E22CE', A3: '#B45309', BME: '#0369A1' } as Record<string, string>)[channel.source] || '#0E7490'
   const valid = channel.values.filter((v): v is number => v !== null && Number.isFinite(v))
-  const lo = Math.min(...valid), hi = Math.max(...valid)
+  const lo = valid.length ? Math.min(...valid) : 0, hi = valid.length ? Math.max(...valid) : 0
   const span = Math.max(hi - lo, .001)
   let gap = true
-  const points = channel.values.map((v, i) => { if (v === null) { gap = true; return '' }; const command = gap ? 'M' : 'L'; gap = false; return `${command}${i * 280 / Math.max(1, channel.values.length - 1)},${65 - (v - lo) / span * 48}` }).join(' ')
+  const points = channel.values.map((v, i) => { if (v === null || !Number.isFinite(v)) { gap = true; return '' }; const command = gap ? 'M' : 'L'; gap = false; return `${command}${i * 280 / Math.max(1, channel.values.length - 1)},${102 - (v - lo) / span * 83}` }).join(' ')
   return <article className="channel-card">
     <div className="channel-head"><span>{channel.label}</span><span className="source">{channel.source}</span></div>
     <div className="reading" style={{ color }}>{channel.value?.toLocaleString('vi-VN', { maximumFractionDigits: channel.unit === 'V' ? 3 : 1 }) ?? '—'}<span>{channel.unit}</span></div>
-    <svg className="trace" viewBox="0 0 280 78" role="img" aria-label={`Biểu đồ ${channel.label}`}><path d="M0 23H280 M0 48H280 M0 73H280" className="chart-grid" strokeDasharray="3 4" /><path d={points} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" /></svg>
+    <svg className="trace" viewBox="0 0 280 120" preserveAspectRatio="none" role="img" aria-label={`Biểu đồ ${channel.label}`}><path d="M0 20H280 M0 60H280 M0 100H280" className="chart-grid" strokeDasharray="3 4" /><path d={points} fill="none" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" /></svg>
     <div className="trace-caption"><span>Đầu cửa sổ</span><span>Hiện tại</span></div>
+    <div className="signal-range">Min–max: {valid.length ? `${lo.toLocaleString('vi-VN', { maximumFractionDigits: 4 })} – ${hi.toLocaleString('vi-VN', { maximumFractionDigits: 4 })} ${channel.unit}` : 'Chưa đủ dữ liệu'}</div>
   </article>
 }
 

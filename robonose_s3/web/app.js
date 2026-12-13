@@ -6,6 +6,10 @@ let identityJob;
 let autoPredictedTrial;
 let comparisonJob;
 let comparisonBusy = false;
+let comparisonModels = [];
+let comparisonRegistry = false;
+let comparisonModelsLoaded = false;
+let comparisonMaxCandidates = 100;
 let trialCatalogJson;
 const selectionKey = "robonose.comparison-selection.v1";
 let savedSelection = readComparisonSelection();
@@ -67,6 +71,7 @@ function initNavigation() {
       byId("page-title").textContent = titles[page];
       const contained = page === "library" || page === "comparison";
       document.querySelector(".shell").classList.toggle("contained-page", contained);
+      document.querySelector('.shell').classList.toggle('comparison-page', page === 'comparison');
       if (contained) window.scrollTo(0, 0);
       if (state.snapshot) requestAnimationFrame(() => drawCharts(state.snapshot));
     });
@@ -93,7 +98,7 @@ function renderModelStatus(model = {}) {
     : calibrated
       ? `Đã cấu hình ngưỡng similarity ${model.similarity_threshold} và margin ${model.margin_threshold}.`
       : "Đã chạy embedding thật nhưng chỉ xếp hạng vì ngưỡng Unknown chưa được hiệu chuẩn.";
-  ["identity-model-banner", "comparison-model-banner"].forEach(id => {
+  ["identity-model-banner", ...(comparisonRegistry ? [] : ["comparison-model-banner"])].forEach(id => {
     const banner = byId(id);
     if (!banner) return;
     banner.classList.toggle("real", !mock);
@@ -425,8 +430,21 @@ async function runIdentity(sampleId) {
 
 function renderComparison(result) {
   const names = new Map(state.trials.map(item => [item.trial_id, item.name || "Chưa đặt tên"]));
+  if (result.schema === 'robonose.comparison.ensemble.v1') {
+    renderEnsemble(result, names);
+    return;
+  }
+  if (result.metric === 'negative_euclidean') {
+    byId('comparison-ranking-title').textContent = 'Xếp hạng khoảng cách Euclid';
+    const target = byId('comparison-result');
+    target.innerHTML = result.ranking.map(item => `<div class="rank-item"><span class="rank-number">${item.rank}</span><div class="rank-identity"><strong>${escapeHtml(names.get(item.candidate_id) || item.candidate_id)}</strong><code>${escapeHtml(item.candidate_id)}</code></div><div class="score-scale metric-distance"><span>Khoảng cách Euclid · nhỏ hơn gần hơn</span><strong class="euclidean-score">${formatNumber(item.distance ?? -item.score, 6)}</strong></div></div>`).join('') || '<div class="empty-state">Không có ứng viên hợp lệ.</div>';
+    target.innerHTML += comparisonProvenance(result, names);
+    target.scrollTop = 0;
+    return;
+  }
+  byId('comparison-ranking-title').textContent = 'Xếp hạng cosine similarity';
   const ranking = result.ranking.map(item => {
-    const score = Number(item.similarity);
+    const score = Number(item.score ?? item.similarity);
     const direction = score < 0 ? "negative" : "positive";
     return `<div class="rank-item">
       <span class="rank-number">${item.rank}</span>
@@ -447,14 +465,68 @@ function renderComparison(result) {
   target.innerHTML = `${ranking || '<div class="empty-state">Không có mẫu đủ dữ liệu để xếp hạng.</div>'}
     ${skipped ? `<div class="result-trace"><strong>Mẫu chưa xếp hạng</strong><ul>${skipped}</ul></div>` : ""}
     <div class="result-trace">Model ${escapeHtml(result.model_id)} · ${escapeHtml(result.model_backend)} · ${warnings} cảnh báo QC/tiền xử lý</div>`;
+  target.innerHTML += comparisonProvenance(result, names);
   target.querySelectorAll(".rank-track").forEach((track, index) => {
-    const score = Math.max(-1, Math.min(1, Number(result.ranking[index].similarity)));
+    const score = Math.max(-1, Math.min(1, Number(result.ranking[index].score ?? result.ranking[index].similarity)));
     const position = (score + 1) * 50;
     track.style.setProperty("--score-position", `${position}%`);
     track.style.setProperty("--score-segment-start", `${Math.min(50, position)}%`);
     track.style.setProperty("--score-segment-width", `${Math.abs(score) * 50}%`);
   });
   target.scrollTop = 0;
+}
+
+function renderEnsemble(result, names) {
+  const profile = result.profile;
+  const labels = {CONSENSUS:'Có đa số phiếu',NO_CONSENSUS:'Chưa đồng thuận',TIED:'Đồng hạng — chưa có mẫu đứng đầu duy nhất',RANKED:'Đã xếp hạng mẫu',UNAVAILABLE:'Không có ứng viên hợp lệ'};
+  const title = profile.method === 'vote' ? 'Kết quả bỏ phiếu' : profile.method === 'rrf' ? 'Xếp hạng RRF' : 'Xếp hạng điểm fusion';
+  byId('comparison-ranking-title').textContent = title;
+  const memberKeys = ['v3','v4','features36'];
+  const sampleName = id => escapeHtml(names.get(id) || id);
+  const score = n => Number.isFinite(n) ? Number(n).toPrecision(9) : '—';
+  const rows = result.ranking.map(item => `<div class="rank-item ensemble-item"><span class="rank-number">${item.rank}</span><div class="rank-identity"><strong>${sampleName(item.candidate_id)}</strong><code>${escapeHtml(item.candidate_id)}</code></div><div class="ensemble-score"><span>${profile.method === 'vote' ? 'Phiếu' : title}</span><strong>${profile.method === 'vote' ? `${item.votes}/3` : score(item.fusion_score)}</strong></div><div class="ensemble-components">${memberKeys.map(m => `<span><b>${escapeHtml(m)}</b> · ${m === 'features36' ? 'd=' + score(item.distance) : 'cos=' + score(item.component_scores[m])}<br>Hạng ${item.component_ranks[m]} · đóng góp ${score(item.contributions[m])}</span>`).join('')}</div></div>`).join('');
+  const memberDetails = memberKeys.map(m => {
+    const member = result.members[m];
+    return `<li><strong>${escapeHtml(m)} · ${escapeHtml(member.model_id)}</strong><p>Nền query: ${escapeHtml(member.reference_baseline)} · ${(member.reference_warnings || []).map(escapeHtml).join('; ')}</p>${member.runtime_smoothing !== 'none' ? '<p>V4 MA3 nhánh filtered; chưa chứng minh khớp light3 huấn luyện.</p>' : ''}<ul>${result.ranking.map(row => `<li>${sampleName(row.candidate_id)} · nền ${escapeHtml(row.components[m].baseline_reference)} · ${escapeHtml((row.components[m].warnings || []).join('; '))}</li>`).join('')}</ul><code>${escapeHtml(member.pipeline_fingerprint)}</code></li>`;
+  }).join('');
+  const skipped = result.skipped_candidates.map(row => `<li>${sampleName(row.candidate_id)} · ${escapeHtml(row.reason)}</li>`).join('');
+  const target = byId('comparison-result');
+  target.innerHTML = `<div class="result-trace ensemble-summary"><strong>${escapeHtml(labels[result.status] || result.status)}</strong>${result.winner_id ? `<p>Mẫu đứng đầu: <b>${sampleName(result.winner_id)}</b></p>` : ''}<p>${escapeHtml(result.model_id)} · V3: 1/3 · V4: 1/3 · Features36: 1/3${profile.k ? ' · k=' + profile.k : ''}</p><p>${result.used_count}/${result.requested_count} ứng viên hợp lệ · nguồn query: ${escapeHtml(result.reference_mode)}</p><p>Đối sánh mẫu, chưa xác minh danh tính/Unknown. Điểm và tỷ lệ phiếu không phải xác suất.</p>${profile.experimental ? '<p class="ensemble-warning">THỬ NGHIỆM · Min-Max theo gallery: thêm/bớt mẫu có thể đổi điểm và kết quả.</p>' : ''}${(result.warnings || []).map(w => `<p>${escapeHtml(w)}</p>`).join('')}${result.abstentions.length ? `<p>Model không bỏ phiếu do đồng hạng: ${result.abstentions.map(escapeHtml).join(', ')}</p>` : ''}</div>${rows}${skipped ? `<details class="result-trace"><summary>Ứng viên bị loại khỏi cả ba model</summary><ul>${skipped}</ul></details>` : ''}<details class="result-trace"><summary>Điểm thành phần, QC và nguồn kết quả</summary><ul>${memberDetails}</ul><p>Features36 dùng nền sát EXPOSURE hoặc fallback; nền có thể đã chứa mùi.</p><code>${escapeHtml(result.pipeline_fingerprint)}</code><p>${result.trace_saved ? 'Đã lưu trace: '+escapeHtml(result.trace_path) : 'Chưa lưu trace: '+escapeHtml(result.trace_error || '')}</p></details>`;
+  target.scrollTop = 0;
+}
+
+function comparisonProvenance(result, names) {
+  const entries = (result.ranking || []).map(item => `<li>${escapeHtml(names.get(item.candidate_id) || item.candidate_id)} · Nền: ${escapeHtml(item.baseline_reference || 'legacy')} · ${escapeHtml((item.warnings || []).join('; '))}</li>`).join('');
+  const skipped = (result.skipped_candidates || []).map(item => `<li>${escapeHtml(names.get(item.candidate_id) || item.candidate_id)}: ${escapeHtml(item.reason)}</li>`).join('');
+  return `<div class="result-trace"><strong>Kết quả: ${escapeHtml(result.model_id || result.model_key || result.model_backend)} · ${escapeHtml(result.metric || 'cosine')}</strong><p>Chỉ xếp hạng, chưa có ngưỡng xác nhận danh tính/Unknown.</p><p>Nền mẫu X: ${escapeHtml(result.reference_baseline || 'legacy')} · Lọc: ${escapeHtml(result.runtime_smoothing || 'none')}</p>${result.model_key === 'features36' ? '<p>Nền sát EXPOSURE có thể đã chứa mùi. Các mẫu có thể dùng fallback khác nhau.</p>' : ''}${result.model_key === 'v4' ? '<p>MA3 đệm lặp biên chỉ ở nhánh filtered, theo lựa chọn người dùng; chưa đối chiếu light3 gốc.</p>' : ''}<details><summary>QC và nguồn kết quả</summary><p>${escapeHtml((result.reference_warnings || []).join('; '))}</p><ul>${entries}</ul>${skipped ? '<h4>Ứng viên không được xếp hạng</h4><ul>' + skipped + '</ul>' : ''}<code>${escapeHtml(result.pipeline_fingerprint || '')}</code></details></div>`;
+}
+
+async function loadComparisonModels() {
+  try {
+    const payload = await api('/api/inference/models?task=reference_comparison');
+    comparisonModels = payload.models || [];
+    comparisonModelsLoaded = true;
+    comparisonMaxCandidates = payload.max_candidates || 100;
+    comparisonRegistry = comparisonModels.length > 0;
+    const select = byId('comparison-model');
+    let previous = select.value;
+    if (!previous) { try { previous = localStorage.getItem('robonose.comparison-model.v1') || 'legacy_rescnn64'; } catch {} }
+    if (!comparisonRegistry) {
+      select.innerHTML = '<option value="">Model hiện tại của phiên</option>';
+    } else {
+      const labels = {READY:'Đã kiểm tra',AVAILABLE_UNLOADED:'Sẵn sàng nạp',LOADING:'Đang nạp',UNAVAILABLE:'Không khả dụng'};
+      const option = item => `<option value="${escapeHtml(item.model_key)}" ${['READY', 'AVAILABLE_UNLOADED', 'LOADING'].includes(item.status) ? '' : 'disabled'}>${escapeHtml(item.display_name)} · ${escapeHtml(labels[item.status] || item.status)}${item.reason ? ' · ' + escapeHtml(item.reason) : ''}</option>`;
+      select.innerHTML = '<option value="">Chọn model đối sánh</option><optgroup label="Model đơn">' + comparisonModels.filter(m => m.type !== 'late_fusion').map(option).join('') + '</optgroup><optgroup label="Ensemble">' + comparisonModels.filter(m => m.type === 'late_fusion').map(option).join('') + '</optgroup>';
+      select.value = comparisonModels.some(m => m.model_key === previous && ['READY', 'AVAILABLE_UNLOADED', 'LOADING'].includes(m.status)) ? previous : '';
+    }
+    renderChosenModel(); renderComparisonSelection();
+  } catch (error) { byId('comparison-model-detail').textContent = 'Không đọc được registry: ' + error.message; }
+}
+
+function renderChosenModel() {
+  const model = comparisonModels.find(m => m.model_key === byId('comparison-model').value);
+  byId('comparison-model-detail').textContent = model ? (model.type === 'late_fusion' ? `Late fusion theo mẫu · mỗi model 1/3 · ${model.configuration || ''}. ${model.profile?.experimental ? 'THỬ NGHIỆM: Min-Max theo gallery, thêm/bớt mẫu có thể đổi kết quả.' : model.profile?.k ? 'RRF k=' + model.profile.k : 'Cần ít nhất 2/3 phiếu; đồng hạng không bỏ phiếu.'} Chưa có ngưỡng danh tính/Unknown.` : `${model.vector_dims} chiều · ${model.metric} · ${model.configuration || ''}. ${model.smoothing_note || model.baseline_note || ''} Chưa hiệu chuẩn ngưỡng.`) : 'Chọn model trước khi đối sánh. Đổi model không tự chạy lại kết quả.';
+  if (comparisonRegistry) byId('comparison-model-banner').innerHTML = `<strong>${escapeHtml(model?.display_name || 'CHỌN MODEL ĐỐI SÁNH')}</strong><span>Model được chốt theo từng lần chạy, độc lập với model nhận diện danh tính.</span>`;
 }
 
 async function pollInference() {
@@ -471,6 +543,7 @@ async function pollInference() {
         comparisonJob = undefined;
         comparisonBusy = false;
         renderComparisonSelection();
+        loadComparisonModels();
       }
       if (job.task === "identity") renderCoffee(job.payload.sample_id, job.coffee_check);
       if (job.state === "FAILED") {
@@ -543,8 +616,12 @@ function renderComparisonSelection() {
   const notes = [`${candidateCount} mẫu đã lưu để đối sánh`];
   if (includesReference) notes.push("đã loại mẫu tham chiếu khỏi danh sách");
   if (trialCatalogJson !== undefined && unavailable) notes.push(`${unavailable} mẫu đã lưu hiện không khả dụng`);
+  if (comparisonRegistry && candidateCount > comparisonMaxCandidates) notes.push(`Vượt giới hạn ${comparisonMaxCandidates} ứng viên/lần; hãy bỏ bớt mẫu`);
   byId("comparison-selection-status").textContent = notes.join(" · ");
-  byId("comparison-button").disabled = comparisonBusy || candidateCount === 0;
+  const chosen = comparisonModels.find(m => m.model_key === byId("comparison-model").value);
+  byId("comparison-button").disabled = !comparisonModelsLoaded || comparisonBusy || candidateCount === 0 || (comparisonRegistry && (!chosen || !['READY','AVAILABLE_UNLOADED','LOADING'].includes(chosen.status) || candidateCount > comparisonMaxCandidates));
+  byId("comparison-model").disabled = comparisonBusy;
+  byId("clear-comparison-selection").disabled = draftSelection.size === 0 && savedSelection.size === 0;
 }
 
 function saveComparisonSelection() {
@@ -562,10 +639,12 @@ function saveComparisonSelection() {
 function renderLibrary() {
   const body = byId("sample-library-body");
   if (!body) return;
-  const query = byId("library-search").value.trim().toLowerCase();
+  const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const query = normalize(byId("library-search").value).trim().split(/\s+/).filter(Boolean);
   const status = byId("library-status").value;
   const rows = state.trials.filter(item => {
-    const matchesText = !query || `${item.name || ""} ${item.trial_id}`.toLowerCase().includes(query);
+    const haystack = normalize(`${item.name || ''} ${item.trial_id} ${item.started_at || ''} ${item.mode || ''} ${item.status || ''} ${item.started_at ? new Date(item.started_at).toLocaleString('vi-VN') : ''}`);
+    const matchesText = query.every(token => haystack.includes(token));
     return matchesText && (status === "ALL" || item.status === status);
   });
   body.innerHTML = rows.map(item => {
@@ -601,6 +680,18 @@ function feedback(id, message, error = false) {
 }
 
 function initControls() {
+  byId('comparison-model').addEventListener('change', () => {
+    try { localStorage.setItem('robonose.comparison-model.v1', byId('comparison-model').value); } catch {}
+    renderChosenModel(); renderComparisonSelection();
+  });
+  byId('clear-comparison-selection').addEventListener('click', () => {
+    try {
+      localStorage.setItem(selectionKey, '[]');
+      savedSelection = new Set(); draftSelection = new Set();
+      renderLibrary(); renderComparisonSelection();
+      feedback('library-selection-status', 'Đã bỏ chọn tất cả, kể cả mẫu đang bị ẩn bởi bộ lọc. Dữ liệu mẫu giữ nguyên.');
+    } catch { feedback('library-selection-status', 'Không lưu được thay đổi lựa chọn trên trình duyệt.', true); }
+  });
   document.querySelectorAll("[data-session-action]").forEach(button => {
     button.addEventListener("click", async () => {
       const action = button.dataset.sessionAction;
@@ -692,7 +783,7 @@ function initControls() {
     target.innerHTML = '<div class="empty-state">Đang mã hóa và xếp hạng.</div>';
     try {
       const job = await api("/api/inference/compare", {method: "POST", body: JSON.stringify({
-        reference_id: referenceId, candidate_ids: candidates
+        reference_id: referenceId, candidate_ids: candidates, ...(comparisonRegistry ? {model_key: byId("comparison-model").value} : {})
       })});
       comparisonJob = job.job_id;
     } catch (error) {
@@ -730,11 +821,12 @@ function boot() {
   initNavigation();
   initControls();
   renderComparisonSelection();
-  pollSnapshot(); pollMessages(); pollInference(); loadTrials();
+  pollSnapshot(); pollMessages(); pollInference(); loadTrials(); loadComparisonModels();
   setInterval(pollSnapshot, 1000);
   setInterval(pollMessages, 700);
   setInterval(pollInference, 700);
   setInterval(loadTrials, 2000);
+  setInterval(loadComparisonModels, 5000);
   window.addEventListener("resize", () => state.snapshot && drawCharts(state.snapshot));
 }
 

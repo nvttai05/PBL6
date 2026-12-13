@@ -221,7 +221,7 @@ def project_snapshot(snapshot, window_s=600):
 
 class RoboNoseWebApplication:
     def __init__(self, session, data_root, predictor=None, catalog_roots=None,
-                 session_factory=None, idle_snapshot=None):
+                 session_factory=None, idle_snapshot=None, comparison_models=None):
         self.session = session
         self.session_factory = session_factory
         self.idle_snapshot = {"phase": "IDLE", **(idle_snapshot or {})}
@@ -233,7 +233,7 @@ class RoboNoseWebApplication:
         self.catalog = TrialCatalog(catalog_roots or [data_root])
         if session is not None:
             self._attach_messages(session)
-        self.inference = InferenceCoordinator(predictor=predictor, event_sink=self._record_inference)
+        self.inference = InferenceCoordinator(predictor=predictor, event_sink=self._record_inference,comparison_models=comparison_models)
 
     def _attach_messages(self, session):
         previous = session.on_message
@@ -245,9 +245,13 @@ class RoboNoseWebApplication:
 
     def _record_inference(self, result):
         session = self.session
+        details = result
+        if result.get('schema') == 'robonose.comparison.ensemble.v1':
+            details = {key: result.get(key) for key in ('model_key','model_id','status','winner_id',
+                       'pipeline_fingerprint','trace_path','trace_saved','requested_count','used_count')}
         if session is not None and not session.stop_requested.is_set() and not session.finished.is_set():
             event = {"event": "inference_result", "mode": session.mode,
-                     "timestamp": session.clock.timestamp(), "details": result}
+                     "timestamp": session.clock.timestamp(), "details": details}
             session.engine.recorder.submit("event", event)
         label = result.get("predicted_id") or result.get("top_candidate") or result.get("status")
         backend = result.get("model_backend", "MODEL")
@@ -417,6 +421,11 @@ class WebRequestHandler(BaseHTTPRequestHandler):
                 self._json({"messages": self.app.messages.snapshot(after)})
             elif parsed.path == "/api/trials":
                 self._json({"trials": self.app.catalog.list()})
+            elif parsed.path == '/api/inference/models':
+                if query.get('task',['reference_comparison'])[0]!='reference_comparison':
+                    raise ValueError('Only reference_comparison supports model selection')
+                registry=self.app.inference.comparison_models
+                self._json({'models':registry.describe() if registry else [],'max_candidates':registry.max_candidates if registry else None})
             elif parsed.path == "/api/inference/results":
                 after = int(query.get("after", ["0"])[0])
                 self._json({"jobs": self.app.inference.snapshot(after)})
@@ -464,7 +473,7 @@ class WebRequestHandler(BaseHTTPRequestHandler):
                 if not isinstance(candidates, list):
                     raise ValueError("candidate_ids must be a list")
                 self._json(self.app.inference.submit_comparison(
-                    payload.get("reference_id"), candidates), HTTPStatus.ACCEPTED)
+                    payload.get("reference_id"), candidates,payload.get('model_key')), HTTPStatus.ACCEPTED)
             else:
                 self._error(HTTPStatus.NOT_FOUND, "Not found")
         except ValueError as error:
@@ -482,10 +491,10 @@ class RoboNoseHTTPServer(ThreadingHTTPServer):
 
 class RoboNoseWebServer:
     def __init__(self, session, data_root, host="127.0.0.1", port=8000, predictor=None,
-                 catalog_roots=None, session_factory=None, idle_snapshot=None):
+                 catalog_roots=None, session_factory=None, idle_snapshot=None,comparison_models=None):
         self.app = RoboNoseWebApplication(
             session, data_root, predictor=predictor, catalog_roots=catalog_roots,
-            session_factory=session_factory, idle_snapshot=idle_snapshot)
+            session_factory=session_factory, idle_snapshot=idle_snapshot,comparison_models=comparison_models)
         self.httpd = RoboNoseHTTPServer((host, port), WebRequestHandler)
         self.httpd.app = self.app
         self.thread = threading.Thread(target=self.httpd.serve_forever,

@@ -16,5 +16,9 @@
     ],
     "similarity_threshold": null,
     "margin_threshold": null
+  },
+  "comparison_models": {
+    "enabled": true,
+    "config": "configs/dev_comparison_models.json"
   }
 }

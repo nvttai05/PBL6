@@ -1,0 +1,18 @@
+{
+  "schema": "robonose.comparison.manifest.v1",
+  "files": {
+    "predict.py": "ff807690929ab96caf54bd836ad50f3948f4fa05e3226602341127b9fb398d06",
+    "preprocess.py": "baa4295e97d215c0dc3f240aea32bd5626759935561c0f1c958be35faafc9cad",
+    "01_V3/identity_corrector.pt": "0f85f09bfdbdef47947bd1b59c16e6437ade6ab7efcf6a642b605371c43c6ac9",
+    "01_V3/parameters.json": "0a6068a515f97a82803a173162877283e0316daa848737d1138af930df5235be",
+    "02_V4/identity_ensemble.pt": "a5ef8daf128044452a07a2d351b00411ce22586414d8e23f471b2557123031a8",
+    "02_V4/parameters.json": "968ea4e677fcc46f6fca338000dad84dea012cf1e27bbbebca2b9dd82d33c499",
+    "03_Features36_Euclid/parameters.json": "d157a102fcbe27526daf2deba76d8422574c96049c1b51a33986d89fd1dbffa8",
+    "handoff_core/core.py": "b6714e1b49132fd6ae79999995abbdb560fe0c91ae9d228f106ee2743bf527b0",
+    "handoff_core/signals.py": "af6d43ff9092fa294f478150c91f83a5143008ea1247f89a1f49ca8735a252a7",
+    "handoff_core/__init__.py": "34b26202f39f28764f849a2cff83fb72fed142b05bdf909639a1976617283bf1",
+    "shared_rescnn64/bundle_artifact.json": "c062d5495abbd89d3443ca4d0b86cbc813eb005d0b74c2f4db067860a7c30449",
+    "shared_rescnn64/model.json": "d5674a73901b1662f8e19cc9fb8c227d74153625966daae9146dc5f1a78ed064",
+    "shared_rescnn64/model.pt": "50e0d6ee1c2a3edd3c0b1f2cd794e83adffe6202395789190d7bb5a3c3d2ea4a"
+  }
+}

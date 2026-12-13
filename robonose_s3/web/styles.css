@@ -307,3 +307,12 @@ footer { display: flex; justify-content: space-between; gap: 1rem; color: #60757
   .score-scale { grid-column: 1 / -1; }
   footer { flex-direction: column; }
 }
+
+/* Sample-level late fusion uses its own scale, never a cosine track. */
+.rank-item.ensemble-item{grid-template-columns:38px minmax(0,1fr)}.ensemble-score{grid-column:2;min-width:0;overflow-wrap:anywhere}.ensemble-score span,.ensemble-score strong{display:block}.ensemble-score strong{font:600 1.1rem monospace}.ensemble-components{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font:0.85rem/1.5 monospace;overflow-wrap:anywhere}.ensemble-components span{min-width:0;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.ensemble-summary p{margin:8px 0}.ensemble-warning{color:#fbbf24;font-weight:600}
+@media(max-width:600px){.ensemble-components{grid-template-columns:1fr}.rank-item.ensemble-item{gap:10px}}
+/* Per-job model selection and metric-aware comparison. */
+.model-detail,.result-trace{overflow-wrap:anywhere}.euclidean-score{display:block;font-family:monospace;font-size:1.4rem;margin-top:8px}#comparison-model{width:100%;min-height:44px}#library-search{min-width:220px;flex:1}.result-trace details code{word-break:break-all}.library-tools{flex-wrap:wrap}
+
+/* Keep results readable after the taller model selector on narrow displays. */
+@media(max-width:820px){.shell.contained-page.comparison-page{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto auto}.comparison-page .workspace{overflow:visible;display:block}.comparison-page #page-comparison.active{display:block;flex:none}.comparison-page .comparison-layout{grid-template-rows:auto auto;flex:none}.comparison-page .comparison-ranking{min-height:360px}.comparison-page .ranking-list{height:320px;max-height:60dvh;min-height:250px;flex:none}}

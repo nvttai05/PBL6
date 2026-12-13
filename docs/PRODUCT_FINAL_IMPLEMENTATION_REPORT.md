@@ -1,5 +1,7 @@
 # RoboNose Product — báo cáo triển khai cuối Stage 2–7
 
+**Cập nhật 04/12/2026:** model ResCNN64/cà phê thật đã được tích hợp qua plugin riêng theo yêu cầu mới, xem [báo cáo tích hợp](PRODUCT_REAL_AI_INTEGRATION_REPORT.md). Nội dung Stage 2–7 dưới đây giữ mốc lịch sử 02/12. Hardware, accuracy protocol mới và ngưỡng danh tính vẫn chưa nghiệm thu.
+
 Ngày **02/12/2026**, Asia/Saigon. Workspace `D:\HocTap\PBL6\PBL6-feature-web_system`, nhánh `feature/user-admin-web`, baseline commit `026c4f9`. **Đã triển khai phần mềm product trên nền Stage 0–1; chưa nghiệm thu phần cứng hoặc AI thật.** Không commit/push.
 
 ## Kết quả

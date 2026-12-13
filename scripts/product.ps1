@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('setup','migrate','create-admin','backend','frontend','build','start','test','e2e','backup','restore')]
+    [ValidateSet('setup','setup-ai','migrate','create-admin','backend','frontend','build','start','test','e2e','backup','restore')]
     [string]$Action = 'start',
     [switch]$Simulation,
     [string]$Username,
@@ -32,6 +32,12 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Portable Node installation failed' }
     }
     if (!(Test-Path -LiteralPath $pythonExe)) { throw 'Run -Action setup first' }
+    if ($Action -eq 'setup-ai') {
+        & $pythonExe -m pip --isolated install --index-url https://pypi.org/simple -r product/backend/requirements-ai.txt
+        if ($LASTEXITCODE -ne 0) { throw 'AI dependency installation failed' }
+        & $pythonExe -m pip check
+        if ($LASTEXITCODE -ne 0) { throw 'AI dependency check failed' }
+    }
     $env:PATH = $nodeDir + ';' + $env:PATH
     $npmExe = Join-Path $nodeDir 'npm.cmd'
     function Invoke-ProductNpm([string[]]$NpmArgs) {

@@ -28,6 +28,8 @@ class Settings:
     command_timeout_s: float = 8
     ai_adapter: str = "unconfigured"
     ai_timeout_s: float = 30
+    ai_model_dir: Path = ROOT / 'models/rescnn64/20261119_053351_6b8717'
+    ai_cpu_threads: int = 1
     session_hours: int = 8
     cookie_secure: bool = False
     allowed_origins: tuple[str, ...] = ("http://127.0.0.1:8001", "http://localhost:8001",
@@ -51,6 +53,8 @@ class Settings:
             raise ValueError("Mock AI is restricted to simulation/emulation")
         if not .05 <= self.ai_timeout_s <= 300:
             raise ValueError('AI timeout must be in [.05,300] seconds')
+        if type(self.ai_cpu_threads) is not int or not 1 <= self.ai_cpu_threads <= 8:
+            raise ValueError('AI CPU threads must be in [1,8]')
         if not 1 <= self.port <= 65535 or not 1 <= self.session_hours <= 168:
             raise ValueError("Invalid port or session lifetime")
 
@@ -60,7 +64,7 @@ class Settings:
         local = ROOT / "configs/product.local.json"
         path = Path(selected) if selected else local if local.is_file() else ROOT / "configs/product.example.json"
         value = json.loads(path.read_text(encoding="utf-8-sig"))
-        for key in ("database_path", "frontend_path", "log_path", "data_root", "backup_root"):
+        for key in ("database_path", "frontend_path", "log_path", "data_root", "backup_root", "ai_model_dir"):
             if key in value:
                 candidate = Path(value[key])
                 value[key] = candidate if candidate.is_absolute() else ROOT / candidate
