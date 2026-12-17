@@ -1,0 +1,1065 @@
+{
+  "schema": "robonose.coffee.manifest.v1",
+  "trials": [
+    {
+      "uuid": "ade1a38e-4114-4206-bd1f-ebd9cf65cbf6",
+      "raw": "2026-11-09/Phien_153729_2026-11-09_e8feac3db2e6/trials/Duong_155519_2026-11-09_ade1a38e4114/raw.csv",
+      "raw_sha256": "d5fed0f6d333269ef0d18b0f1c9050b4107ca2ddecaae0610dc4ef30c6e246e1",
+      "day": "2026-11-09",
+      "session": "e8feac3d-b2e6-40e3-bd9c-cf2f9ff744e7",
+      "started_at": "2026-11-09T15:55:19.037229+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "f37741eb-1c65-4263-acf1-c9a4caf3ffad",
+      "raw": "2026-11-09/Phien_153729_2026-11-09_e8feac3db2e6/trials/Duong_161028_2026-11-09_f37741eb1c65/raw.csv",
+      "raw_sha256": "6fe766071ee8d72f374422411aa9d4590aff70ebd897ecac1cea8f1525e04e0d",
+      "day": "2026-11-09",
+      "session": "e8feac3d-b2e6-40e3-bd9c-cf2f9ff744e7",
+      "started_at": "2026-11-09T16:10:28.230229+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1c580a4f-8c76-424b-ace1-552138ee4dc9",
+      "raw": "2026-11-09/Phien_153729_2026-11-09_e8feac3db2e6/trials/Duong_162519_2026-11-09_1c580a4f8c76/raw.csv",
+      "raw_sha256": "26c7d7d1f04a13983d85116c60510c9898fb9870cdff72dbda0aa77dfd682905",
+      "day": "2026-11-09",
+      "session": "e8feac3d-b2e6-40e3-bd9c-cf2f9ff744e7",
+      "started_at": "2026-11-09T16:25:19.651229+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "f6549288-a8d3-4117-8cc3-9b8b6b77dd2d",
+      "raw": "2026-11-09/Phien_195233_2026-11-09_1070b19c5644/trials/khongkhi_203559_2026-11-09_f6549288a8d3/raw.csv",
+      "raw_sha256": "4553bd935d5a6179e1f80a16dd1978522f9fab0f77876ed8889702f1a120fd37",
+      "day": "2026-11-09",
+      "session": "1070b19c-5644-4823-9b4e-ab562929d78d",
+      "started_at": "2026-11-09T20:35:59.779699+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "e88b267e-9344-4c50-bd54-bbe07404e661",
+      "raw": "2026-11-09/Phien_210959_2026-11-09_dcb8c461f2c0/trials/khongkhi_KTX_212952_2026-11-09_e88b267e9344/raw.csv",
+      "raw_sha256": "e781bd0d2bf072275bfd17d402344a6cb6be68be6a690a178e906f9a5cb5587a",
+      "day": "2026-11-09",
+      "session": "dcb8c461-f2c0-4d88-b11d-c9446e7911c8",
+      "started_at": "2026-11-09T21:29:52.129663+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "dbca60cd-793a-47a8-9e6a-c999e5d0b933",
+      "raw": "2026-11-09/Phien_210959_2026-11-09_dcb8c461f2c0/trials/Duong_KTX_221933_2026-11-09_dbca60cd793a/raw.csv",
+      "raw_sha256": "13e65e6e03369b5d66dbfda21d8465af40495e7866cc735882862a44629d21af",
+      "day": "2026-11-09",
+      "session": "dcb8c461-f2c0-4d88-b11d-c9446e7911c8",
+      "started_at": "2026-11-09T22:19:33.637663+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "2c4cf4d2-cb0e-40e3-be2b-c8ae6213f9f3",
+      "raw": "2026-11-09/Phien_210959_2026-11-09_dcb8c461f2c0/trials/Duong_KTX_231213_2026-11-09_2c4cf4d2cb0e/raw.csv",
+      "raw_sha256": "9b39afe1af2aa725d718509a5f81fc135746f8d3abdefd6dacc57a877dec9d6c",
+      "day": "2026-11-09",
+      "session": "dcb8c461-f2c0-4d88-b11d-c9446e7911c8",
+      "started_at": "2026-11-09T23:12:13.814663+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "62f68654-454a-472e-bbdc-9e96e0069348",
+      "raw": "2026-11-10/Phien_160658_2026-11-10_6d3de71122cb/trials/khongkhi_KTX_164347_2026-11-10_62f68654454a/raw.csv",
+      "raw_sha256": "28a86275ad15e9054fb5456a26a97e826b4471e81a4d7e92f779b6e215c5be72",
+      "day": "2026-11-10",
+      "session": "6d3de711-22cb-4180-b959-c361329dddeb",
+      "started_at": "2026-11-10T16:43:47.451190+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "656c7794-a42e-4f9c-a10c-2d1d71288e60",
+      "raw": "2026-11-10/Phien_160658_2026-11-10_6d3de71122cb/trials/khongkhi_KTX_165023_2026-11-10_656c7794a42e/raw.csv",
+      "raw_sha256": "d4665dedd8f3e09fbc7b3baa7e4ab659e8fa625978aea77792ca3450941e0754",
+      "day": "2026-11-10",
+      "session": "6d3de711-22cb-4180-b959-c361329dddeb",
+      "started_at": "2026-11-10T16:50:23.175190+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b75789c9-eb5e-4c30-a8bf-1ff0e2219c84",
+      "raw": "2026-11-10/Phien_160658_2026-11-10_6d3de71122cb/trials/khongkhi_KTX_170136_2026-11-10_b75789c9eb5e/raw.csv",
+      "raw_sha256": "e6d6c88575573c3b07cfc9d15b24a18dceb22ba785065dd6ec97adf01d9a65b4",
+      "day": "2026-11-10",
+      "session": "6d3de711-22cb-4180-b959-c361329dddeb",
+      "started_at": "2026-11-10T17:01:36.164190+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "a3d739c7-960d-48bd-a85a-0bb06a87355c",
+      "raw": "2026-11-10/Phien_160658_2026-11-10_6d3de71122cb/trials/Duong_KTX_171319_2026-11-10_a3d739c7960d/raw.csv",
+      "raw_sha256": "cbcf147f6211f5edda7940390733ae65c52b325e7632c704e244473d1c71ad47",
+      "day": "2026-11-10",
+      "session": "6d3de711-22cb-4180-b959-c361329dddeb",
+      "started_at": "2026-11-10T17:13:19.807190+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "e20df718-0e45-49c3-860d-3003b301061c",
+      "raw": "2026-11-10/Phien_160658_2026-11-10_6d3de71122cb/trials/Duong_KTX_173005_2026-11-10_e20df7180e45/raw.csv",
+      "raw_sha256": "85cc72c9a5cab3da74db086a5444942a8632c73a4951d77e5f4c5510b142c270",
+      "day": "2026-11-10",
+      "session": "6d3de711-22cb-4180-b959-c361329dddeb",
+      "started_at": "2026-11-10T17:30:05.205190+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "298a9dd9-3c01-48ae-a460-431f38be780e",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/khongkhi_KTX_195832_2026-11-10_298a9dd93c01/raw.csv",
+      "raw_sha256": "8f03f1fdce200cc34e6a7d224ef636e79306e1b9fe89976d45f62d18f909db49",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T19:58:32.590326+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1070222e-c9c1-4c07-8d33-b01f8bc22590",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/khongkhi_KTX_200856_2026-11-10_1070222ec9c1/raw.csv",
+      "raw_sha256": "805125bec43317c634eeec518d9f365b3e5b9b8a2d3f35e9c9063d4006ab000a",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T20:08:56.210326+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "6209dffd-c68b-4835-8efc-3c651dd4c5b5",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/Duong_KTX_202410_2026-11-10_6209dffdc68b/raw.csv",
+      "raw_sha256": "7acad1a19e8f52c0d4789f1fd4dc3613d021284de2d3fe507f12a84e0eed7643",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T20:24:10.302326+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "4958f2dd-190a-4132-b866-2145b3cf85e1",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/Duong_KTX_203914_2026-11-10_4958f2dd190a/raw.csv",
+      "raw_sha256": "a5d98ccf47075c9b4c6f6ce94a51105a0e6f1016137f034ac661a6e1758e317c",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T20:39:14.662326+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "6660d4a2-70df-4ffe-aa9f-328388b6c5e8",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/CF_KTX_205310_2026-11-10_6660d4a270df/raw.csv",
+      "raw_sha256": "bc73175b45c56e81cac2d203f7b5e17f51bc6b75655db73e130a0d87266c949b",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T20:53:10.103326+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "8ab84c34-5c11-4ff5-a1b0-eeb9c321de54",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/CF_KTX_210622_2026-11-10_8ab84c345c11/raw.csv",
+      "raw_sha256": "a37fcf75657ab34ff8e296fa2e78c145d725843940168a6c0d6a8265bd18358f",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T21:06:22.885326+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "9d7d07d4-4c94-4951-8c0b-bd0a3ff751ed",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/CF_KTX_212139_2026-11-10_9d7d07d44c94/raw.csv",
+      "raw_sha256": "6d2d77adbb176cd98a33a8032191d0be8d9825bd98a4354c7d74988c1f14b58e",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T21:21:39.766326+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b2be8095-9fce-45cf-9d00-1706bc4b79b5",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/CF_KTX_213437_2026-11-10_b2be80959fce/raw.csv",
+      "raw_sha256": "e5c8c6e2a10a408ff6ffbf5be3f9fed967afb9c704f13d33cdc6e6ec496fe778",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T21:34:37.864326+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "ed319df2-db69-4b3c-bf46-7e808424c97d",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/CF_KTX_215301_2026-11-10_ed319df2db69/raw.csv",
+      "raw_sha256": "4cfcebf8f254a94a75aba1a2a59e35f81d1dee1ecdc92852d71d063a4e067b0b",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T21:53:01.890326+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "ac2cf6e1-479a-417b-98d2-362e234904c0",
+      "raw": "2026-11-10/Phien_192357_2026-11-10_b86b16075175/trials/Duong_CF_KTX_221154_2026-11-10_ac2cf6e1479a/raw.csv",
+      "raw_sha256": "92b1929d405b5c0e2218fde248b41006ee159394b2866eb28c44916e5b042ab0",
+      "day": "2026-11-10",
+      "session": "b86b1607-5175-448c-9ade-a10423c392c1",
+      "started_at": "2026-11-10T22:11:54.090326+07:00",
+      "group": "person_coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "06693edc-cae9-4f2a-ae98-1d32dc5377cc",
+      "raw": "2026-11-16/Phien_151510_2026-11-16_c4d405e07152/trials/khongkhi_152534_2026-11-16_06693edccae9/raw.csv",
+      "raw_sha256": "63f7afa61f4bc853a887c355c1635e631dfbd0273364442283c73929535a5ef6",
+      "day": "2026-11-16",
+      "session": "c4d405e0-7152-45c5-ba50-eda78ef3fdd9",
+      "started_at": "2026-11-16T15:25:34.187771+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "fe95129a-c19f-46d1-938a-b4daaa65500f",
+      "raw": "2026-11-16/Phien_151510_2026-11-16_c4d405e07152/trials/Tan_phongTai_153338_2026-11-16_fe95129ac19f/raw.csv",
+      "raw_sha256": "e52fbf748dea0f6c7361e926568121473750e15c51e1258a6311128a82f0d759",
+      "day": "2026-11-16",
+      "session": "c4d405e0-7152-45c5-ba50-eda78ef3fdd9",
+      "started_at": "2026-11-16T15:33:38.540771+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "130e8cee-ddf7-4964-abd2-1a1cce0d0a06",
+      "raw": "2026-11-16/Phien_151510_2026-11-16_c4d405e07152/trials/Tan_154228_2026-11-16_130e8ceeddf7/raw.csv",
+      "raw_sha256": "5266773fe6a3798125d5237d1d100a6ad1f52c1f9ecfadfcae6a164e3bd807b4",
+      "day": "2026-11-16",
+      "session": "c4d405e0-7152-45c5-ba50-eda78ef3fdd9",
+      "started_at": "2026-11-16T15:42:28.622771+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "36c75863-409a-4977-9c68-8ff65b14ca76",
+      "raw": "2026-11-16/Phien_151510_2026-11-16_c4d405e07152/trials/Tan_155100_2026-11-16_36c75863409a/raw.csv",
+      "raw_sha256": "202e45bf797539f105f2821c0675929176c475131ba5307e02deaa853c8aba54",
+      "day": "2026-11-16",
+      "session": "c4d405e0-7152-45c5-ba50-eda78ef3fdd9",
+      "started_at": "2026-11-16T15:51:00.193771+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "2e3f3d7e-db9a-4016-8274-9671e34aba8e",
+      "raw": "2026-11-16/Phien_151510_2026-11-16_c4d405e07152/trials/Tan_phongTai_155852_2026-11-16_2e3f3d7edb9a/raw.csv",
+      "raw_sha256": "91478474048b2924824cf66fe49eb1558208912bad17001167eba104c5d6421f",
+      "day": "2026-11-16",
+      "session": "c4d405e0-7152-45c5-ba50-eda78ef3fdd9",
+      "started_at": "2026-11-16T15:58:52.016771+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "f5a4e2a8-debf-4fc4-8887-67fa6dafeeb2",
+      "raw": "2026-11-16/Phien_171528_2026-11-16_936f83f1d395/trials/Son_phongTai_173926_2026-11-16_f5a4e2a8debf/raw.csv",
+      "raw_sha256": "bb0f92a3cfc57858f8e668daf3a408eb1341a148dfdfd3968b022beae7a514ee",
+      "day": "2026-11-16",
+      "session": "936f83f1-d395-4c5b-91a1-639b8c066aba",
+      "started_at": "2026-11-16T17:39:26.232306+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "14b38d5f-1756-4e27-8058-591b6378041c",
+      "raw": "2026-11-16/Phien_171528_2026-11-16_936f83f1d395/trials/Son_175047_2026-11-16_14b38d5f1756/raw.csv",
+      "raw_sha256": "f55585451711ddfc2551a85616c3682ce03fed2e58eeabfc218a37bd639eb465",
+      "day": "2026-11-16",
+      "session": "936f83f1-d395-4c5b-91a1-639b8c066aba",
+      "started_at": "2026-11-16T17:50:47.003306+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1a04df16-95bb-4647-a3eb-9f8fa69696ab",
+      "raw": "2026-11-16/Phien_171528_2026-11-16_936f83f1d395/trials/Son_phongTai_180707_2026-11-16_1a04df1695bb/raw.csv",
+      "raw_sha256": "d01766cead805fdf549d9769c56ea22bb9db673d74f3b3104f9bf55c2997dd3d",
+      "day": "2026-11-16",
+      "session": "936f83f1-d395-4c5b-91a1-639b8c066aba",
+      "started_at": "2026-11-16T18:07:07.409306+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "5781753a-8243-43cf-9b70-fc86ce314db6",
+      "raw": "2026-11-16/Phien_171528_2026-11-16_936f83f1d395/trials/Son_phongTai_181802_2026-11-16_5781753a8243/raw.csv",
+      "raw_sha256": "098c593aa6e40fd02f27a4bfb5a2218cbda98eaf0d3605080891f6e7116f35d1",
+      "day": "2026-11-16",
+      "session": "936f83f1-d395-4c5b-91a1-639b8c066aba",
+      "started_at": "2026-11-16T18:18:02.515306+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "386a4b74-b699-475f-99c7-fccdb0022fbb",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tuan_phongTai_204048_2026-11-16_386a4b74b699/raw.csv",
+      "raw_sha256": "ecfa34667cc4965e0b6ad6b7693e236ade9c6c027f422bec4ec61d7549a56d5c",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T20:40:48.543115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "2e476d97-243e-4238-b50a-afd0d08140d2",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tuan_phongTai_205328_2026-11-16_2e476d97243e/raw.csv",
+      "raw_sha256": "3d1e0e2726ddc308078331c5dd5e294a49710190abbd58ab95fbb0bea4bbef4b",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T20:53:28.093115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "9af806bd-cbaf-4433-b28d-c899e372d061",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tuan_phongTai_210818_2026-11-16_9af806bdcbaf/raw.csv",
+      "raw_sha256": "698d85d7595477b048e9c7f496f7e4ffe430a7eb1cbb8f86c807e21b89226ca1",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T21:08:18.793115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "ee9b8c11-a7d6-4de8-b921-21ebf5b6f209",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/khongkhi_phongTai_212245_2026-11-16_ee9b8c11a7d6/raw.csv",
+      "raw_sha256": "22805e759f1dfc3f02e19cb20c1027af2f09fb844f586e55005ab366f5e311b2",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T21:22:45.306115+07:00",
+      "group": "air",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "61dd06d0-1b95-471e-87ee-dc92111f4203",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tuan_phongTai_213126_2026-11-16_61dd06d01b95/raw.csv",
+      "raw_sha256": "3c36f9998db13058b646991b31fa8b657690534306b16e62c3535894b3741b52",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T21:31:26.664115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "976f08b4-5254-48bd-8eb2-e0860eef88ae",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tuan_phongTai_214716_2026-11-16_976f08b45254/raw.csv",
+      "raw_sha256": "fcdeef4ceb5a91f0845e06fb99dbdddbe34165336d1f317b34017b392fd672c0",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T21:47:16.393115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "4d7bd16b-c290-497d-9d57-26798c315fce",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tai_phongTai_220202_2026-11-16_4d7bd16bc290/raw.csv",
+      "raw_sha256": "a8225d696835cafd8d4f17fee2928891249087dc93a0e6bef5bda62ecae0d2f2",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T22:02:02.538115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "a8a0257e-42de-4586-bd48-c5336e39d89c",
+      "raw": "2026-11-16/Phien_201516_2026-11-16_be1b32360e58/trials/Tai_phongTai_221657_2026-11-16_a8a0257e42de/raw.csv",
+      "raw_sha256": "5f2948ed1a677271755c1e2e4aedc9e4af115482ebb22829abd8d7a3018beffb",
+      "day": "2026-11-16",
+      "session": "be1b3236-0e58-4cf1-9e03-63e0bd2ea484",
+      "started_at": "2026-11-16T22:16:57.990115+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "50652fcd-9757-4da6-aa35-a8d5630291da",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/Toan_phongTai_095306_2026-11-17_50652fcd9757/raw.csv",
+      "raw_sha256": "8f25c7efb6e20289dfda697aafa443fde8f66c1e82d3fe73fd7d5ab76c8a5657",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T09:53:06.689215+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "8e380a7e-749f-445b-a5a2-057e91941b6b",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/Toan_phongTai_100334_2026-11-17_8e380a7e749f/raw.csv",
+      "raw_sha256": "2fdb391c68c4958ef05df4e35c1cae7d26ad09170da065ec316f1b0105091877",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T10:03:34.506215+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b0024797-130c-44a8-a82b-1735ea7894ae",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/Toan_phongTai_101447_2026-11-17_b0024797130c/raw.csv",
+      "raw_sha256": "fbbd3c63e0a4c7c0c503dad60bbbe8b876adfb4f2a0a4a05028a739e5745b0dd",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T10:14:47.546215+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "0d415c2a-f6e2-410e-9243-5df53e2690a0",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/Toan_phongTai_102637_2026-11-17_0d415c2af6e2/raw.csv",
+      "raw_sha256": "30382c5afb9245706194f293b4a5f74baec26aa46aa2c7fa492cbc806129552f",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T10:26:37.158215+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "619aa027-ec47-4c3d-a75f-391461a941f9",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/Toan_CF_phongTai_103707_2026-11-17_619aa027ec47/raw.csv",
+      "raw_sha256": "64d15e8dbeda6e44b732746e186a45cd1af1d2862d75be5017e9756134799449",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T10:37:07.890215+07:00",
+      "group": "person_coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "a0a71a45-f7da-47e2-a3a2-3998ab5c4141",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/CF_phongTai_105010_2026-11-17_a0a71a45f7da/raw.csv",
+      "raw_sha256": "ac777d1e5d3fb5115565f795323ad1813578c94e4cf13fb85a48a5057bd3da92",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T10:50:10.817215+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "265a41c2-bc88-46ec-8dd3-97500d67881b",
+      "raw": "2026-11-17/Phien_092851_2026-11-17_e4775950a2ca/trials/CF_phongTai_110151_2026-11-17_265a41c2bc88/raw.csv",
+      "raw_sha256": "c0c95dd7680960e16bac6e9e97d367190af35fab7e09ae64024919dd6d45be38",
+      "day": "2026-11-17",
+      "session": "e4775950-a2ca-4761-b32f-7112fa852e0f",
+      "started_at": "2026-11-17T11:01:51.538215+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "92fe16cf-4077-4e42-8aee-2cb42648cdae",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_112623_2026-11-17_92fe16cf4077/raw.csv",
+      "raw_sha256": "42d7576629627fa346030f09ace80920dbbb8c5573622fab58f648a616cac124",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T11:26:23.456512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "87f1f870-e847-4098-9914-2f1ec0b5b1af",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_113745_2026-11-17_87f1f870e847/raw.csv",
+      "raw_sha256": "8249e6b3faf45378ffe6d80b9f978d92b02e792cce660d49491144b0da9f4ecd",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T11:37:45.612512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "6f528f4d-a0b7-49e0-bd72-6fda3c735075",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_114931_2026-11-17_6f528f4da0b7/raw.csv",
+      "raw_sha256": "42b7875207924eebdc5d7067626ac05ddb9917cc00b7939bc01cd106a635e05e",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T11:49:31.857512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d978a7ab-1d40-4ad0-afdd-08bb47d24e39",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_120333_2026-11-17_d978a7ab1d40/raw.csv",
+      "raw_sha256": "2e7b8e577f4ba8624171be65eefb7f65a652a94d30f778cf836c1b4fb48e49ab",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T12:03:33.100512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "bace2132-b785-4669-acb2-fb1f729b3cb3",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_121557_2026-11-17_bace2132b785/raw.csv",
+      "raw_sha256": "93b06646ab4dc212ddc85b025a2737779462ee9e21a2e4ee5e2705f87e5fc265",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T12:15:57.136512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d77eb735-e689-46b3-aa2f-c850249a329a",
+      "raw": "2026-11-17/Phien_111504_2026-11-17_67f3a676d804/trials/Son_phongTai_122801_2026-11-17_d77eb735e689/raw.csv",
+      "raw_sha256": "ad6f53a88da787d7a961e9eb4417c72b57c9ce560e6ff458d1e00454c1824e0e",
+      "day": "2026-11-17",
+      "session": "67f3a676-d804-4509-a0f6-cdbe3c54dd54",
+      "started_at": "2026-11-17T12:28:01.199512+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "99bb8009-ab91-4770-bbd4-7215bf2521d8",
+      "raw": "2026-11-17/Phien_154529_2026-11-17_53f59e3ae323/trials/Chau_phongTai_155750_2026-11-17_99bb8009ab91/raw.csv",
+      "raw_sha256": "ba1ab754936c99f0d62d3734fdb1f8e078e89023a2f6ee2ddecbd4711f6d5bb9",
+      "day": "2026-11-17",
+      "session": "53f59e3a-e323-4ea5-8d3f-28c1452ed60a",
+      "started_at": "2026-11-17T15:57:50.222163+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "629baaad-8b80-4475-a7e5-e3d4cd759745",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_161133_2026-11-17_629baaad8b80/raw.csv",
+      "raw_sha256": "5d8b36bf0b11b78e4987bc7ff520332c2c6068b273daa13742002a0c3fa2c630",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T16:11:33.635984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b83752c9-1aec-4c45-94bf-e438ebe1b90e",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_162129_2026-11-17_b83752c91aec/raw.csv",
+      "raw_sha256": "4c035ecaed573f5e62f5e25668b59e131f4fd5fddf838a0a7f76833d16b2126c",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T16:21:29.005984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "56cb403e-0162-4a03-b715-5d2951138aa4",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_163057_2026-11-17_56cb403e0162/raw.csv",
+      "raw_sha256": "f2a7347fcf996e7e5301f2071b36dc0e13455f6edce55a618e332f2e285f35f5",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T16:30:57.628984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "9951c7b6-510b-4426-9e57-c40f3f951b04",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_164106_2026-11-17_9951c7b6510b/raw.csv",
+      "raw_sha256": "f49a7cc2a99697b4838502b4cd9526513c7113c1bfaf826b96b738b638d4225c",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T16:41:06.754984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b5e3358a-2043-4d6a-9cea-9636e6d24dff",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_165004_2026-11-17_b5e3358a2043/raw.csv",
+      "raw_sha256": "4d024f3cea800403a09d2f829e51e2fa20723f50fa7e74bac40c480856f39dc9",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T16:50:04.102984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "896e8214-b8b7-4ccd-9242-1551acf6ae3f",
+      "raw": "2026-11-17/Phien_160454_2026-11-17_90fa90bfad8b/trials/Chau_phongTai_170220_2026-11-17_896e8214b8b7/raw.csv",
+      "raw_sha256": "817d3d7c7343238c6627c7900b89972b4ca6c7a5b3b208846f85f23abf390b97",
+      "day": "2026-11-17",
+      "session": "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17",
+      "started_at": "2026-11-17T17:02:20.986984+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "baeda884-f06d-4e20-8638-449a8b5f7f8b",
+      "raw": "2026-11-17/Phien_173826_2026-11-17_adf04d420239/trials/Lam_phongTai_175533_2026-11-17_baeda884f06d/raw.csv",
+      "raw_sha256": "ebf280c10dea6bd216467b3dd8b7bce565bcb8216b2cbda6d077093081fa44fe",
+      "day": "2026-11-17",
+      "session": "adf04d42-0239-4d86-86ad-bbeb614a5193",
+      "started_at": "2026-11-17T17:55:33.440690+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "78514f22-723e-4f1a-ac78-a220cf9fb095",
+      "raw": "2026-11-17/Phien_173826_2026-11-17_adf04d420239/trials/Lam_phongTai_180423_2026-11-17_78514f22723e/raw.csv",
+      "raw_sha256": "cb4961898fff365ac85e3036b01ba0954f49ec7f9775375e42786779be6a476f",
+      "day": "2026-11-17",
+      "session": "adf04d42-0239-4d86-86ad-bbeb614a5193",
+      "started_at": "2026-11-17T18:04:23.030690+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "6e897d14-485c-40c9-9c3b-568fe2600c3f",
+      "raw": "2026-11-17/Phien_173826_2026-11-17_adf04d420239/trials/Lam_phongTai_181335_2026-11-17_6e897d14485c/raw.csv",
+      "raw_sha256": "a6c261856301b0398df90487e7f7c6e5692cc8a850ee6be820989fc36a186841",
+      "day": "2026-11-17",
+      "session": "adf04d42-0239-4d86-86ad-bbeb614a5193",
+      "started_at": "2026-11-17T18:13:35.032690+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "52ac7fdd-ba1f-4e99-b876-77631a43174b",
+      "raw": "2026-11-17/Phien_173826_2026-11-17_adf04d420239/trials/Lam_phongTai_182101_2026-11-17_52ac7fddba1f/raw.csv",
+      "raw_sha256": "26da8534393eeb8ed1468bda80968c9148ca5109a1541fcfad941a0f29264b02",
+      "day": "2026-11-17",
+      "session": "adf04d42-0239-4d86-86ad-bbeb614a5193",
+      "started_at": "2026-11-17T18:21:01.173690+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "c8a2007b-6d38-40b1-ae00-ce9190a4f771",
+      "raw": "2026-11-17/Phien_173826_2026-11-17_adf04d420239/trials/Lam_phongTai_182959_2026-11-17_c8a2007b6d38/raw.csv",
+      "raw_sha256": "9907033422cf8c218b01cebbe802154ad82d9430049ff4b66eb917ea59ef65c6",
+      "day": "2026-11-17",
+      "session": "adf04d42-0239-4d86-86ad-bbeb614a5193",
+      "started_at": "2026-11-17T18:29:59.688690+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "8b531818-86f1-4ec5-a727-736eb25ce551",
+      "raw": "2026-11-17/Phien_191701_2026-11-17_782674e0f4c0/trials/Tai_phongTai_194123_2026-11-17_8b53181886f1/raw.csv",
+      "raw_sha256": "53cc15884178d870b1cc9a7015ff8a816bcadee95a27d94c5e9da6643a73d989",
+      "day": "2026-11-17",
+      "session": "782674e0-f4c0-4ac9-ba06-44cc74380b99",
+      "started_at": "2026-11-17T19:41:23.246472+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d9586af0-c003-409e-96c0-59a04e2abb05",
+      "raw": "2026-11-18/Phien_092423_2026-11-18_8e5ecc16f075/trials/anhDuong_warn_phongTai_094951_2026-11-18_d9586af0c003/raw.csv",
+      "raw_sha256": "f8dcc6381d1ecbdc95c24f36804b3b480e70e8464ff635959c2835fa2a9ca59a",
+      "day": "2026-11-18",
+      "session": "8e5ecc16-f075-40f9-860e-0eec6ead6b91",
+      "started_at": "2026-11-18T09:49:51.942883+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1757e823-8752-4413-b3f4-67a877c31b8c",
+      "raw": "2026-11-18/Phien_092423_2026-11-18_8e5ecc16f075/trials/CF_phongTai_095913_2026-11-18_1757e8238752/raw.csv",
+      "raw_sha256": "dce58d63cbe000faecab6c3113645b2b3f7b407f6e90e70b92b65c14dd583bc7",
+      "day": "2026-11-18",
+      "session": "8e5ecc16-f075-40f9-860e-0eec6ead6b91",
+      "started_at": "2026-11-18T09:59:13.752883+07:00",
+      "group": "coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "83ad1c1b-35a8-4194-b477-697b247734ec",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_143614_2026-11-18_83ad1c1b35a8/raw.csv",
+      "raw_sha256": "5535c5f447980310340361523212a4a206a42bc9f602b32932185e6f86bdceaf",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T14:36:14.969374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "47781bf5-5f05-4416-8332-8d0daaa6b4e6",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_144356_2026-11-18_47781bf55f05/raw.csv",
+      "raw_sha256": "83f185c29797e2500c9848d7ef29fd9e70d26170248c70f5b801f3886d5dfa15",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T14:43:56.764374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "6ad6a2c2-3577-408a-806b-25244f9cdf65",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_145237_2026-11-18_6ad6a2c23577/raw.csv",
+      "raw_sha256": "cf309a4267fc08e46f303d9bb5718ea5589761d297484c7a980bfb10b793387f",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T14:52:37.663374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "f55453d6-aaab-4914-8003-d68f72e4e928",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_150125_2026-11-18_f55453d6aaab/raw.csv",
+      "raw_sha256": "629a91a1087e89eebad872494163d6a5f79870834fd0271f73507c8fe8d5d21b",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T15:01:25.822374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "4ed827a5-ccb2-44bb-9231-40f26cae60e2",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_150848_2026-11-18_4ed827a5ccb2/raw.csv",
+      "raw_sha256": "1f09a0cad1d27ee01f37a88e8fd90b3e199e02ef65c8a9653130cd951a2c3de6",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T15:08:48.781374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d3618888-3b39-4c74-b9fe-877b5bbc8f1a",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_phongTai_151639_2026-11-18_d36188883b39/raw.csv",
+      "raw_sha256": "6d0eb53b437ba1d6d80c4c6386752d222608666cc15737b001611163bc3eb0c6",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T15:16:39.106374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "fbe083f7-f0be-4fe4-b820-d72db452a32b",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_CF_phongTai_152337_2026-11-18_fbe083f7f0be/raw.csv",
+      "raw_sha256": "16793d6070e7ac1a1147d2c525196704b8b3a13f2bb6962656b9cf6ba4f6f5d9",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T15:23:37.887374+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "a831857e-d092-4e99-801a-44f823e5f0d2",
+      "raw": "2026-11-18/Phien_140252_2026-11-18_e69bb8ab15f2/trials/Tan_CF_phongTai_153229_2026-11-18_a831857ed092/raw.csv",
+      "raw_sha256": "7ffe9b3bbc7816103df8fd0b827c72ce32d676adbe67d03c0628f9018aa1946e",
+      "day": "2026-11-18",
+      "session": "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f",
+      "started_at": "2026-11-18T15:32:29.929374+07:00",
+      "group": "person_coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d04e6b15-6bbf-4c05-bce3-7b57b96dba37",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_phongTai_205952_2026-11-18_d04e6b156bbf/raw.csv",
+      "raw_sha256": "7f021dbef76404537f4ca182a82b6edbe532dfe45f2e3d9c305e8fc434ef988a",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T20:59:52.454987+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1088d9b9-321d-4a05-9ff1-b97fc5793bd2",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_phongTai_210818_2026-11-18_1088d9b9321d/raw.csv",
+      "raw_sha256": "2644e65a683ddff287a48f84fb93a16a84644d778df132a1ca207828ee6814a6",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T21:08:18.648987+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d5235d9d-c50b-4db6-94fa-196f000c6102",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_phongTai_211652_2026-11-18_d5235d9dc50b/raw.csv",
+      "raw_sha256": "9a14d48d60302bf8fc2a06963bf37806841370972da66d20b475e15422106fef",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T21:16:52.077987+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "7e174545-a7ff-463b-9bb3-0b27e3a625fc",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_phongTai_212427_2026-11-18_7e174545a7ff/raw.csv",
+      "raw_sha256": "c8f6f9c5ff50d776ee321dc7dc4ca7f0d6463199b3d891c22c09ce68d97a0354",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T21:24:27.991987+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "71b6fde2-3b80-4725-aec9-0ca554ce3e90",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_CF_phongTai_213203_2026-11-18_71b6fde23b80/raw.csv",
+      "raw_sha256": "2e07ade62c4da8fd0db09fea6d7bef216af4fba0a71621e22a8fef649fdfd017",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T21:32:03.804987+07:00",
+      "group": "person_coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "64c2db31-077f-4bdf-94db-0b305638b727",
+      "raw": "2026-11-18/Phien_203031_2026-11-18_9fd1ff00be94/trials/Phuc_CF_phongTai_213914_2026-11-18_64c2db31077f/raw.csv",
+      "raw_sha256": "81a12660c46b11d6b99f2bcb9ff27b110a7f29ce769da51d8ae9e18a8d3d7492",
+      "day": "2026-11-18",
+      "session": "9fd1ff00-be94-4e3c-9440-1b796b8914ec",
+      "started_at": "2026-11-18T21:39:14.663987+07:00",
+      "group": "person_coffee",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "b6a36294-9786-442b-9bd9-07e2560188c0",
+      "raw": "2026-11-19/Phien_080154_2026-11-19_e76b8c9c5bb8/trials/Toan_phongTai_083337_2026-11-19_b6a362949786/raw.csv",
+      "raw_sha256": "bb13bda8230dc6bcc637401320a240fe6d24a9a5ef870fefaf412105199f2d35",
+      "day": "2026-11-19",
+      "session": "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d",
+      "started_at": "2026-11-19T08:33:37.138069+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "20f8e038-1ec3-485f-8238-dc0682dd98f2",
+      "raw": "2026-11-19/Phien_080154_2026-11-19_e76b8c9c5bb8/trials/Toan_phongTai_084142_2026-11-19_20f8e0381ec3/raw.csv",
+      "raw_sha256": "c6fccc4d260f7958da236fe3ab8896b336f3fa45132244960d5547aac15da7bf",
+      "day": "2026-11-19",
+      "session": "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d",
+      "started_at": "2026-11-19T08:41:42.000069+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "c7188e5e-900f-4329-8598-950c28253383",
+      "raw": "2026-11-19/Phien_080154_2026-11-19_e76b8c9c5bb8/trials/Toan_phongTai_085109_2026-11-19_c7188e5e900f/raw.csv",
+      "raw_sha256": "2bb6ecda8e032ee267e5e6049040196e01922a286032bd465465e4cbfc520408",
+      "day": "2026-11-19",
+      "session": "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d",
+      "started_at": "2026-11-19T08:51:09.485069+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "1e82c692-3a4f-448c-83b1-812594ad5014",
+      "raw": "2026-11-19/Phien_080154_2026-11-19_e76b8c9c5bb8/trials/Duong_phongTai_090511_2026-11-19_1e82c6923a4f/raw.csv",
+      "raw_sha256": "33d132a87d45a532f5753961f3ebb5b50b471a6c78258556f8f0dac209dab0cd",
+      "day": "2026-11-19",
+      "session": "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d",
+      "started_at": "2026-11-19T09:05:11.955069+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "912b40f6-a327-485d-b79b-1a36b3f7d993",
+      "raw": "2026-11-19/Phien_080154_2026-11-19_e76b8c9c5bb8/trials/Duong_phongTai_091521_2026-11-19_912b40f6a327/raw.csv",
+      "raw_sha256": "12efe1a60beaf8a2c96a1b29255badf42eb07c4ac0a8231c29b1a36763cb23b5",
+      "day": "2026-11-19",
+      "session": "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d",
+      "started_at": "2026-11-19T09:15:21.056069+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "d7eaa1dc-f1dc-41f6-b332-d9d1d9f38e17",
+      "raw": "2026-11-20/Phien_101210_2026-11-20_0af233255d0e/trials/Tai_E205_102319_2026-11-20_d7eaa1dcf1dc/raw.csv",
+      "raw_sha256": "007f193339491f00e6c910a93083efd99f8a4b784842fd74bd869b4d4fb73d5d",
+      "day": "2026-11-20",
+      "session": "0af23325-5d0e-4d07-a200-38072b82eed0",
+      "started_at": "2026-11-20T10:23:19.058163+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "533aa57e-7657-4ead-8458-152fd5265bae",
+      "raw": "2026-11-20/Phien_101210_2026-11-20_0af233255d0e/trials/Tai_E205_104612_2026-11-20_533aa57e7657/raw.csv",
+      "raw_sha256": "1252495c2d4dd8fe09e0aa2b87864fe3a96788c557806d3531703440780b40a1",
+      "day": "2026-11-20",
+      "session": "0af23325-5d0e-4d07-a200-38072b82eed0",
+      "started_at": "2026-11-20T10:46:12.518163+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "e2fa1697-d43e-4120-8842-148b0138cfea",
+      "raw": "2026-11-20/Phien_101210_2026-11-20_0af233255d0e/trials/Duong_E205_105650_2026-11-20_e2fa1697d43e/raw.csv",
+      "raw_sha256": "eaf53bd08db3c7154cda5733fadc56858c3f986ff780126c49e2dfb14bb7e95c",
+      "day": "2026-11-20",
+      "session": "0af23325-5d0e-4d07-a200-38072b82eed0",
+      "started_at": "2026-11-20T10:56:50.246163+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "a1e3e398-66c0-4d6b-b118-1bbec6ae6fb8",
+      "raw": "2026-11-20/Phien_101210_2026-11-20_0af233255d0e/trials/Duong_E205_110453_2026-11-20_a1e3e39866c0/raw.csv",
+      "raw_sha256": "b1b225183dd245d11fe9d3ed72e7f5224de4a50fb9f958da40845f402b1ef63e",
+      "day": "2026-11-20",
+      "session": "0af23325-5d0e-4d07-a200-38072b82eed0",
+      "started_at": "2026-11-20T11:04:53.238163+07:00",
+      "group": "person_proxy",
+      "cohort": "archive"
+    },
+    {
+      "uuid": "dc9ba10c-1b9d-4843-b7e7-03cba846d677",
+      "raw": "2026-11-07/Phien_004432_2026-11-07_da1d078c7af9/trials/Tai_010156_2026-11-07_dc9ba10c1b9d/raw.csv",
+      "raw_sha256": "9af129e059f7f033e7492863194737c146cf7d80355ea2b2bbb8f9dacbcc4ee0",
+      "day": "2026-11-07",
+      "session": "da1d078c-7af9-42aa-b856-c7de8d33666e",
+      "started_at": "2026-11-07T01:01:56.221345+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "02bdd2ff-e1f8-4ab9-a659-dede13e570ef",
+      "raw": "2026-11-07/Phien_004432_2026-11-07_da1d078c7af9/trials/Tai_011253_2026-11-07_02bdd2ffe1f8/raw.csv",
+      "raw_sha256": "8d6b587d6617c4e1bba219f6f6b083abca4d1e52721058a248ac00ac7239d58f",
+      "day": "2026-11-07",
+      "session": "da1d078c-7af9-42aa-b856-c7de8d33666e",
+      "started_at": "2026-11-07T01:12:53.693345+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "ee56cde0-b0cd-4a7e-9010-8508c136e378",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_085734_2026-11-07_ee56cde0b0cd/raw.csv",
+      "raw_sha256": "4cb80ba4ef5b4012580d3577bc4c51fba03fa05841936969e9b758693a23d5bf",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T08:57:34.830814+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "5a6a71ca-c7f3-4bbb-8575-d0117d918698",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/aDuong_090359_2026-11-07_5a6a71cac7f3/raw.csv",
+      "raw_sha256": "b44018fb011d64359957882d42f8fa35e000f81c8e6caed2402ad805e317591a",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:03:59.012814+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "3597e89a-cd3c-45de-9a29-26d7a3986013",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/aDuong_091022_2026-11-07_3597e89acd3c/raw.csv",
+      "raw_sha256": "de319318b7700af0a37dcf83afa8032076ca92702c57c4d026c372c705183aa0",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:10:22.383814+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "9424e67e-e9a1-45ff-9dc9-4fee94684798",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_092750_2026-11-07_9424e67ee9a1/raw.csv",
+      "raw_sha256": "aba6d3ebd2ca9f754e565ba38529eb2ca147f5fe82b34434730b4ab944a25908",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:27:50.813814+07:00",
+      "group": "unknown",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "aa150e05-3fe1-48c7-882a-367d7bdb1e2f",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/CF_093806_2026-11-07_aa150e053fe1/raw.csv",
+      "raw_sha256": "c2e6b13ed155f3edcc14315b922caecf4453f64a9c4b95fc7314daf302b9f9d7",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:38:06.707814+07:00",
+      "group": "coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "aeba65a8-ea56-4fc4-9dc9-f761838de7ec",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_CF_094833_2026-11-07_aeba65a8ea56/raw.csv",
+      "raw_sha256": "0bf895dea31d93298f3d75a3604a19c39726a96c7e9a31e864f95b783763d7ee",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:48:33.374814+07:00",
+      "group": "person_coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "a730e8b7-9cda-4b3b-b53b-09344b903e62",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/KhongkhiCuaPhongCoMuiCaPheLanRaN_095656_2026-11-07_a730e8b79cda/raw.csv",
+      "raw_sha256": "15eb1f5d171a1ef1bcea9000bc1f9ab338134ef05c1afe92e1078bcceeec9186",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T09:56:56.095814+07:00",
+      "group": "ambient",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "0500f321-0624-4270-9cda-4df2a0ad4864",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_CF_100536_2026-11-07_0500f3210624/raw.csv",
+      "raw_sha256": "8bd2070dffe5c1b09d796969a3f5c3e8586f896acd65888166c68940cfa9bc3a",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T10:05:36.112814+07:00",
+      "group": "person_coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "23ca2bb5-4ba6-4758-8022-fa1d0779bacc",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_CF_101607_2026-11-07_23ca2bb54ba6/raw.csv",
+      "raw_sha256": "3ff85f3a86c67db0f3a7b3de474fa7fde31d70ef48d2f472de7bb39db32cac0d",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T10:16:07.035814+07:00",
+      "group": "person_coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "104fd3f0-8eea-4289-a572-d33178c21517",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/Tai_CF_102409_2026-11-07_104fd3f08eea/raw.csv",
+      "raw_sha256": "ab671df7addf0f19670ec303d047a90ce5b083d8e6cfc39b9a1a41063d70d758",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T10:24:09.017814+07:00",
+      "group": "person_coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "2ab3b414-e11c-4fa4-be8a-b9a30f8a21ba",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/CF_103812_2026-11-07_2ab3b414e11c/raw.csv",
+      "raw_sha256": "e52de10f3a22ccfdcaee03853f53619d78702be16b8569dc6e1bf0b5ed34227a",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T10:38:12.865814+07:00",
+      "group": "coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "8240f075-b39f-461a-80c8-4972d52425ef",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/CF_105122_2026-11-07_8240f075b39f/raw.csv",
+      "raw_sha256": "3e9bc1d3edb7a11f1ec6866e17d1b89e06f9b47e553ca08411f469afaa3cdef1",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T10:51:22.917814+07:00",
+      "group": "coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "b7d8323e-aa8f-4f0a-8727-0033b5ab1108",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/CF_110056_2026-11-07_b7d8323eaa8f/raw.csv",
+      "raw_sha256": "d9e623982316f765a2cb02e6d2362911d757c546bdeff045d0d4c22d4bc50a9f",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T11:00:56.352814+07:00",
+      "group": "coffee",
+      "cohort": "nov07"
+    },
+    {
+      "uuid": "7ab1c386-561c-48db-9340-73616b7298ad",
+      "raw": "2026-11-07/Phien_083501_2026-11-07_a06493186d65/trials/CF_111151_2026-11-07_7ab1c386561c/raw.csv",
+      "raw_sha256": "6afc806741d6fece93aaf7a77ef3951fbae64db376d6d24ce1471bac7eafb891",
+      "day": "2026-11-07",
+      "session": "a0649318-6d65-4069-96c7-cba24246ad1d",
+      "started_at": "2026-11-07T11:11:51.647814+07:00",
+      "group": "coffee",
+      "cohort": "nov07"
+    }
+  ]
+}

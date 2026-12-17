@@ -1,0 +1,1963 @@
+{
+  "manifest_sha256": "e7572a9b78da8258994a8e8007478767d086cc96c090977a48c49d1baded20a4",
+  "guard_grid": [
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0
+  ],
+  "min_inner_coverage": 0.85,
+  "guard_min_snr": 6.0,
+  "day": {
+    "v1": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 4,
+      "tn": 73,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_binary": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 3,
+      "tn": 74,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_nested_guard": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 3,
+      "tn": 69,
+      "uncertain_positive": 0,
+      "uncertain_negative": 5,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.9444444444444444
+    },
+    "folds": {
+      "2026-11-09": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 7,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.8571428571428571
+        }
+      },
+      "2026-11-10": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 15,
+          "tp": 6,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 6,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.8666666666666667
+        }
+      },
+      "2026-11-16": {
+        "guard_min_snr": null,
+        "scores": {
+          "n": 17,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 17,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-17": {
+        "guard_min_snr": 8.0,
+        "scores": {
+          "n": 26,
+          "tp": 1,
+          "fn": 2,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 23,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-18": {
+        "guard_min_snr": null,
+        "scores": {
+          "n": 16,
+          "tp": 3,
+          "fn": 1,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 11,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-19": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-20": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.5
+        }
+      }
+    },
+    "trials": {
+      "ade1a38e-4114-4206-bd1f-ebd9cf65cbf6": {
+        "group": "person_proxy",
+        "v1_logit": -1.5107396846300145,
+        "v2_logit": -1.2423569665129968,
+        "guard_evidence": 4.999999999999968,
+        "v2_decision": 0
+      },
+      "f37741eb-1c65-4263-acf1-c9a4caf3ffad": {
+        "group": "person_proxy",
+        "v1_logit": -0.21805796288273305,
+        "v2_logit": -0.23330143365124395,
+        "guard_evidence": 14.259490614860917,
+        "v2_decision": -1
+      },
+      "1c580a4f-8c76-424b-ace1-552138ee4dc9": {
+        "group": "person_proxy",
+        "v1_logit": -0.12671356617229468,
+        "v2_logit": -0.39309816540480236,
+        "guard_evidence": 4.949267938405422,
+        "v2_decision": 0
+      },
+      "f6549288-a8d3-4117-8cc3-9b8b6b77dd2d": {
+        "group": "air",
+        "v1_logit": -1.737316921290719,
+        "v2_logit": -1.6953593095610604,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "e88b267e-9344-4c50-bd54-bbe07404e661": {
+        "group": "air",
+        "v1_logit": -0.8984839280841719,
+        "v2_logit": -0.9624287293793496,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "dbca60cd-793a-47a8-9e6a-c999e5d0b933": {
+        "group": "person_proxy",
+        "v1_logit": -1.7727564262601825,
+        "v2_logit": -1.7017958840736542,
+        "guard_evidence": 4.384189936597719,
+        "v2_decision": 0
+      },
+      "2c4cf4d2-cb0e-40e3-be2b-c8ae6213f9f3": {
+        "group": "person_proxy",
+        "v1_logit": 0.9281996543116426,
+        "v2_logit": 0.5816178996255099,
+        "guard_evidence": 21.183927362269074,
+        "v2_decision": 1
+      },
+      "62f68654-454a-472e-bbdc-9e96e0069348": {
+        "group": "air",
+        "v1_logit": -1.030723791186983,
+        "v2_logit": -1.0466807339390232,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "656c7794-a42e-4f9c-a10c-2d1d71288e60": {
+        "group": "air",
+        "v1_logit": -1.1300673759161604,
+        "v2_logit": -1.2383746780709521,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "b75789c9-eb5e-4c30-a8bf-1ff0e2219c84": {
+        "group": "air",
+        "v1_logit": -0.5931422516941629,
+        "v2_logit": -0.7118798039666663,
+        "guard_evidence": 0.3370861591458733,
+        "v2_decision": 0
+      },
+      "a3d739c7-960d-48bd-a85a-0bb06a87355c": {
+        "group": "person_proxy",
+        "v1_logit": -0.07930209908930119,
+        "v2_logit": -0.3480221358315256,
+        "guard_evidence": 15.850532847699387,
+        "v2_decision": -1
+      },
+      "e20df718-0e45-49c3-860d-3003b301061c": {
+        "group": "person_proxy",
+        "v1_logit": 0.14004958993438021,
+        "v2_logit": -0.06528871002633996,
+        "guard_evidence": 23.607176581679933,
+        "v2_decision": -1
+      },
+      "298a9dd9-3c01-48ae-a460-431f38be780e": {
+        "group": "air",
+        "v1_logit": -1.3718925832318123,
+        "v2_logit": -1.3959610692777884,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1070222e-c9c1-4c07-8d33-b01f8bc22590": {
+        "group": "air",
+        "v1_logit": -1.3398427617110817,
+        "v2_logit": -1.3123761311709816,
+        "guard_evidence": 1.481613490228637,
+        "v2_decision": 0
+      },
+      "6209dffd-c68b-4835-8efc-3c651dd4c5b5": {
+        "group": "person_proxy",
+        "v1_logit": 1.7609197626722428,
+        "v2_logit": 1.4004256338472167,
+        "guard_evidence": 36.99999999999999,
+        "v2_decision": 1
+      },
+      "4958f2dd-190a-4132-b866-2145b3cf85e1": {
+        "group": "person_proxy",
+        "v1_logit": -2.4697180099291636,
+        "v2_logit": -2.2363080449418202,
+        "guard_evidence": 3.249819113841843,
+        "v2_decision": 0
+      },
+      "6660d4a2-70df-4ffe-aa9f-328388b6c5e8": {
+        "group": "coffee",
+        "v1_logit": 10.260770706125026,
+        "v2_logit": 11.012800096278621,
+        "guard_evidence": 31.500000000000004,
+        "v2_decision": 1
+      },
+      "8ab84c34-5c11-4ff5-a1b0-eeb9c321de54": {
+        "group": "coffee",
+        "v1_logit": 3.5291902120818355,
+        "v2_logit": 3.6848468861666555,
+        "guard_evidence": 10.791852151625921,
+        "v2_decision": 1
+      },
+      "9d7d07d4-4c94-4951-8c0b-bd0a3ff751ed": {
+        "group": "coffee",
+        "v1_logit": 6.694609139950985,
+        "v2_logit": 6.975297343149903,
+        "guard_evidence": 16.000000000000014,
+        "v2_decision": 1
+      },
+      "b2be8095-9fce-45cf-9d00-1706bc4b79b5": {
+        "group": "coffee",
+        "v1_logit": 1.117143829305794,
+        "v2_logit": 1.1874113949749128,
+        "guard_evidence": 9.000000000000044,
+        "v2_decision": 1
+      },
+      "ed319df2-db69-4b3c-bf46-7e808424c97d": {
+        "group": "coffee",
+        "v1_logit": 5.199145833263311,
+        "v2_logit": 5.741633680902555,
+        "guard_evidence": 15.499999999999996,
+        "v2_decision": 1
+      },
+      "ac2cf6e1-479a-417b-98d2-362e234904c0": {
+        "group": "person_coffee",
+        "v1_logit": 0.8911547396318484,
+        "v2_logit": 0.5920290988643376,
+        "guard_evidence": 14.18415339145454,
+        "v2_decision": 1
+      },
+      "06693edc-cae9-4f2a-ae98-1d32dc5377cc": {
+        "group": "air",
+        "v1_logit": -0.9613435475506094,
+        "v2_logit": -0.7054692906772256,
+        "guard_evidence": 0.2697827517050322,
+        "v2_decision": 0
+      },
+      "fe95129a-c19f-46d1-938a-b4daaa65500f": {
+        "group": "person_proxy",
+        "v1_logit": -0.5513197204254041,
+        "v2_logit": -0.5721036139841127,
+        "guard_evidence": 1.6338415885388717,
+        "v2_decision": 0
+      },
+      "130e8cee-ddf7-4964-abd2-1a1cce0d0a06": {
+        "group": "person_proxy",
+        "v1_logit": -0.9491321406028985,
+        "v2_logit": -1.0986435315541048,
+        "guard_evidence": 3.5000000000000218,
+        "v2_decision": 0
+      },
+      "36c75863-409a-4977-9c68-8ff65b14ca76": {
+        "group": "person_proxy",
+        "v1_logit": -0.7101624311531862,
+        "v2_logit": -1.0469662641915911,
+        "guard_evidence": 3.1798651062937817,
+        "v2_decision": 0
+      },
+      "2e3f3d7e-db9a-4016-8274-9671e34aba8e": {
+        "group": "person_proxy",
+        "v1_logit": -2.071679705241939,
+        "v2_logit": -1.2910987180739353,
+        "guard_evidence": 2.7499999999999925,
+        "v2_decision": 0
+      },
+      "f5a4e2a8-debf-4fc4-8887-67fa6dafeeb2": {
+        "group": "person_proxy",
+        "v1_logit": -0.8087906672250815,
+        "v2_logit": -0.7148949465260477,
+        "guard_evidence": 4.856818552217293,
+        "v2_decision": 0
+      },
+      "14b38d5f-1756-4e27-8058-591b6378041c": {
+        "group": "person_proxy",
+        "v1_logit": -2.39834406962994,
+        "v2_logit": -1.1035703776104964,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1a04df16-95bb-4647-a3eb-9f8fa69696ab": {
+        "group": "person_proxy",
+        "v1_logit": -1.5022663087939212,
+        "v2_logit": -1.6319573226684703,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "5781753a-8243-43cf-9b70-fc86ce314db6": {
+        "group": "person_proxy",
+        "v1_logit": -0.8176425143259123,
+        "v2_logit": -0.7771764008197886,
+        "guard_evidence": 0.4496740165317564,
+        "v2_decision": 0
+      },
+      "386a4b74-b699-475f-99c7-fccdb0022fbb": {
+        "group": "person_proxy",
+        "v1_logit": -1.1450640207128526,
+        "v2_logit": -0.8418826081298362,
+        "guard_evidence": 2.015728141257759,
+        "v2_decision": 0
+      },
+      "2e476d97-243e-4238-b50a-afd0d08140d2": {
+        "group": "person_proxy",
+        "v1_logit": -0.7021314272103273,
+        "v2_logit": -1.2579588652244902,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "9af806bd-cbaf-4433-b28d-c899e372d061": {
+        "group": "person_proxy",
+        "v1_logit": -1.6539386374211273,
+        "v2_logit": -1.4824954898847218,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "ee9b8c11-a7d6-4de8-b921-21ebf5b6f209": {
+        "group": "air",
+        "v1_logit": -1.7165603507058678,
+        "v2_logit": -1.5406435179556022,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "61dd06d0-1b95-471e-87ee-dc92111f4203": {
+        "group": "person_proxy",
+        "v1_logit": -0.4261627331624622,
+        "v2_logit": -0.45926399046285526,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "976f08b4-5254-48bd-8eb2-e0860eef88ae": {
+        "group": "person_proxy",
+        "v1_logit": -0.4501038854969486,
+        "v2_logit": -0.5308661468861834,
+        "guard_evidence": 1.6837433436762153,
+        "v2_decision": 0
+      },
+      "4d7bd16b-c290-497d-9d57-26798c315fce": {
+        "group": "person_proxy",
+        "v1_logit": -1.407974324575344,
+        "v2_logit": -1.5920005132094155,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "a8a0257e-42de-4586-bd48-c5336e39d89c": {
+        "group": "person_proxy",
+        "v1_logit": -0.9683635017908352,
+        "v2_logit": -0.9506158557797606,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "50652fcd-9757-4da6-aa35-a8d5630291da": {
+        "group": "person_proxy",
+        "v1_logit": -3.319027394037002,
+        "v2_logit": -2.342660740264767,
+        "guard_evidence": 3.5000000000000218,
+        "v2_decision": 0
+      },
+      "8e380a7e-749f-445b-a5a2-057e91941b6b": {
+        "group": "person_proxy",
+        "v1_logit": -1.8542651255446736,
+        "v2_logit": -1.792435809314941,
+        "guard_evidence": 2.6902929193662874,
+        "v2_decision": 0
+      },
+      "b0024797-130c-44a8-a82b-1735ea7894ae": {
+        "group": "person_proxy",
+        "v1_logit": -2.1412634847498127,
+        "v2_logit": -1.876327799218025,
+        "guard_evidence": 5.0000000000000036,
+        "v2_decision": 0
+      },
+      "0d415c2a-f6e2-410e-9243-5df53e2690a0": {
+        "group": "person_proxy",
+        "v1_logit": -2.7669869538639147,
+        "v2_logit": -2.138195790420268,
+        "guard_evidence": 1.0783308419322,
+        "v2_decision": 0
+      },
+      "619aa027-ec47-4c3d-a75f-391461a941f9": {
+        "group": "person_coffee",
+        "v1_logit": -1.68896733891248,
+        "v2_logit": -1.6020698225425218,
+        "guard_evidence": 3.231719183364557,
+        "v2_decision": 0
+      },
+      "a0a71a45-f7da-47e2-a3a2-3998ab5c4141": {
+        "group": "coffee",
+        "v1_logit": -1.8794543217002078,
+        "v2_logit": -1.6660158459305605,
+        "guard_evidence": 2.4999999999999836,
+        "v2_decision": 0
+      },
+      "265a41c2-bc88-46ec-8dd3-97500d67881b": {
+        "group": "coffee",
+        "v1_logit": 0.19483182418873046,
+        "v2_logit": 0.19285202683962221,
+        "guard_evidence": 5.000000000000005,
+        "v2_decision": 1
+      },
+      "92fe16cf-4077-4e42-8aee-2cb42648cdae": {
+        "group": "person_proxy",
+        "v1_logit": -0.0067036028603493225,
+        "v2_logit": -0.9907674925297197,
+        "guard_evidence": 6.99999999999997,
+        "v2_decision": 0
+      },
+      "87f1f870-e847-4098-9914-2f1ec0b5b1af": {
+        "group": "person_proxy",
+        "v1_logit": -0.37284781113639653,
+        "v2_logit": -0.7823078293037091,
+        "guard_evidence": 5.250000000000015,
+        "v2_decision": 0
+      },
+      "6f528f4d-a0b7-49e0-bd72-6fda3c735075": {
+        "group": "person_proxy",
+        "v1_logit": -1.2013522714807279,
+        "v2_logit": -1.286976257198997,
+        "guard_evidence": 6.499999999999987,
+        "v2_decision": 0
+      },
+      "d978a7ab-1d40-4ad0-afdd-08bb47d24e39": {
+        "group": "person_proxy",
+        "v1_logit": -2.2216177086749545,
+        "v2_logit": -1.8356420803524176,
+        "guard_evidence": 1.9242070515909695,
+        "v2_decision": 0
+      },
+      "bace2132-b785-4669-acb2-fb1f729b3cb3": {
+        "group": "person_proxy",
+        "v1_logit": -0.9526469579901596,
+        "v2_logit": -1.0536678694787047,
+        "guard_evidence": 3.499999999999985,
+        "v2_decision": 0
+      },
+      "d77eb735-e689-46b3-aa2f-c850249a329a": {
+        "group": "person_proxy",
+        "v1_logit": -1.068056055147864,
+        "v2_logit": -1.1237287117345804,
+        "guard_evidence": 2.5000000000000204,
+        "v2_decision": 0
+      },
+      "99bb8009-ab91-4770-bbd4-7215bf2521d8": {
+        "group": "person_proxy",
+        "v1_logit": -2.9606773992117077,
+        "v2_logit": -2.485369842009103,
+        "guard_evidence": 2.354683892594114,
+        "v2_decision": 0
+      },
+      "629baaad-8b80-4475-a7e5-e3d4cd759745": {
+        "group": "person_proxy",
+        "v1_logit": -2.1329342798008155,
+        "v2_logit": -1.980921191897743,
+        "guard_evidence": 2.019185281479601,
+        "v2_decision": 0
+      },
+      "b83752c9-1aec-4c45-94bf-e438ebe1b90e": {
+        "group": "person_proxy",
+        "v1_logit": -2.2514861477216668,
+        "v2_logit": -2.1615688328232276,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "56cb403e-0162-4a03-b715-5d2951138aa4": {
+        "group": "person_proxy",
+        "v1_logit": -2.1693814404731158,
+        "v2_logit": -2.0754217315742416,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "9951c7b6-510b-4426-9e57-c40f3f951b04": {
+        "group": "person_proxy",
+        "v1_logit": -1.3955636417408734,
+        "v2_logit": -1.3322397097601653,
+        "guard_evidence": 1.8493281259988401,
+        "v2_decision": 0
+      },
+      "b5e3358a-2043-4d6a-9cea-9636e6d24dff": {
+        "group": "person_proxy",
+        "v1_logit": -0.6945013151995375,
+        "v2_logit": -0.5789031789911989,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "896e8214-b8b7-4ccd-9242-1551acf6ae3f": {
+        "group": "person_proxy",
+        "v1_logit": -0.5837232063369011,
+        "v2_logit": -0.5815033039650648,
+        "guard_evidence": 3.0000000000000027,
+        "v2_decision": 0
+      },
+      "baeda884-f06d-4e20-8638-449a8b5f7f8b": {
+        "group": "person_proxy",
+        "v1_logit": -1.8794418152222887,
+        "v2_logit": -1.908533890015983,
+        "guard_evidence": 1.0087939576861737,
+        "v2_decision": 0
+      },
+      "78514f22-723e-4f1a-ac78-a220cf9fb095": {
+        "group": "person_proxy",
+        "v1_logit": -2.6263238094089485,
+        "v2_logit": -2.536803296310353,
+        "guard_evidence": 1.6356925280651762,
+        "v2_decision": 0
+      },
+      "6e897d14-485c-40c9-9c3b-568fe2600c3f": {
+        "group": "person_proxy",
+        "v1_logit": -1.7134172584686818,
+        "v2_logit": -1.51750313622744,
+        "guard_evidence": 6.500000000000024,
+        "v2_decision": 0
+      },
+      "52ac7fdd-ba1f-4e99-b876-77631a43174b": {
+        "group": "person_proxy",
+        "v1_logit": -1.0458317254507281,
+        "v2_logit": -1.2447415904931063,
+        "guard_evidence": 3.692493880031077,
+        "v2_decision": 0
+      },
+      "c8a2007b-6d38-40b1-ae00-ce9190a4f771": {
+        "group": "person_proxy",
+        "v1_logit": -1.384707166040458,
+        "v2_logit": -0.865225328609256,
+        "guard_evidence": 2.4999999999999836,
+        "v2_decision": 0
+      },
+      "8b531818-86f1-4ec5-a727-736eb25ce551": {
+        "group": "person_proxy",
+        "v1_logit": -3.496740788425218,
+        "v2_logit": -2.698544426208472,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "d9586af0-c003-409e-96c0-59a04e2abb05": {
+        "group": "person_proxy",
+        "v1_logit": -0.9946369730978986,
+        "v2_logit": -0.981230463119614,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1757e823-8752-4413-b3f4-67a877c31b8c": {
+        "group": "coffee",
+        "v1_logit": 1.2577704562331942,
+        "v2_logit": 1.2483356370119165,
+        "guard_evidence": 3.2500000000000124,
+        "v2_decision": 1
+      },
+      "83ad1c1b-35a8-4194-b477-697b247734ec": {
+        "group": "person_proxy",
+        "v1_logit": -1.995953507885294,
+        "v2_logit": -1.970427903110831,
+        "guard_evidence": 4.118891800695509,
+        "v2_decision": 0
+      },
+      "47781bf5-5f05-4416-8332-8d0daaa6b4e6": {
+        "group": "person_proxy",
+        "v1_logit": -1.3721153165470752,
+        "v2_logit": -1.3780323679264648,
+        "guard_evidence": 0.539855064867609,
+        "v2_decision": 0
+      },
+      "6ad6a2c2-3577-408a-806b-25244f9cdf65": {
+        "group": "person_proxy",
+        "v1_logit": -2.3828521493780728,
+        "v2_logit": -2.3338790647294565,
+        "guard_evidence": 1.6340713191417653,
+        "v2_decision": 0
+      },
+      "f55453d6-aaab-4914-8003-d68f72e4e928": {
+        "group": "person_proxy",
+        "v1_logit": -1.8370699315580181,
+        "v2_logit": -1.7344792487706853,
+        "guard_evidence": 7.000000000000006,
+        "v2_decision": 0
+      },
+      "4ed827a5-ccb2-44bb-9231-40f26cae60e2": {
+        "group": "person_proxy",
+        "v1_logit": -1.6338091272597006,
+        "v2_logit": -1.5690002902428435,
+        "guard_evidence": 3.3529876323848704,
+        "v2_decision": 0
+      },
+      "d3618888-3b39-4c74-b9fe-877b5bbc8f1a": {
+        "group": "person_proxy",
+        "v1_logit": -0.8196439409233046,
+        "v2_logit": -0.759157861031888,
+        "guard_evidence": 5.106845404690783,
+        "v2_decision": 0
+      },
+      "fbe083f7-f0be-4fe4-b820-d72db452a32b": {
+        "group": "person_proxy",
+        "v1_logit": 0.5793983065697843,
+        "v2_logit": 0.552483327611039,
+        "guard_evidence": 10.000000000000009,
+        "v2_decision": 1
+      },
+      "a831857e-d092-4e99-801a-44f823e5f0d2": {
+        "group": "person_coffee",
+        "v1_logit": 0.31101205472492244,
+        "v2_logit": 0.370299755207653,
+        "guard_evidence": 9.586498879851307,
+        "v2_decision": 1
+      },
+      "d04e6b15-6bbf-4c05-bce3-7b57b96dba37": {
+        "group": "person_proxy",
+        "v1_logit": -1.1454809307297913,
+        "v2_logit": -0.9650110050374994,
+        "guard_evidence": 5.559507390832723,
+        "v2_decision": 0
+      },
+      "1088d9b9-321d-4a05-9ff1-b97fc5793bd2": {
+        "group": "person_proxy",
+        "v1_logit": -2.5957041500241584,
+        "v2_logit": -2.5667794616738306,
+        "guard_evidence": 1.2500000000000104,
+        "v2_decision": 0
+      },
+      "d5235d9d-c50b-4db6-94fa-196f000c6102": {
+        "group": "person_proxy",
+        "v1_logit": -2.1702180925855536,
+        "v2_logit": -2.1120145085802706,
+        "guard_evidence": 18.187075902234106,
+        "v2_decision": 0
+      },
+      "7e174545-a7ff-463b-9bb3-0b27e3a625fc": {
+        "group": "person_proxy",
+        "v1_logit": -3.4149978261824985,
+        "v2_logit": -3.2723802758373894,
+        "guard_evidence": 2.6979630379063475,
+        "v2_decision": 0
+      },
+      "71b6fde2-3b80-4725-aec9-0ca554ce3e90": {
+        "group": "person_coffee",
+        "v1_logit": -2.136371050843775,
+        "v2_logit": -2.0664138995482837,
+        "guard_evidence": 7.756643733980858,
+        "v2_decision": 0
+      },
+      "64c2db31-077f-4bdf-94db-0b305638b727": {
+        "group": "person_coffee",
+        "v1_logit": 1.796356725525611,
+        "v2_logit": 2.025178186010846,
+        "guard_evidence": 11.25000000000002,
+        "v2_decision": 1
+      },
+      "b6a36294-9786-442b-9bd9-07e2560188c0": {
+        "group": "person_proxy",
+        "v1_logit": -2.504507544600916,
+        "v2_logit": -2.998047489160996,
+        "guard_evidence": 4.018403690736421,
+        "v2_decision": 0
+      },
+      "20f8e038-1ec3-485f-8238-dc0682dd98f2": {
+        "group": "person_proxy",
+        "v1_logit": -1.456784637613509,
+        "v2_logit": -1.5747626505575862,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "c7188e5e-900f-4329-8598-950c28253383": {
+        "group": "person_proxy",
+        "v1_logit": -2.112682229789879,
+        "v2_logit": -2.0729222258982904,
+        "guard_evidence": 4.499999999999986,
+        "v2_decision": 0
+      },
+      "1e82c692-3a4f-448c-83b1-812594ad5014": {
+        "group": "person_proxy",
+        "v1_logit": -1.249297600515208,
+        "v2_logit": -1.2795053092585413,
+        "guard_evidence": 1.1217535752188663,
+        "v2_decision": 0
+      },
+      "912b40f6-a327-485d-b79b-1a36b3f7d993": {
+        "group": "person_proxy",
+        "v1_logit": -2.020476015529147,
+        "v2_logit": -1.9132814804949265,
+        "guard_evidence": 3.3510025647428963,
+        "v2_decision": 0
+      },
+      "d7eaa1dc-f1dc-41f6-b332-d9d1d9f38e17": {
+        "group": "person_proxy",
+        "v1_logit": -1.6335205497132175,
+        "v2_logit": -1.0890987155737262,
+        "guard_evidence": 7.902532371646257,
+        "v2_decision": -1
+      },
+      "533aa57e-7657-4ead-8458-152fd5265bae": {
+        "group": "person_proxy",
+        "v1_logit": -1.7503038237649293,
+        "v2_logit": -1.4494300554312367,
+        "guard_evidence": 4.499999999999986,
+        "v2_decision": 0
+      },
+      "e2fa1697-d43e-4120-8842-148b0138cfea": {
+        "group": "person_proxy",
+        "v1_logit": -1.1978311022829011,
+        "v2_logit": -1.1175692491092573,
+        "guard_evidence": 7.4999999999999885,
+        "v2_decision": -1
+      },
+      "a1e3e398-66c0-4d6b-b118-1bbec6ae6fb8": {
+        "group": "person_proxy",
+        "v1_logit": -1.866063585052919,
+        "v2_logit": -1.6748140424356754,
+        "guard_evidence": 3.499999999999984,
+        "v2_decision": 0
+      }
+    }
+  },
+  "session": {
+    "v1": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 5,
+      "tn": 72,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_binary": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 4,
+      "tn": 73,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_nested_guard": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 4,
+      "tn": 64,
+      "uncertain_positive": 0,
+      "uncertain_negative": 9,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.9
+    },
+    "folds": {
+      "0af23325-5d0e-4d07-a200-38072b82eed0": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.5
+        }
+      },
+      "1070b19c-5644-4823-9b4e-ab562929d78d": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "53f59e3a-e323-4ea5-8d3f-28c1452ed60a": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "67f3a676-d804-4509-a0f6-cdbe3c54dd54": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 6,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6666666666666666
+        }
+      },
+      "6d3de711-22cb-4180-b959-c361329dddeb": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 3,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6
+        }
+      },
+      "782674e0-f4c0-4ac9-ba06-44cc74380b99": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "8e5ecc16-f075-40f9-860e-0eec6ead6b91": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 2,
+          "tp": 1,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 6,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "936f83f1-d395-4c5b-91a1-639b8c066aba": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "9fd1ff00-be94-4e3c-9440-1b796b8914ec": {
+        "guard_min_snr": null,
+        "scores": {
+          "n": 6,
+          "tp": 1,
+          "fn": 1,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "adf04d42-0239-4d86-86ad-bbeb614a5193": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.8
+        }
+      },
+      "b86b1607-5175-448c-9ade-a10423c392c1": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 10,
+          "tp": 6,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 3,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "be1b3236-0e58-4cf1-9e03-63e0bd2ea484": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 8,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 8,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "c4d405e0-7152-45c5-ba50-eda78ef3fdd9": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "dcb8c461-f2c0-4d88-b11d-c9446e7911c8": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 3,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "e4775950-a2ca-4761-b32f-7112fa852e0f": {
+        "guard_min_snr": 8.0,
+        "scores": {
+          "n": 7,
+          "tp": 1,
+          "fn": 2,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 8,
+          "tp": 1,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.875
+        }
+      },
+      "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "e8feac3d-b2e6-40e3-bd9c-cf2f9ff744e7": {
+        "guard_min_snr": 6.0,
+        "scores": {
+          "n": 3,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6666666666666666
+        }
+      }
+    },
+    "trials": {
+      "ade1a38e-4114-4206-bd1f-ebd9cf65cbf6": {
+        "group": "person_proxy",
+        "v1_logit": -1.5206575681750591,
+        "v2_logit": -1.27358590426165,
+        "guard_evidence": 4.999999999999968,
+        "v2_decision": 0
+      },
+      "f37741eb-1c65-4263-acf1-c9a4caf3ffad": {
+        "group": "person_proxy",
+        "v1_logit": -0.31102738683480696,
+        "v2_logit": -0.3092919385242147,
+        "guard_evidence": 14.259490614860917,
+        "v2_decision": -1
+      },
+      "1c580a4f-8c76-424b-ace1-552138ee4dc9": {
+        "group": "person_proxy",
+        "v1_logit": -0.13205443299058817,
+        "v2_logit": -0.36768978569515304,
+        "guard_evidence": 4.949267938405422,
+        "v2_decision": 0
+      },
+      "f6549288-a8d3-4117-8cc3-9b8b6b77dd2d": {
+        "group": "air",
+        "v1_logit": -1.7437237642603463,
+        "v2_logit": -1.7107455322541198,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "e88b267e-9344-4c50-bd54-bbe07404e661": {
+        "group": "air",
+        "v1_logit": -0.8896012759076734,
+        "v2_logit": -0.9619808102510681,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "dbca60cd-793a-47a8-9e6a-c999e5d0b933": {
+        "group": "person_proxy",
+        "v1_logit": -1.8275593308328377,
+        "v2_logit": -1.7529012436300826,
+        "guard_evidence": 4.384189936597719,
+        "v2_decision": 0
+      },
+      "2c4cf4d2-cb0e-40e3-be2b-c8ae6213f9f3": {
+        "group": "person_proxy",
+        "v1_logit": 0.8847359989544763,
+        "v2_logit": 0.5531500015065429,
+        "guard_evidence": 21.183927362269074,
+        "v2_decision": 1
+      },
+      "62f68654-454a-472e-bbdc-9e96e0069348": {
+        "group": "air",
+        "v1_logit": -1.456227380827843,
+        "v2_logit": -1.4137170921518014,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "656c7794-a42e-4f9c-a10c-2d1d71288e60": {
+        "group": "air",
+        "v1_logit": -1.285991093688384,
+        "v2_logit": -1.3836736128813012,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "b75789c9-eb5e-4c30-a8bf-1ff0e2219c84": {
+        "group": "air",
+        "v1_logit": -0.8703345879520561,
+        "v2_logit": -0.9975030332457446,
+        "guard_evidence": 0.3370861591458733,
+        "v2_decision": 0
+      },
+      "a3d739c7-960d-48bd-a85a-0bb06a87355c": {
+        "group": "person_proxy",
+        "v1_logit": -0.21896484028788366,
+        "v2_logit": -0.4589699690444674,
+        "guard_evidence": 15.850532847699387,
+        "v2_decision": -1
+      },
+      "e20df718-0e45-49c3-860d-3003b301061c": {
+        "group": "person_proxy",
+        "v1_logit": -0.18368330496114504,
+        "v2_logit": -0.34286204190175706,
+        "guard_evidence": 23.607176581679933,
+        "v2_decision": -1
+      },
+      "298a9dd9-3c01-48ae-a460-431f38be780e": {
+        "group": "air",
+        "v1_logit": -1.4939086864897395,
+        "v2_logit": -1.5042907858571004,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1070222e-c9c1-4c07-8d33-b01f8bc22590": {
+        "group": "air",
+        "v1_logit": -1.408934007543606,
+        "v2_logit": -1.377873107929904,
+        "guard_evidence": 1.481613490228637,
+        "v2_decision": 0
+      },
+      "6209dffd-c68b-4835-8efc-3c651dd4c5b5": {
+        "group": "person_proxy",
+        "v1_logit": 1.6504640787649878,
+        "v2_logit": 1.3538305576145044,
+        "guard_evidence": 36.99999999999999,
+        "v2_decision": 1
+      },
+      "4958f2dd-190a-4132-b866-2145b3cf85e1": {
+        "group": "person_proxy",
+        "v1_logit": -2.7021852961231034,
+        "v2_logit": -2.4743831063191006,
+        "guard_evidence": 3.249819113841843,
+        "v2_decision": 0
+      },
+      "6660d4a2-70df-4ffe-aa9f-328388b6c5e8": {
+        "group": "coffee",
+        "v1_logit": 10.420248401196986,
+        "v2_logit": 11.095686567499119,
+        "guard_evidence": 31.500000000000004,
+        "v2_decision": 1
+      },
+      "8ab84c34-5c11-4ff5-a1b0-eeb9c321de54": {
+        "group": "coffee",
+        "v1_logit": 3.5624280525738246,
+        "v2_logit": 3.7032423233463856,
+        "guard_evidence": 10.791852151625921,
+        "v2_decision": 1
+      },
+      "9d7d07d4-4c94-4951-8c0b-bd0a3ff751ed": {
+        "group": "coffee",
+        "v1_logit": 6.6712641034988165,
+        "v2_logit": 6.932629725503292,
+        "guard_evidence": 16.000000000000014,
+        "v2_decision": 1
+      },
+      "b2be8095-9fce-45cf-9d00-1706bc4b79b5": {
+        "group": "coffee",
+        "v1_logit": 0.8987466385421924,
+        "v2_logit": 0.9849791414630271,
+        "guard_evidence": 9.000000000000044,
+        "v2_decision": 1
+      },
+      "ed319df2-db69-4b3c-bf46-7e808424c97d": {
+        "group": "coffee",
+        "v1_logit": 5.165404472858778,
+        "v2_logit": 5.656073823647095,
+        "guard_evidence": 15.499999999999996,
+        "v2_decision": 1
+      },
+      "ac2cf6e1-479a-417b-98d2-362e234904c0": {
+        "group": "person_coffee",
+        "v1_logit": 0.6926935767274877,
+        "v2_logit": 0.45368602916935585,
+        "guard_evidence": 14.18415339145454,
+        "v2_decision": 1
+      },
+      "06693edc-cae9-4f2a-ae98-1d32dc5377cc": {
+        "group": "air",
+        "v1_logit": -1.123986809586953,
+        "v2_logit": -0.876473110148449,
+        "guard_evidence": 0.2697827517050322,
+        "v2_decision": 0
+      },
+      "fe95129a-c19f-46d1-938a-b4daaa65500f": {
+        "group": "person_proxy",
+        "v1_logit": -0.6380612525372459,
+        "v2_logit": -0.6834543233934423,
+        "guard_evidence": 1.6338415885388717,
+        "v2_decision": 0
+      },
+      "130e8cee-ddf7-4964-abd2-1a1cce0d0a06": {
+        "group": "person_proxy",
+        "v1_logit": -1.0016634754013964,
+        "v2_logit": -1.167384827475271,
+        "guard_evidence": 3.5000000000000218,
+        "v2_decision": 0
+      },
+      "36c75863-409a-4977-9c68-8ff65b14ca76": {
+        "group": "person_proxy",
+        "v1_logit": -0.7595611678116837,
+        "v2_logit": -1.0795013488237517,
+        "guard_evidence": 3.1798651062937817,
+        "v2_decision": 0
+      },
+      "2e3f3d7e-db9a-4016-8274-9671e34aba8e": {
+        "group": "person_proxy",
+        "v1_logit": -2.1258574681804627,
+        "v2_logit": -1.386479851536572,
+        "guard_evidence": 2.7499999999999925,
+        "v2_decision": 0
+      },
+      "f5a4e2a8-debf-4fc4-8887-67fa6dafeeb2": {
+        "group": "person_proxy",
+        "v1_logit": -0.9773795569066515,
+        "v2_logit": -0.8198295030406393,
+        "guard_evidence": 4.856818552217293,
+        "v2_decision": 0
+      },
+      "14b38d5f-1756-4e27-8058-591b6378041c": {
+        "group": "person_proxy",
+        "v1_logit": -2.445498047967359,
+        "v2_logit": -1.2561558186403667,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1a04df16-95bb-4647-a3eb-9f8fa69696ab": {
+        "group": "person_proxy",
+        "v1_logit": -1.7406543018728782,
+        "v2_logit": -1.7571491184331527,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "5781753a-8243-43cf-9b70-fc86ce314db6": {
+        "group": "person_proxy",
+        "v1_logit": -0.9691079748935204,
+        "v2_logit": -0.9476996543587002,
+        "guard_evidence": 0.4496740165317564,
+        "v2_decision": 0
+      },
+      "386a4b74-b699-475f-99c7-fccdb0022fbb": {
+        "group": "person_proxy",
+        "v1_logit": -1.20723710796335,
+        "v2_logit": -0.936256363784372,
+        "guard_evidence": 2.015728141257759,
+        "v2_decision": 0
+      },
+      "2e476d97-243e-4238-b50a-afd0d08140d2": {
+        "group": "person_proxy",
+        "v1_logit": -0.8089145101113174,
+        "v2_logit": -1.3861695073663438,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "9af806bd-cbaf-4433-b28d-c899e372d061": {
+        "group": "person_proxy",
+        "v1_logit": -1.7535519797796768,
+        "v2_logit": -1.5950357146767302,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "ee9b8c11-a7d6-4de8-b921-21ebf5b6f209": {
+        "group": "air",
+        "v1_logit": -1.8595900425276313,
+        "v2_logit": -1.7118482143598146,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "61dd06d0-1b95-471e-87ee-dc92111f4203": {
+        "group": "person_proxy",
+        "v1_logit": -0.5350846757294603,
+        "v2_logit": -0.5614509181597087,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "976f08b4-5254-48bd-8eb2-e0860eef88ae": {
+        "group": "person_proxy",
+        "v1_logit": -0.5010481109982317,
+        "v2_logit": -0.6022109175965961,
+        "guard_evidence": 1.6837433436762153,
+        "v2_decision": 0
+      },
+      "4d7bd16b-c290-497d-9d57-26798c315fce": {
+        "group": "person_proxy",
+        "v1_logit": -1.5182165090791,
+        "v2_logit": -1.722657101043978,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "a8a0257e-42de-4586-bd48-c5336e39d89c": {
+        "group": "person_proxy",
+        "v1_logit": -1.0854438987929158,
+        "v2_logit": -1.1040497454800162,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "50652fcd-9757-4da6-aa35-a8d5630291da": {
+        "group": "person_proxy",
+        "v1_logit": -3.6640180678305243,
+        "v2_logit": -2.6252321129438685,
+        "guard_evidence": 3.5000000000000218,
+        "v2_decision": 0
+      },
+      "8e380a7e-749f-445b-a5a2-057e91941b6b": {
+        "group": "person_proxy",
+        "v1_logit": -2.211634493127006,
+        "v2_logit": -2.1348693441153186,
+        "guard_evidence": 2.6902929193662874,
+        "v2_decision": 0
+      },
+      "b0024797-130c-44a8-a82b-1735ea7894ae": {
+        "group": "person_proxy",
+        "v1_logit": -2.4564679211142417,
+        "v2_logit": -2.201467949929379,
+        "guard_evidence": 5.0000000000000036,
+        "v2_decision": 0
+      },
+      "0d415c2a-f6e2-410e-9243-5df53e2690a0": {
+        "group": "person_proxy",
+        "v1_logit": -3.2616428694723285,
+        "v2_logit": -2.581740358727741,
+        "guard_evidence": 1.0783308419322,
+        "v2_decision": 0
+      },
+      "619aa027-ec47-4c3d-a75f-391461a941f9": {
+        "group": "person_coffee",
+        "v1_logit": -1.9895157990232306,
+        "v2_logit": -1.9289442164933117,
+        "guard_evidence": 3.231719183364557,
+        "v2_decision": 0
+      },
+      "a0a71a45-f7da-47e2-a3a2-3998ab5c4141": {
+        "group": "coffee",
+        "v1_logit": -2.287434155885622,
+        "v2_logit": -2.050570800502118,
+        "guard_evidence": 2.4999999999999836,
+        "v2_decision": 0
+      },
+      "265a41c2-bc88-46ec-8dd3-97500d67881b": {
+        "group": "coffee",
+        "v1_logit": 0.14662427892322327,
+        "v2_logit": 0.17717682539373403,
+        "guard_evidence": 5.000000000000005,
+        "v2_decision": 1
+      },
+      "92fe16cf-4077-4e42-8aee-2cb42648cdae": {
+        "group": "person_proxy",
+        "v1_logit": 0.2656287864900144,
+        "v2_logit": -0.4010985787988991,
+        "guard_evidence": 6.99999999999997,
+        "v2_decision": -1
+      },
+      "87f1f870-e847-4098-9914-2f1ec0b5b1af": {
+        "group": "person_proxy",
+        "v1_logit": -0.12602055535764878,
+        "v2_logit": -0.4665306739494748,
+        "guard_evidence": 5.250000000000015,
+        "v2_decision": 0
+      },
+      "6f528f4d-a0b7-49e0-bd72-6fda3c735075": {
+        "group": "person_proxy",
+        "v1_logit": -0.874964158310303,
+        "v2_logit": -1.0174981926706306,
+        "guard_evidence": 6.499999999999987,
+        "v2_decision": -1
+      },
+      "d978a7ab-1d40-4ad0-afdd-08bb47d24e39": {
+        "group": "person_proxy",
+        "v1_logit": -1.5225454811990042,
+        "v2_logit": -1.3251053227712593,
+        "guard_evidence": 1.9242070515909695,
+        "v2_decision": 0
+      },
+      "bace2132-b785-4669-acb2-fb1f729b3cb3": {
+        "group": "person_proxy",
+        "v1_logit": -0.3824673421582654,
+        "v2_logit": -0.5561833619098728,
+        "guard_evidence": 3.499999999999985,
+        "v2_decision": 0
+      },
+      "d77eb735-e689-46b3-aa2f-c850249a329a": {
+        "group": "person_proxy",
+        "v1_logit": -0.36014931971393443,
+        "v2_logit": -0.47035864645983705,
+        "guard_evidence": 2.5000000000000204,
+        "v2_decision": 0
+      },
+      "99bb8009-ab91-4770-bbd4-7215bf2521d8": {
+        "group": "person_proxy",
+        "v1_logit": -2.2966461740980693,
+        "v2_logit": -2.1211615577448786,
+        "guard_evidence": 2.354683892594114,
+        "v2_decision": 0
+      },
+      "629baaad-8b80-4475-a7e5-e3d4cd759745": {
+        "group": "person_proxy",
+        "v1_logit": -1.5606202494637849,
+        "v2_logit": -1.5253487537533401,
+        "guard_evidence": 2.019185281479601,
+        "v2_decision": 0
+      },
+      "b83752c9-1aec-4c45-94bf-e438ebe1b90e": {
+        "group": "person_proxy",
+        "v1_logit": -1.7237623799658892,
+        "v2_logit": -1.7889813222922446,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "56cb403e-0162-4a03-b715-5d2951138aa4": {
+        "group": "person_proxy",
+        "v1_logit": -1.2978157019558805,
+        "v2_logit": -1.3247910387649744,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "9951c7b6-510b-4426-9e57-c40f3f951b04": {
+        "group": "person_proxy",
+        "v1_logit": -0.7460509322078851,
+        "v2_logit": -0.7923360776274606,
+        "guard_evidence": 1.8493281259988401,
+        "v2_decision": 0
+      },
+      "b5e3358a-2043-4d6a-9cea-9636e6d24dff": {
+        "group": "person_proxy",
+        "v1_logit": -0.09238992465067786,
+        "v2_logit": -0.07390271700030648,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "896e8214-b8b7-4ccd-9242-1551acf6ae3f": {
+        "group": "person_proxy",
+        "v1_logit": 0.2551976472455705,
+        "v2_logit": 0.18190079379399193,
+        "guard_evidence": 3.0000000000000027,
+        "v2_decision": 1
+      },
+      "baeda884-f06d-4e20-8638-449a8b5f7f8b": {
+        "group": "person_proxy",
+        "v1_logit": -1.1737480706128391,
+        "v2_logit": -1.270993262051072,
+        "guard_evidence": 1.0087939576861737,
+        "v2_decision": 0
+      },
+      "78514f22-723e-4f1a-ac78-a220cf9fb095": {
+        "group": "person_proxy",
+        "v1_logit": -2.3011199623808705,
+        "v2_logit": -2.297246981771919,
+        "guard_evidence": 1.6356925280651762,
+        "v2_decision": 0
+      },
+      "6e897d14-485c-40c9-9c3b-568fe2600c3f": {
+        "group": "person_proxy",
+        "v1_logit": -1.4164616147575573,
+        "v2_logit": -1.2578594762646156,
+        "guard_evidence": 6.500000000000024,
+        "v2_decision": -1
+      },
+      "52ac7fdd-ba1f-4e99-b876-77631a43174b": {
+        "group": "person_proxy",
+        "v1_logit": -0.4626499409311532,
+        "v2_logit": -0.5612321815187701,
+        "guard_evidence": 3.692493880031077,
+        "v2_decision": 0
+      },
+      "c8a2007b-6d38-40b1-ae00-ce9190a4f771": {
+        "group": "person_proxy",
+        "v1_logit": -0.714948941823782,
+        "v2_logit": -0.4828675233634606,
+        "guard_evidence": 2.4999999999999836,
+        "v2_decision": 0
+      },
+      "8b531818-86f1-4ec5-a727-736eb25ce551": {
+        "group": "person_proxy",
+        "v1_logit": -2.0973317223015124,
+        "v2_logit": -1.7355141791769553,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "d9586af0-c003-409e-96c0-59a04e2abb05": {
+        "group": "person_proxy",
+        "v1_logit": -1.7379728191874864,
+        "v2_logit": -1.488614521390968,
+        "guard_evidence": 0.0,
+        "v2_decision": 0
+      },
+      "1757e823-8752-4413-b3f4-67a877c31b8c": {
+        "group": "coffee",
+        "v1_logit": 1.3389107345086733,
+        "v2_logit": 1.5154996625393946,
+        "guard_evidence": 3.2500000000000124,
+        "v2_decision": 1
+      },
+      "83ad1c1b-35a8-4194-b477-697b247734ec": {
+        "group": "person_proxy",
+        "v1_logit": -1.569168202520435,
+        "v2_logit": -1.2674350540989843,
+        "guard_evidence": 4.118891800695509,
+        "v2_decision": 0
+      },
+      "47781bf5-5f05-4416-8332-8d0daaa6b4e6": {
+        "group": "person_proxy",
+        "v1_logit": -1.5193272427670506,
+        "v2_logit": -1.4177103434221827,
+        "guard_evidence": 0.539855064867609,
+        "v2_decision": 0
+      },
+      "6ad6a2c2-3577-408a-806b-25244f9cdf65": {
+        "group": "person_proxy",
+        "v1_logit": -2.2847442906752793,
+        "v2_logit": -1.960742427617228,
+        "guard_evidence": 1.6340713191417653,
+        "v2_decision": 0
+      },
+      "f55453d6-aaab-4914-8003-d68f72e4e928": {
+        "group": "person_proxy",
+        "v1_logit": -0.6738590490717699,
+        "v2_logit": -0.6255428361487851,
+        "guard_evidence": 7.000000000000006,
+        "v2_decision": -1
+      },
+      "4ed827a5-ccb2-44bb-9231-40f26cae60e2": {
+        "group": "person_proxy",
+        "v1_logit": -1.4280797342168507,
+        "v2_logit": -1.3922855367110305,
+        "guard_evidence": 3.3529876323848704,
+        "v2_decision": 0
+      },
+      "d3618888-3b39-4c74-b9fe-877b5bbc8f1a": {
+        "group": "person_proxy",
+        "v1_logit": -0.4711869394519933,
+        "v2_logit": -0.626115454464043,
+        "guard_evidence": 5.106845404690783,
+        "v2_decision": 0
+      },
+      "fbe083f7-f0be-4fe4-b820-d72db452a32b": {
+        "group": "person_proxy",
+        "v1_logit": 1.3940101574307322,
+        "v2_logit": 1.1699331869728216,
+        "guard_evidence": 10.000000000000009,
+        "v2_decision": 1
+      },
+      "a831857e-d092-4e99-801a-44f823e5f0d2": {
+        "group": "person_coffee",
+        "v1_logit": 1.6773949611553207,
+        "v2_logit": 1.7185734251077966,
+        "guard_evidence": 9.586498879851307,
+        "v2_decision": 1
+      },
+      "d04e6b15-6bbf-4c05-bce3-7b57b96dba37": {
+        "group": "person_proxy",
+        "v1_logit": -1.3793666328652958,
+        "v2_logit": -1.2899082086715299,
+        "guard_evidence": 5.559507390832723,
+        "v2_decision": 0
+      },
+      "1088d9b9-321d-4a05-9ff1-b97fc5793bd2": {
+        "group": "person_proxy",
+        "v1_logit": -2.948231512780675,
+        "v2_logit": -3.0195937084478115,
+        "guard_evidence": 1.2500000000000104,
+        "v2_decision": 0
+      },
+      "d5235d9d-c50b-4db6-94fa-196f000c6102": {
+        "group": "person_proxy",
+        "v1_logit": -2.0339858278753367,
+        "v2_logit": -1.9636577978351195,
+        "guard_evidence": 18.187075902234106,
+        "v2_decision": 0
+      },
+      "7e174545-a7ff-463b-9bb3-0b27e3a625fc": {
+        "group": "person_proxy",
+        "v1_logit": -3.0483881728146573,
+        "v2_logit": -2.9646609414487246,
+        "guard_evidence": 2.6979630379063475,
+        "v2_decision": 0
+      },
+      "71b6fde2-3b80-4725-aec9-0ca554ce3e90": {
+        "group": "person_coffee",
+        "v1_logit": -1.8327329699294852,
+        "v2_logit": -1.7287439321552007,
+        "guard_evidence": 7.756643733980858,
+        "v2_decision": 0
+      },
+      "64c2db31-077f-4bdf-94db-0b305638b727": {
+        "group": "person_coffee",
+        "v1_logit": 3.989929410305509,
+        "v2_logit": 4.089205661728894,
+        "guard_evidence": 11.25000000000002,
+        "v2_decision": 1
+      },
+      "b6a36294-9786-442b-9bd9-07e2560188c0": {
+        "group": "person_proxy",
+        "v1_logit": -2.504507544600916,
+        "v2_logit": -2.998047489160996,
+        "guard_evidence": 4.018403690736421,
+        "v2_decision": 0
+      },
+      "20f8e038-1ec3-485f-8238-dc0682dd98f2": {
+        "group": "person_proxy",
+        "v1_logit": -1.456784637613509,
+        "v2_logit": -1.5747626505575862,
+        "guard_evidence": 3.000000000000002,
+        "v2_decision": 0
+      },
+      "c7188e5e-900f-4329-8598-950c28253383": {
+        "group": "person_proxy",
+        "v1_logit": -2.112682229789879,
+        "v2_logit": -2.0729222258982904,
+        "guard_evidence": 4.499999999999986,
+        "v2_decision": 0
+      },
+      "1e82c692-3a4f-448c-83b1-812594ad5014": {
+        "group": "person_proxy",
+        "v1_logit": -1.249297600515208,
+        "v2_logit": -1.2795053092585413,
+        "guard_evidence": 1.1217535752188663,
+        "v2_decision": 0
+      },
+      "912b40f6-a327-485d-b79b-1a36b3f7d993": {
+        "group": "person_proxy",
+        "v1_logit": -2.020476015529147,
+        "v2_logit": -1.9132814804949265,
+        "guard_evidence": 3.3510025647428963,
+        "v2_decision": 0
+      },
+      "d7eaa1dc-f1dc-41f6-b332-d9d1d9f38e17": {
+        "group": "person_proxy",
+        "v1_logit": -1.6335205497132175,
+        "v2_logit": -1.0890987155737262,
+        "guard_evidence": 7.902532371646257,
+        "v2_decision": -1
+      },
+      "533aa57e-7657-4ead-8458-152fd5265bae": {
+        "group": "person_proxy",
+        "v1_logit": -1.7503038237649293,
+        "v2_logit": -1.4494300554312367,
+        "guard_evidence": 4.499999999999986,
+        "v2_decision": 0
+      },
+      "e2fa1697-d43e-4120-8842-148b0138cfea": {
+        "group": "person_proxy",
+        "v1_logit": -1.1978311022829011,
+        "v2_logit": -1.1175692491092573,
+        "guard_evidence": 7.4999999999999885,
+        "v2_decision": -1
+      },
+      "a1e3e398-66c0-4d6b-b118-1bbec6ae6fb8": {
+        "group": "person_proxy",
+        "v1_logit": -1.866063585052919,
+        "v2_logit": -1.6748140424356754,
+        "guard_evidence": 3.499999999999984,
+        "v2_decision": 0
+      }
+    }
+  },
+  "nov07": {
+    "v1": {
+      "n": 16,
+      "tp": 1,
+      "fn": 8,
+      "fp_air": 0,
+      "fp_proxy": 0,
+      "tn": 0,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_binary": {
+      "n": 16,
+      "tp": 1,
+      "fn": 8,
+      "fp_air": 0,
+      "fp_proxy": 0,
+      "tn": 0,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v2_fixed_guard": {
+      "n": 16,
+      "tp": 1,
+      "fn": 2,
+      "fp_air": 0,
+      "fp_proxy": 0,
+      "tn": 0,
+      "uncertain_positive": 6,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.625
+    },
+    "trials": {
+      "dc9ba10c-1b9d-4843-b7e7-03cba846d677": {
+        "group": "unknown",
+        "v1_logit": -1.4784154134446597,
+        "v2_logit": -1.3630984235667558,
+        "directional_snr": {
+          "A0": 4.0000000000000036,
+          "BME": 0.16874130701669576
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "02bdd2ff-e1f8-4ab9-a659-dede13e570ef": {
+        "group": "unknown",
+        "v1_logit": -2.6516070574261894,
+        "v2_logit": -2.3482187623976913,
+        "directional_snr": {
+          "A0": 0.07494341771962662,
+          "BME": 0.0
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "ee56cde0-b0cd-4a7e-9010-8508c136e378": {
+        "group": "unknown",
+        "v1_logit": -1.8496563867674225,
+        "v2_logit": -1.6876947840396186,
+        "directional_snr": {
+          "A0": 4.046944556859721,
+          "BME": 0.0
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "5a6a71ca-c7f3-4bbb-8575-d0117d918698": {
+        "group": "unknown",
+        "v1_logit": -2.2131306906700696,
+        "v2_logit": -1.9084744978318358,
+        "directional_snr": {
+          "A0": 11.500000000000066,
+          "BME": 3.0212133477980037
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "3597e89a-cd3c-45de-9a29-26d7a3986013": {
+        "group": "unknown",
+        "v1_logit": -1.6632873316663292,
+        "v2_logit": -1.5216382552946381,
+        "directional_snr": {
+          "A0": 9.000000000000046,
+          "BME": 0.0
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "9424e67e-e9a1-45ff-9dc9-4fee94684798": {
+        "group": "unknown",
+        "v1_logit": -1.435106363604326,
+        "v2_logit": -1.4964251746223605,
+        "directional_snr": {
+          "A0": 5.395926075812563,
+          "BME": 0.22503375762599467
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "aa150e05-3fe1-48c7-882a-367d7bdb1e2f": {
+        "group": "coffee",
+        "v1_logit": 0.895824483388214,
+        "v2_logit": 0.7866674275819544,
+        "directional_snr": {
+          "A0": 14.000000000000014,
+          "BME": 15.219817047169894
+        },
+        "status": "PREDICTED",
+        "has_coffee": true
+      },
+      "aeba65a8-ea56-4fc4-9dc9-f761838de7ec": {
+        "group": "person_coffee",
+        "v1_logit": -1.5737033538657788,
+        "v2_logit": -1.6365341121435333,
+        "directional_snr": {
+          "A0": 10.750000000000002,
+          "BME": 9.381083847793679
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      },
+      "a730e8b7-9cda-4b3b-b53b-09344b903e62": {
+        "group": "ambient",
+        "v1_logit": -1.453889773659773,
+        "v2_logit": -1.501804537999075,
+        "directional_snr": {
+          "A0": 2.023472278429819,
+          "BME": 0.0
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "0500f321-0624-4270-9cda-4df2a0ad4864": {
+        "group": "person_coffee",
+        "v1_logit": -1.6058518122862084,
+        "v2_logit": -1.7657279476831977,
+        "directional_snr": {
+          "A0": 12.50000000000003,
+          "BME": 3.0258526527441125
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "23ca2bb5-4ba6-4758-8022-fa1d0779bacc": {
+        "group": "person_coffee",
+        "v1_logit": -1.2447123591877927,
+        "v2_logit": -1.4200834615856504,
+        "directional_snr": {
+          "A0": 8.999999999999972,
+          "BME": 8.182461053176217
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      },
+      "104fd3f0-8eea-4289-a572-d33178c21517": {
+        "group": "person_coffee",
+        "v1_logit": -1.0536369520367843,
+        "v2_logit": -1.1048920937282025,
+        "directional_snr": {
+          "A0": 8.43113449345709,
+          "BME": 7.3374875882509265
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      },
+      "2ab3b414-e11c-4fa4-be8a-b9a30f8a21ba": {
+        "group": "coffee",
+        "v1_logit": -0.6342840201066144,
+        "v2_logit": -0.8182531901818961,
+        "directional_snr": {
+          "A0": 15.499999999999995,
+          "BME": 8.381963127606703
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      },
+      "8240f075-b39f-461a-80c8-4972d52425ef": {
+        "group": "coffee",
+        "v1_logit": -1.0598093539432332,
+        "v2_logit": -1.1178850265943585,
+        "directional_snr": {
+          "A0": 12.499999999999956,
+          "BME": 11.376459367849009
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      },
+      "b7d8323e-aa8f-4f0a-8727-0033b5ab1108": {
+        "group": "coffee",
+        "v1_logit": -1.2366369532670685,
+        "v2_logit": -1.2648036148484678,
+        "directional_snr": {
+          "A0": 6.070416835289477,
+          "BME": 3.8098182996699
+        },
+        "status": "PREDICTED",
+        "has_coffee": false
+      },
+      "7ab1c386-561c-48db-9340-73616b7298ad": {
+        "group": "coffee",
+        "v1_logit": -1.0517453348436883,
+        "v2_logit": -1.1278432923829231,
+        "directional_snr": {
+          "A0": 13.827060569270724,
+          "BME": 6.25913565701682
+        },
+        "status": "UNCERTAIN",
+        "has_coffee": null
+      }
+    }
+  }
+}

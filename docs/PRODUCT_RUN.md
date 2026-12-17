@@ -1,5 +1,7 @@
 # Chạy RoboNose Product trên Windows
 
+**Bản16/12/2026:** hướng dẫn danh sách mẫu hiển thị trực tiếp, chọn mọi mẫu hoàn chỉnh và thêm/xóa/đổi mùi hồ sơ ở [PRODUCT_LISTS_PROFILES_RUN.md](PRODUCT_LISTS_PROFILES_RUN.md).
+
 **Bản User hiện hành 13/12/2026:** xem [PRODUCT_SIMPLE_USER_RUN.md](PRODUCT_SIMPLE_USER_RUN.md) cho luồng đăng ký tự liên kết, nhận diện không có1:1 và Gallery Z+BME mặc định. Các mô tả ResCNN64/VERIFICATION cũ bên dưới không thay hướng dẫn mới này.
 
 Product nằm riêng trong `product/`, dùng `.venv-product`, FastAPI + React + SQLite. Hệ dev, firmware, dữ liệu/model cũ được giữ nguyên. Đã có thu tự động qua core adapter, hồ sơ, thư viện, User/Admin và AI adapter. **Cập nhật 04/12: đã nối model ResCNN64/cà phê cũ, kiểm phần mềm bằng model thật và emulation; chưa nghiệm thu accuracy mùi thật hoặc hardware.** Example nền tảng vẫn unconfigured; local hiện tại dùng AI thật/simulation. Xem [chạy AI thật và test hardware](PRODUCT_REAL_AI_RUN.md).

@@ -1,0 +1,7 @@
+{
+  "schema": "dsrm.model.v1",
+  "method": "D1",
+  "anchor": "mean30",
+  "response": "dsrm.response720.v1",
+  "metric": "negative_rms"
+}

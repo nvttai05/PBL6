@@ -3,7 +3,8 @@ import type { FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api } from './api'
 import { DetailedSignals } from './live'
-import { PersonReference } from './person-reference'
+export { People } from './people'
+import { useList, ListToolbar, ListState, Pagination, SampleTable } from './lists'
 import { ResultCard } from './result-card'
 import type { SimpleJob } from './result-card'
 import { Empty, Glyph } from './components'
@@ -11,7 +12,7 @@ import type { Device } from './types'
 
 type Person = { id: string; display_name: string; code: string; consent: boolean; status: string }
 type Measurement = { id: string; purpose: string; status: string; draft_name: string; auto_name: string; error: string | null; sample_id?: string; device?: Device; created_at: number; config?: Record<string, number>; person_name?: string; reference_status?: string; workflow_job?: SimpleJob; ai_status?: { status: string } }
-type Sample = { id: string; display_name: string; mode: string; process_status: string; finalized: boolean; reference_status: string; reference_person_id: string | null; raw_sha256: string; qc: { ai_ready: boolean; quality?: string; reasons?: string[] }; created_at: number }
+type Sample = { id: string; display_name: string; mode: string; process_status: string; finalized: boolean; reference_status: string; reference_person_id: string | null; raw_sha256: string; qc: { ai_ready: boolean; quality?: string; reasons?: string[] }; created_at: number; eligible_for_inference?: boolean }
 type Result = { id: string; task: string; status: string; synthetic: boolean; payload: Record<string, unknown> }
 const active = ['CREATED', 'CAPTURING', 'FINALIZING', 'PENDING_SYNC']
 const phaseNames: Record<string, string> = { BASELINE: 'Đo nền', WAIT_EXPOSURE: 'Chuẩn bị & ổn định', EXPOSURE: 'Thu mùi', WAIT_RECOVERY: 'Chuyển đường khí', RECOVERY: 'Làm sạch bằng khí lọc', WAIT_FINISH: 'Chuẩn bị chốt', WAIT_NAME: 'Đang lưu tên', MONITOR: 'Theo dõi', ERROR: 'Lỗi thiết bị' }
@@ -87,48 +88,49 @@ export function MeasurementPage({ userId }: { userId: string }) {
   return <div className="measurement-page"><div className="page-title"><div><h1>Theo dõi lượt đo</h1><p>Quy trình tiếp tục trên trạm khi bạn chuyển trang.</p></div><Link className="button subtle" to="/app">Về tổng quan</Link></div><MeasurementTracker userId={userId} measurementId={identifier} /></div>
 }
 
-export function People({ formOnly = false, onCreated }: { formOnly?: boolean; onCreated?: (person: Person) => void }) {
-  const { data, error, reload } = useResource<Person[]>('/persons'), [message, setMessage] = useState(''), [actionError, setError] = useState(''), [busy, setBusy] = useState(false)
-  const [selectedPerson, setSelectedPerson] = useState('')
-  async function create(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget, d = new FormData(form); setBusy(true); setError(''); try { const person = await api<Person>('/persons', 'POST', { display_name: d.get('name'), code: d.get('code') || '', consent: d.get('consent') === 'on' }); form.reset(); onCreated?.(person); setMessage('Đã tạo hồ sơ danh tính.'); reload(); window.dispatchEvent(new Event('persons-updated')) } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
-  async function revoke(p: Person) { setError(''); try { await api('/persons/' + p.id, 'PATCH', { display_name: p.display_name, code: p.code, consent: false }); setMessage('Đã thu hồi sự đồng ý và các mẫu tham chiếu của hồ sơ.'); reload(); window.dispatchEvent(new Event('persons-updated')) } catch (e) { setError((e as Error).message) } }
-  return <section className="panel"><h2>Hồ sơ danh tính</h2><p className="muted">Nhập thông tin và xác nhận sự đồng ý trước khi đăng ký mùi.</p><Feedback error={error || actionError} message={message} /><form className="inline-form" onSubmit={create}><label>Tên danh tính<input name="name" required maxLength={100} /></label>{!formOnly && <label>Mã hồ sơ (tùy chọn)<input name="code" maxLength={50} /></label>}<label className="check-label"><input type="checkbox" name="consent" required /> Đồng ý lưu mẫu mùi và dùng cho đối sánh</label><button className="button primary" disabled={busy}>Tạo hồ sơ</button></form>
-    {!formOnly && <div className="person-list">{data?.map(p => <div key={p.id} className="person-entry"><article><div><button className="person-open" aria-expanded={selectedPerson === p.id} onClick={() => setSelectedPerson(selectedPerson === p.id ? '' : p.id)}>{p.display_name}</button><small>{p.code} · {p.consent ? 'Đã đồng ý' : 'Đã thu hồi'}</small></div><div className="button-row"><button className="button subtle" onClick={() => setSelectedPerson(p.id)}>Chọn mẫu đăng ký</button>{p.consent && <button className="button subtle" onClick={() => revoke(p)}>Thu hồi đồng ý</button>}</div></article>{selectedPerson === p.id && <PersonReference key={p.id} person={p} close={() => setSelectedPerson('')} />}</div>)}{data?.length === 0 && <p className="muted">Chưa có hồ sơ. Tạo hồ sơ đầu tiên bằng biểu mẫu trên.</p>}</div>}</section>
-}
-
 export function Library({ compact = false, admin = false }: { compact?: boolean; admin?: boolean }) {
-  const [params, setParams] = useSearchParams(), [search, setSearch] = useState(''), [filter, setFilter] = useState(''), [offset, setOffset] = useState(0), [historyTab, setHistoryTab] = useState(params.get('view') === 'measurements')
-  const rows = useResource<Sample[]>('/samples?q=' + encodeURIComponent(search) + '&status=' + filter + '&offset=' + offset, 2500), people = useResource<Person[]>('/persons', 4000)
+  const [params, setParams] = useSearchParams()
+  const rows = useList<Sample>('/samples', { status: params.get('sample_filter') || '' }, 'sample_')
+  const people = useResource<Person[]>('/persons', 4000)
   const totals = useResource<{ samples: number; reference_samples?: number; measurements?: number }>(admin ? '/admin/dashboard' : '/dashboard')
-  const [id, setId] = useState(params.get('sample') || ''), [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false)
+  const id = params.get('sample') || '', historyTab = params.get('view') === 'measurements'
+  const [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false)
   const selected = useResource<Sample>(id ? '/samples/' + id : '/samples', id ? 2000 : 0)
-  const sample = rows.data?.find(s => s.id === id) || (id ? selected.data : null)
+  const sample = id && selected.data && !Array.isArray(selected.data) ? selected.data : null
   const results = useResource<Result[]>(id ? '/samples/' + id + '/inferences' : '/samples', id ? 1000 : 0)
-  useEffect(() => { if (params.get('sample')) setId(params.get('sample')!) }, [params])
-  function choose(value: string) { setId(value); const next = new URLSearchParams(params); if (value) next.set('sample', value); else next.delete('sample'); setParams(next, { replace: true }); setError(''); setMessage('') }
+  function setHistoryTab(value: boolean) { const next = new URLSearchParams(params); value ? next.set('view', 'measurements') : next.delete('view'); setParams(next, { replace: true }) }
+  function choose(value: string) { const next = new URLSearchParams(params); value ? next.set('sample', value) : next.delete('sample'); setParams(next, { replace: true }); setError(''); setMessage('') }
   async function prepare() { if (!sample) return; setBusy(true); setError(''); try { await api('/samples/' + id + '/inferences', 'POST', { task: 'REFERENCE', target_person_id: null, idempotency_key: crypto.randomUUID() }); setMessage('Đã xếp tác vụ AI. Kết quả cập nhật tự động.'); results.reload() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
-  async function revoke() { try { await api('/samples/' + id + '/revoke-reference', 'POST', {}); setMessage('Đã thu hồi mẫu tham chiếu. Raw vẫn được giữ.'); rows.reload() } catch (e) { setError((e as Error).message) } }
-  async function rename(e: FormEvent<HTMLFormElement>) { e.preventDefault(); try { await api('/samples/' + id, 'PATCH', { display_name: new FormData(e.currentTarget).get('name') }); setMessage('Đã đổi tên hiển thị; UUID và raw được giữ nguyên.'); rows.reload() } catch (e) { setError((e as Error).message) } }
+  async function revoke() { try { await api('/samples/' + id + '/revoke-reference', 'POST', {}); setMessage('Đã thu hồi mẫu tham chiếu. Raw vẫn được giữ.'); rows.reload(); selected.reload() } catch (e) { setError((e as Error).message) } }
+  async function rename(e: FormEvent<HTMLFormElement>) { e.preventDefault(); try { await api('/samples/' + id, 'PATCH', { display_name: new FormData(e.currentTarget).get('name') }); setMessage('Đã đổi tên hiển thị; UUID và raw được giữ nguyên.'); rows.reload(); selected.reload() } catch (e) { setError((e as Error).message) } }
   if (!compact && historyTab && !id) return <><div className="page-title"><div><h1>Lịch sử lượt đo</h1><p>Theo dõi các lượt thu đã thực hiện.</p></div></div><div className="content-tabs"><button onClick={() => setHistoryTab(false)}>Mẫu đã lưu</button><button aria-pressed>Lịch sử lượt đo</button></div><MeasurementHistory /></>
   return <>{!compact && <div className="page-title"><div><span className="eyebrow">SAMPLE LIBRARY</span><h1>{id ? 'Chi tiết mẫu' : admin ? 'Quản lý mẫu mùi' : 'Thư viện mẫu'}</h1><p>Chọn mẫu để xem chi tiết, chạy lại AI hoặc quản lý mẫu tham chiếu.</p></div></div>}
-    {!compact && !id && <div className="library-summary"><span><strong>{totals.data?.samples ?? '—'}</strong> mẫu đã lưu</span>{totals.data?.reference_samples !== undefined && <span><strong>{totals.data.reference_samples}</strong> mẫu tham chiếu</span>}{totals.data?.measurements !== undefined && <span><strong>{totals.data.measurements}</strong> lượt đo</span>}</div>}
+    {!compact && !id && <div className="library-summary" aria-label="Tổng số trước khi tìm kiếm và lọc"><span><strong>{totals.data?.samples ?? '—'}</strong> tổng mẫu đã lưu</span>{totals.data?.reference_samples !== undefined && <span><strong>{totals.data.reference_samples}</strong> tổng mẫu tham chiếu</span>}{totals.data?.measurements !== undefined && <span><strong>{totals.data.measurements}</strong> tổng lượt đo</span>}</div>}
     {!compact && !id && <div className="content-tabs"><button aria-pressed onClick={() => setHistoryTab(false)}>Mẫu đã lưu</button><button onClick={() => setHistoryTab(true)}>Lịch sử lượt đo</button></div>}
     {id && <div className="sample-back"><button className="button subtle" onClick={() => choose('')}>Chọn mẫu khác</button></div>}
-    <section className="panel"><div className="section-heading"><h2>{id ? 'Thông tin mẫu' : compact ? 'Dùng mẫu đã lưu' : 'Mẫu đã lưu'}</h2><span>{rows.data?.length || 0} mẫu trong trang</span></div><Feedback error={error || rows.error || people.error || (id ? selected.error : '')} message={message} />{!id && <>
-      <div className="inline-form"><label>Tìm tên mẫu<input value={search} onChange={e => { setSearch(e.target.value); setOffset(0) }} placeholder="Nhập tên mẫu…" /></label><label>Loại mẫu<select aria-label="Loại mẫu" value={filter} onChange={e => { setFilter(e.target.value); setOffset(0) }}><option value="">Tất cả</option><option value="REGISTERED">Tham chiếu</option><option value="QUERY">Mẫu độc lập</option><option value="REVOKED">Đã thu hồi</option></select></label></div>
-      {!rows.data && !rows.error && <p role="status">Đang tải thư viện…</p>}
-      {rows.data?.length === 0 ? <Empty title="Chưa có mẫu phù hợp">Thu mẫu mới; hệ thống sẽ tự lưu khi quy trình hoàn tất.</Empty> : <label>Chọn mẫu<select aria-label="Chọn mẫu" value={id} onChange={e => choose(e.target.value)}><option value="">Chọn mẫu để mở chi tiết</option>{rows.data?.map(s => <option key={s.id} value={s.id}>{s.display_name} · {s.mode} · {statusText(s.reference_status)} · {s.process_status}</option>)}</select></label>}
-      {(offset > 0 || rows.data?.length === 100) && <div className="button-row"><button className="button subtle" disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 100))}>Trang trước</button><span>Trang {offset / 100 + 1}</span><button className="button subtle" disabled={rows.data?.length !== 100} onClick={() => setOffset(offset + 100)}>Trang tiếp</button></div>}
+    <section className="panel"><div className="section-heading"><h2>{id ? 'Thông tin mẫu' : compact ? 'Dùng mẫu đã lưu' : 'Mẫu đã lưu'}</h2><span>{rows.data?.items.length || 0} mẫu trong trang</span></div><Feedback error={error || rows.error || people.error || (id ? selected.error : '')} message={message} />{!id && <>
+      <ListToolbar label="Tìm tên mẫu" value={rows.term} onChange={rows.setSearch}><label>Loại mẫu<select aria-label="Loại mẫu" value={rows.filter} onChange={e => rows.setFilter(e.target.value)}><option value="">Tất cả</option><option value="REGISTERED">Tham chiếu</option><option value="QUERY">Mẫu độc lập</option><option value="REVOKED">Đã thay / thu hồi</option></select></label></ListToolbar>
+      <ListState loading={rows.loading} error={rows.error} empty={!rows.data?.items.length} retry={rows.reload} />
+      <SampleTable samples={rows.data?.items || []} choose={choose} action="Xem" disabled={rows.loading} />
+      <Pagination data={rows.data} offset={rows.offset} onChange={rows.setOffset} disabled={rows.loading} />
       </>}
       {sample && <div className="sample-detail" key={id}><div className="section-heading"><h3>{sample.display_name}</h3><span className="badge amber">{sample.mode}</span></div><dl className="detail-grid"><div><dt>Quy trình / Lưu file</dt><dd>{sample.process_status} / {sample.finalized ? 'Đã chốt · DB committed' : 'Chưa chốt'}</dd></div><div><dt>Phân loại</dt><dd>{statusText(sample.reference_status)}</dd></div><div><dt>Chất lượng / AI readiness</dt><dd>{sample.qc.quality || 'Xem dữ liệu chi tiết'} / {sample.qc.ai_ready ? 'Đã chuẩn bị' : 'Chưa chuẩn bị model'}</dd></div><div><dt>Thời gian</dt><dd>{new Date(sample.created_at * 1000).toLocaleString('vi-VN')}</dd></div></dl><details><summary>Thông tin định danh và kiểm tra dữ liệu</summary><p className="hash">UUID: {sample.id}<br />SHA256 raw: {sample.raw_sha256}</p></details>
         <form className="inline-form" onSubmit={rename}><label>Tên hiển thị<input name="name" defaultValue={sample.display_name} maxLength={100} required /></label><button className="button subtle">Đổi tên mẫu</button>{sample.reference_status === 'REGISTERED' && <button type="button" className="button subtle" onClick={revoke}>Thu hồi tham chiếu</button>}{admin && <a className="button subtle" href={'/api/v1/admin/samples/' + id + '/export'}>Tải raw CSV</a>}</form>
-        <div className="button-row">{sample.reference_status === 'QUERY' && sample.finalized && sample.process_status === 'COMPLETE' && <><Link className="button primary" to={'/app/identify?sample=' + id}>Nhận diện danh tính</Link><Link className="button subtle" to={'/app/coffee?sample=' + id}>Phát hiện cà phê</Link></>}{sample.reference_status === 'REGISTERED' && <button className="button subtle" disabled={busy} onClick={prepare}>Chuẩn bị lại AI</button>}</div>
+        <div className="button-row">{sample.eligible_for_inference && <><Link className="button primary" to={'/app/identify?sample=' + id}>Nhận diện danh tính</Link><Link className="button subtle" to={'/app/coffee?sample=' + id}>Phát hiện cà phê</Link></>}{sample.reference_status === 'REGISTERED' && <button className="button subtle" disabled={busy} onClick={prepare}>Chuẩn bị lại AI</button>}</div>
         <details><summary>Lịch sử phân tích</summary><Feedback error={results.error} />{(Array.isArray(results.data) ? results.data : []).filter(r => r.task).map(r => r.task === 'REFERENCE' || r.task === 'VERIFICATION' ? <details key={r.id}><summary>{r.task} · {statusText(r.status)} (lịch sử)</summary><pre>{JSON.stringify(r.payload, null, 2)}</pre></details> : <ResultCard key={r.id} job={r} people={people.data || []} />)}</details>
       </div>}
     </section></>
 }
 
-function MeasurementHistory() { const { data, error } = useResource<Measurement[]>('/measurements', 2500); return <section className="panel table-wrap"><h2>Lịch sử lượt đo</h2><Feedback error={error} /><table><thead><tr><th>Mẫu</th><th>Mục đích</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody>{data?.map(m => <tr key={m.id}><td>{m.draft_name || m.auto_name}<small className="hash">{m.id}</small>{m.error && <p className="error">{m.error}</p>}</td><td>{m.purpose}</td><td>{statusText(m.status)}</td><td>{new Date(m.created_at * 1000).toLocaleString('vi-VN')}</td></tr>)}</tbody></table>{data?.length === 0 && <p className="muted">Chưa có lượt đo.</p>}</section> }
+function MeasurementHistory() {
+  const [params] = useSearchParams()
+  const rows = useList<Measurement>('/measurements', { status: params.get('history_filter') || '' }, 'history_')
+  return <section className="panel table-wrap"><h2>Lịch sử lượt đo</h2><ListToolbar label="Tìm lượt đo" value={rows.term} onChange={rows.setSearch}><label>Trạng thái<select value={rows.filter} onChange={e => rows.setFilter(e.target.value)}><option value="">Tất cả</option>{['COMPLETED','CANCELLED','FAILED','CAPTURING'].map(s => <option key={s} value={s}>{statusText(s)}</option>)}</select></label></ListToolbar>
+    <ListState loading={rows.loading} error={rows.error} empty={!rows.data?.items.length} retry={rows.reload} />
+    <table><thead><tr><th>Mẫu</th><th>Chức năng</th><th>Trạng thái</th><th>Thời gian</th><th>Thao tác</th></tr></thead><tbody>{rows.data?.items.map(m => <tr key={m.id}><td>{m.draft_name || m.auto_name}</td><td>{{ ENROLLMENT: 'Đăng ký', IDENTIFICATION: 'Nhận diện', COFFEE: 'Cà phê', VERIFICATION: 'Xác minh 1:1 (lịch sử)' }[m.purpose] || m.purpose}</td><td>{statusText(m.status)}</td><td>{new Date(m.created_at * 1000).toLocaleString('vi-VN')}</td><td><Link to={'/app/measurements/' + m.id}>Xem</Link></td></tr>)}</tbody></table>
+    <Pagination data={rows.data} offset={rows.offset} onChange={rows.setOffset} disabled={rows.loading} />
+  </section>
+}
 
 export function DeviceControls({ section = 'session' }: { section?: 'session' | 'timing' }) {
   const state = useResource<Device>('/device/status', 1000), config = useResource<Record<string, number>>('/admin/settings')

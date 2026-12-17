@@ -1,0 +1,34 @@
+TOP 3 COFFEE — REPRODUCE THE HANDOVER
+
+From the extracted root with run.py, use Python 3.11 for the portable checks:
+
+  python -B run.py --verify
+  python -B run.py --smoke
+  python -B run.py --model all path/to/raw.csv
+
+The included artifacts use only Python's standard library for inference. Smoke
+uses a synthetic all-baseline trial and is a software check.
+
+Optional research reproduction uses NumPy 2.3.5 and the original data root
+including raw and metadata files. Work on a separate copy of this folder
+because the commands below re-fit and write an artifact and reports.
+
+  python -B -m coffee.benchmark_v4 --data-root path/to/data
+  python -B -m coffee.benchmark_v5 --data-root path/to/data
+  python -B -m coffee.benchmark_v6 --data-root path/to/data
+  python -B -m coffee.analyze_errors_v6
+
+The data root contains the relative paths in coffee/manifest.json. The loader
+verifies raw SHA-256, UUID, timestamp, session and finalization. Archive labels
+use the locked manifest. There is no random seed because the grouped splits
+and balanced L2 Newton solver are deterministic. V6 benchmark includes V4 and
+V5 on the same folds; see coffee/experiments/v6/03_BENCHMARK_RESULTS.csv and
+04_DETAILED_RESULTS.json. The handover ranks use the previously computed
+development results in results/ranking.json and results/metrics.csv.
+
+For separately collected labeled trials, use:
+
+  python -B run.py --evaluate path/to/labels.csv
+
+See README.md for the required label columns and interpretation of recall,
+false positive rate and decision coverage.

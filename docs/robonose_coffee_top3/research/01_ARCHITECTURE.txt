@@ -1,0 +1,36 @@
+COFFEE V6A — TEMPORAL SENSOR FUSION
+
+  one S3 raw trial (A0–A3, BME688; RH and T for diagnosis)
+                    |
+         schema / phase / profile / PWM / sensor QC
+                    |
+         median baseline -> changes by gas channel
+                    |
+           six exposure windows -> 5 x 6 medians
+                  /                         \
+     strongest signed median          find joint A3/BME window
+       per channel (5)                compare it with A0 (2)
+                  \                         /
+                    7 features in fixed order
+                    |
+         fold-trained scaler + balanced L2 Logistic
+                    |
+         logit > 0 -> COFFEE; otherwise NO_COFFEE
+                    |
+         optional review of negative with A0/BME SNR*
+
+Inputs failing mandatory QC produce UNAVAILABLE. Review produces UNCERTAIN
+when both directional SNR* values reach 6. Review does not create a TP.
+The artifact contains frozen window settings, calibration scales, means,
+standard deviations, coefficients, bias, threshold, manifest hash and profile.
+
+Feature order is peak(A0), peak(A1), peak(A2), peak(A3), peak(-BME), D1, D2.
+At each window Q = min(max(0,A3)/scale_A3, max(0,-BME)/scale_BME).
+The scales are medians of nonnegative signed peaks from train only, floored at
+0.5. The highest Q selects a window. Ties favor no lag then the earliest window.
+D1 = max(0,0.5*A0-A3); D2 = max(0,1.5*A0+BME), at the selected window.
+V6E allows adjacent windows. Its two contrasts use the A0 values aligned to
+their own A3 or BME window. V6D pools the strongest adjacent two-window mean
+for A3 and BME peaks. V6B appends the absolute A2 peak; V6C drops A1 from V6B.
+V6F learns neither an ensemble nor extra parameters. It selects one candidate
+using training-day cross-validation within each outer holdout.

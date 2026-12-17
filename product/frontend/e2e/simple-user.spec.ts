@@ -23,7 +23,7 @@ test('desktop simplified User workflows and real Gallery result', async ({ page 
     await expect.poll(async () => (await get('/samples?status=REGISTERED')).filter((s: { qc: { pipeline_artifacts?: object } }) => s.qc.pipeline_artifacts).length, { timeout: 60000 }).toBe(3)
     expect((await get('/models/status')).IDENTIFICATION.model_version).toMatch(/^gallery_z_bme/)
     await page.goto('/app/identify?sample=' + process.env.ROBONOSE_SIMPLE_QUERY)
-    await expect(page.getByRole('combobox', { name: 'Mẫu đã lưu' })).toHaveValue(process.env.ROBONOSE_SIMPLE_QUERY!)
+    await expect(page.getByRole('region', { name: 'Danh sách mẫu đã lưu' }).getByText('Đang chọn:', { exact: false })).toBeVisible()
     await page.getByRole('button', { name: 'Nhận diện danh tính', exact: true }).click()
     await expect(page.locator('.result-name')).toContainText('generated', { timeout: 30000 })
     await expect(page.locator('.result-details')).toHaveCount(0)

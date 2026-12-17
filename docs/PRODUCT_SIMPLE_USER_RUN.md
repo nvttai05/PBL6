@@ -1,5 +1,7 @@
 # Product User: đăng ký và nhận diện đơn giản
 
+**Cập nhật16/12/2026:** đã có chọn mọi mẫu hoàn chỉnh, bảng danh sách hiển thị sẵn và xóa hồ sơ. Thao tác mới thay các mô tả chọn query/giữ dropdown ở bản dưới: xem [PRODUCT_LISTS_PROFILES_RUN.md](PRODUCT_LISTS_PROFILES_RUN.md).
+
 Cập nhật 13/12/2026, Asia/Saigon. Áp dụng cho Product trên cổng 8001, không phải web thu dataset cổng 8000. Hướng dẫn này thay các bước chọn mục đích, xác minh 1:1 và gán thủ công sau khi thu trong tài liệu Product cũ.
 
 ## Chạy bản mới

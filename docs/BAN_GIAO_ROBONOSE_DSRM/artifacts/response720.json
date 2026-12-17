@@ -1,0 +1,26 @@
+{
+  "schema": "dsrm.response720.v1",
+  "channels": [
+    "tgs2602_voltage_v",
+    "mq3_1_voltage_v",
+    "mq135_2_voltage_v",
+    "mq3_2_voltage_v",
+    "gas_resistance_ohm",
+    "humidity_pct"
+  ],
+  "shape": [
+    6,
+    120
+  ],
+  "scale_fixed": [
+    0.0056986656782802075,
+    0.10007412898443292,
+    0.0026408450704225117,
+    0.05340761675315053,
+    0.06957005523062328,
+    1.7989323350630042
+  ],
+  "scale_source": "Frozen archive, raw exposure domain IQR / 1.349, per-channel floors",
+  "archive_trials": 68,
+  "archive_feature_sha256": "e6485bcb91d8c7d315e0bf876e2237bb1ebdfa6f22b5b7647305cea434653d0a"
+}

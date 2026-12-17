@@ -217,6 +217,7 @@ class AIService:
                     if worker.is_alive():self.stalled=True;outcome=[('FAILED',{'reason':'ADAPTER_TIMEOUT'},False)]
                 status,payload,synthetic=outcome[0]
                 with self.sessions() as db:
+                    db.connection().exec_driver_sql('BEGIN IMMEDIATE')
                     row=db.get(InferenceResult,identifier);row.status=status;row.payload=payload;row.synthetic=synthetic;row.finished_at=int(time.time())
                     revoked=False
                     if status=='SUCCEEDED':
@@ -225,7 +226,7 @@ class AIService:
                             revoked=not p or not p.consent or p.status!='ACTIVE'
                         for ref in payload.get('reference_snapshot',[]):
                             s=db.get(OdorSample,ref['sample_id']);p=db.get(Person,ref['person_id'])
-                            revoked=revoked or not s or s.reference_status!='REGISTERED' or not p or not p.consent
+                            revoked=revoked or not s or s.reference_status!='REGISTERED' or not p or not p.consent or p.status!='ACTIVE'
                         if revoked:
                             row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_OR_CONSENT_REVOKED_DURING_JOB'}
                     if row.task=='REFERENCE' and row.status=='SUCCEEDED':

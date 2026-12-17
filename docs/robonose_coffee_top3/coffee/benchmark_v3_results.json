@@ -1,0 +1,3097 @@
+{
+  "manifest_sha256": "e7572a9b78da8258994a8e8007478767d086cc96c090977a48c49d1baded20a4",
+  "fixed_policy": {
+    "ratio_min": 0.5,
+    "weak": [
+      6.0,
+      6.0,
+      null
+    ]
+  },
+  "policies": [
+    {
+      "ratio_min": 0.0,
+      "weak": null
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        6.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        6.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        6.0,
+        3.0,
+        0.25
+      ]
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        8.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        10.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.0,
+      "weak": [
+        8.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": null
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        6.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        6.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        6.0,
+        3.0,
+        0.25
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        8.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        10.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.35,
+      "weak": [
+        8.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": null
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        6.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        6.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        6.0,
+        3.0,
+        0.25
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        8.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        10.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.5,
+      "weak": [
+        8.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": null
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        6.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        6.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        6.0,
+        3.0,
+        0.25
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        8.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        10.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.65,
+      "weak": [
+        8.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": null
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        6.0,
+        6.0,
+        null
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        6.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        6.0,
+        3.0,
+        0.25
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        8.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        10.0,
+        4.0,
+        0.35
+      ]
+    },
+    {
+      "ratio_min": 0.8,
+      "weak": [
+        8.0,
+        6.0,
+        null
+      ]
+    }
+  ],
+  "day": {
+    "binary": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 3,
+      "tn": 74,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v3": {
+      "n": 90,
+      "tp": 9,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 1,
+      "tn": 68,
+      "uncertain_positive": 1,
+      "uncertain_negative": 8,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.9
+    },
+    "folds": {
+      "2026-11-09": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 7,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.7142857142857143
+        }
+      },
+      "2026-11-10": {
+        "policy": {
+          "ratio_min": 0.8,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 15,
+          "tp": 5,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 6,
+          "uncertain_positive": 1,
+          "uncertain_negative": 3,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.7333333333333333
+        }
+      },
+      "2026-11-16": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 17,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 17,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-17": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            8.0,
+            4.0,
+            0.35
+          ]
+        },
+        "metrics": {
+          "n": 26,
+          "tp": 1,
+          "fn": 2,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 23,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-18": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            8.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 16,
+          "tp": 3,
+          "fn": 1,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 10,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.9375
+        }
+      },
+      "2026-11-19": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "2026-11-20": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.5
+        }
+      }
+    },
+    "trials": {
+      "ade1a38e-4114-4206-bd1f-ebd9cf65cbf6": {
+        "group": "person_proxy",
+        "logit": -1.2046708673552682,
+        "signals": {
+          "a3_a0_ratio": 0.49478672985782857,
+          "a2_magnitude_pct": 0.20311442112390748,
+          "a0_snr": 4.999999999999968,
+          "bme_snr": 8.673763512053995
+        },
+        "decision": 0
+      },
+      "f37741eb-1c65-4263-acf1-c9a4caf3ffad": {
+        "group": "person_proxy",
+        "logit": -0.20407209495805007,
+        "signals": {
+          "a3_a0_ratio": 0.742979025950936,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 14.500000000000032,
+          "bme_snr": 14.259490614860917
+        },
+        "decision": -1
+      },
+      "1c580a4f-8c76-424b-ace1-552138ee4dc9": {
+        "group": "person_proxy",
+        "logit": -0.40974107453944364,
+        "signals": {
+          "a3_a0_ratio": 1.1291216403435833,
+          "a2_magnitude_pct": 0.3367003367003295,
+          "a0_snr": 16.500000000000036,
+          "bme_snr": 4.949267938405422
+        },
+        "decision": 0
+      },
+      "f6549288-a8d3-4117-8cc3-9b8b6b77dd2d": {
+        "group": "air",
+        "logit": -1.6271916238097872,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06680026720107134,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "e88b267e-9344-4c50-bd54-bbe07404e661": {
+        "group": "air",
+        "logit": -1.4096592652281994,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.3302509907529652,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "dbca60cd-793a-47a8-9e6a-c999e5d0b933": {
+        "group": "person_proxy",
+        "logit": -1.7862726646831115,
+        "signals": {
+          "a3_a0_ratio": 0.5949759761160599,
+          "a2_magnitude_pct": 0.5326231691078567,
+          "a0_snr": 4.384189936597719,
+          "bme_snr": 10.290437849595373
+        },
+        "decision": 0
+      },
+      "2c4cf4d2-cb0e-40e3-be2b-c8ae6213f9f3": {
+        "group": "person_proxy",
+        "logit": 0.4971812348613206,
+        "signals": {
+          "a3_a0_ratio": 0.43550147863033206,
+          "a2_magnitude_pct": 0.46388336646785744,
+          "a0_snr": 29.500000000000004,
+          "bme_snr": 21.183927362269074
+        },
+        "decision": -1
+      },
+      "62f68654-454a-472e-bbdc-9e96e0069348": {
+        "group": "air",
+        "logit": -1.073716138543849,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06761325219743325,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "656c7794-a42e-4f9c-a10c-2d1d71288e60": {
+        "group": "air",
+        "logit": -1.1054368150720764,
+        "signals": {
+          "a3_a0_ratio": 2.1834061135371314,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 0.6744907594765452,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "b75789c9-eb5e-4c30-a8bf-1ff0e2219c84": {
+        "group": "air",
+        "logit": -0.5624514326189325,
+        "signals": {
+          "a3_a0_ratio": 1.6069412275622394,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.3370861591458733
+        },
+        "decision": 0
+      },
+      "a3d739c7-960d-48bd-a85a-0bb06a87355c": {
+        "group": "person_proxy",
+        "logit": -0.36039378167276714,
+        "signals": {
+          "a3_a0_ratio": 0.1731729879740989,
+          "a2_magnitude_pct": 0.27063599458727033,
+          "a0_snr": 15.850532847699387,
+          "bme_snr": 20.661332440823536
+        },
+        "decision": -1
+      },
+      "e20df718-0e45-49c3-860d-3003b301061c": {
+        "group": "person_proxy",
+        "logit": -0.08823426923285604,
+        "signals": {
+          "a3_a0_ratio": 0.19546742209631704,
+          "a2_magnitude_pct": 0.4054054054054007,
+          "a0_snr": 23.607176581679933,
+          "bme_snr": 27.580802603567147
+        },
+        "decision": -1
+      },
+      "298a9dd9-3c01-48ae-a460-431f38be780e": {
+        "group": "air",
+        "logit": -1.3081008754768042,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06671114076050953,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1070222e-c9c1-4c07-8d33-b01f8bc22590": {
+        "group": "air",
+        "logit": -1.2375696546281292,
+        "signals": {
+          "a3_a0_ratio": 0.37077844311378344,
+          "a2_magnitude_pct": 0.13342228152101906,
+          "a0_snr": 2.500000000000021,
+          "bme_snr": 1.481613490228637
+        },
+        "decision": 0
+      },
+      "6209dffd-c68b-4835-8efc-3c651dd4c5b5": {
+        "group": "person_proxy",
+        "logit": 1.3532906254735964,
+        "signals": {
+          "a3_a0_ratio": 0.41094373061586276,
+          "a2_magnitude_pct": 0.3992015968063826,
+          "a0_snr": 36.99999999999999,
+          "bme_snr": 56.244581646985964
+        },
+        "decision": -1
+      },
+      "4958f2dd-190a-4132-b866-2145b3cf85e1": {
+        "group": "person_proxy",
+        "logit": -2.530332387733236,
+        "signals": {
+          "a3_a0_ratio": 0.25443380044661473,
+          "a2_magnitude_pct": 0.9980039920159665,
+          "a0_snr": 3.249819113841843,
+          "bme_snr": 22.166344424495495
+        },
+        "decision": 0
+      },
+      "6660d4a2-70df-4ffe-aa9f-328388b6c5e8": {
+        "group": "coffee",
+        "logit": 11.007178965960941,
+        "signals": {
+          "a3_a0_ratio": 2.4136816132051395,
+          "a2_magnitude_pct": 0.2657807308970004,
+          "a0_snr": 31.500000000000004,
+          "bme_snr": 88.63771984406907
+        },
+        "decision": 1
+      },
+      "8ab84c34-5c11-4ff5-a1b0-eeb9c321de54": {
+        "group": "coffee",
+        "logit": 3.8230428422162075,
+        "signals": {
+          "a3_a0_ratio": 2.9424087389380493,
+          "a2_magnitude_pct": 0.39814200398141547,
+          "a0_snr": 10.791852151625921,
+          "bme_snr": 45.99204320372138
+        },
+        "decision": 1
+      },
+      "9d7d07d4-4c94-4951-8c0b-bd0a3ff751ed": {
+        "group": "coffee",
+        "logit": 6.559491091375552,
+        "signals": {
+          "a3_a0_ratio": 2.813662368639376,
+          "a2_magnitude_pct": 0.3970880211780428,
+          "a0_snr": 16.000000000000014,
+          "bme_snr": 60.02347022232134
+        },
+        "decision": 1
+      },
+      "b2be8095-9fce-45cf-9d00-1706bc4b79b5": {
+        "group": "coffee",
+        "logit": 1.2139977571344858,
+        "signals": {
+          "a3_a0_ratio": 0.9779467096675133,
+          "a2_magnitude_pct": 0.06644518272425501,
+          "a0_snr": 9.000000000000044,
+          "bme_snr": 27.86587898601364
+        },
+        "decision": 1
+      },
+      "ed319df2-db69-4b3c-bf46-7e808424c97d": {
+        "group": "coffee",
+        "logit": 5.960952680657186,
+        "signals": {
+          "a3_a0_ratio": 3.9585911196800088,
+          "a2_magnitude_pct": 0.3309066843150161,
+          "a0_snr": 15.499999999999996,
+          "bme_snr": 50.41371431119086
+        },
+        "decision": 1
+      },
+      "ac2cf6e1-479a-417b-98d2-362e234904c0": {
+        "group": "person_coffee",
+        "logit": 0.7947317613312531,
+        "signals": {
+          "a3_a0_ratio": 0.6207429368239913,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 17.250000000000025,
+          "bme_snr": 14.18415339145454
+        },
+        "decision": -1
+      },
+      "06693edc-cae9-4f2a-ae98-1d32dc5377cc": {
+        "group": "air",
+        "logit": -0.7249533431252049,
+        "signals": {
+          "a3_a0_ratio": 0.13477088948787572,
+          "a2_magnitude_pct": 0.06693440428380441,
+          "a0_snr": 0.5000000000000189,
+          "bme_snr": 0.2697827517050322
+        },
+        "decision": 0
+      },
+      "fe95129a-c19f-46d1-938a-b4daaa65500f": {
+        "group": "person_proxy",
+        "logit": -0.4326071802199051,
+        "signals": {
+          "a3_a0_ratio": 1.63898117386491,
+          "a2_magnitude_pct": 0.06738544474393786,
+          "a0_snr": 4.499999999999985,
+          "bme_snr": 1.6338415885388717
+        },
+        "decision": 0
+      },
+      "130e8cee-ddf7-4964-abd2-1a1cce0d0a06": {
+        "group": "person_proxy",
+        "logit": -1.0866244304169648,
+        "signals": {
+          "a3_a0_ratio": 1.422402756116275,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 3.5000000000000218,
+          "bme_snr": 3.7893703080089507
+        },
+        "decision": 0
+      },
+      "36c75863-409a-4977-9c68-8ff65b14ca76": {
+        "group": "person_proxy",
+        "logit": -1.0377914039525762,
+        "signals": {
+          "a3_a0_ratio": 1.50021491510853,
+          "a2_magnitude_pct": 0.2691790040376753,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 3.1798651062937817
+        },
+        "decision": 0
+      },
+      "2e3f3d7e-db9a-4016-8274-9671e34aba8e": {
+        "group": "person_proxy",
+        "logit": -1.245116037919635,
+        "signals": {
+          "a3_a0_ratio": 0.9266183687777471,
+          "a2_magnitude_pct": 0.20174848688633606,
+          "a0_snr": 2.7499999999999925,
+          "bme_snr": 4.6931119678801565
+        },
+        "decision": 0
+      },
+      "f5a4e2a8-debf-4fc4-8887-67fa6dafeeb2": {
+        "group": "person_proxy",
+        "logit": -0.6561915648854542,
+        "signals": {
+          "a3_a0_ratio": 0.7367601246105875,
+          "a2_magnitude_pct": 0.13605442176871263,
+          "a0_snr": 7.000000000000005,
+          "bme_snr": 4.856818552217293
+        },
+        "decision": 0
+      },
+      "14b38d5f-1756-4e27-8058-591b6378041c": {
+        "group": "person_proxy",
+        "logit": -0.9544593377092288,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1a04df16-95bb-4647-a3eb-9f8fa69696ab": {
+        "group": "person_proxy",
+        "logit": -1.5090269431975891,
+        "signals": {
+          "a3_a0_ratio": 1.5927545284197242,
+          "a2_magnitude_pct": 0.20394289598911064,
+          "a0_snr": 0.0,
+          "bme_snr": 1.3461829869906512
+        },
+        "decision": 0
+      },
+      "5781753a-8243-43cf-9b70-fc86ce314db6": {
+        "group": "person_proxy",
+        "logit": -0.5957919267670179,
+        "signals": {
+          "a3_a0_ratio": 3.8013488657265473,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 1.5000000000000195,
+          "bme_snr": 0.4496740165317564
+        },
+        "decision": 0
+      },
+      "386a4b74-b699-475f-99c7-fccdb0022fbb": {
+        "group": "person_proxy",
+        "logit": -0.6957940745658563,
+        "signals": {
+          "a3_a0_ratio": 1.4657142857143002,
+          "a2_magnitude_pct": 0.06666666666666919,
+          "a0_snr": 4.999999999999967,
+          "bme_snr": 2.015728141257759
+        },
+        "decision": 0
+      },
+      "2e476d97-243e-4238-b50a-afd0d08140d2": {
+        "group": "person_proxy",
+        "logit": -1.184867280701341,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06657789613848454,
+          "a0_snr": 3.0000000000000027,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "9af806bd-cbaf-4433-b28d-c899e372d061": {
+        "group": "person_proxy",
+        "logit": -1.632754352401447,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.13289036544849037,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "ee9b8c11-a7d6-4de8-b921-21ebf5b6f209": {
+        "group": "air",
+        "logit": -1.5363683622522815,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0664010624170012,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "61dd06d0-1b95-471e-87ee-dc92111f4203": {
+        "group": "person_proxy",
+        "logit": -0.4095538573302507,
+        "signals": {
+          "a3_a0_ratio": 0.8584625460748712,
+          "a2_magnitude_pct": 0.06653359946773373,
+          "a0_snr": 8.500000000000025,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "976f08b4-5254-48bd-8eb2-e0860eef88ae": {
+        "group": "person_proxy",
+        "logit": -0.4236853875309601,
+        "signals": {
+          "a3_a0_ratio": 1.647398556136431,
+          "a2_magnitude_pct": 0.06657789613848454,
+          "a0_snr": 4.999999999999967,
+          "bme_snr": 1.6837433436762153
+        },
+        "decision": 0
+      },
+      "4d7bd16b-c290-497d-9d57-26798c315fce": {
+        "group": "person_proxy",
+        "logit": -1.5621703410250558,
+        "signals": {
+          "a3_a0_ratio": 0.7427581084426826,
+          "a2_magnitude_pct": 0.19986675549632363,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "a8a0257e-42de-4586-bd48-c5336e39d89c": {
+        "group": "person_proxy",
+        "logit": -1.070208103788663,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.13306719893546745,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "50652fcd-9757-4da6-aa35-a8d5630291da": {
+        "group": "person_proxy",
+        "logit": -2.400866203695506,
+        "signals": {
+          "a3_a0_ratio": 1.2214076246334253,
+          "a2_magnitude_pct": 0.5401755570560437,
+          "a0_snr": 3.5000000000000218,
+          "bme_snr": 5.360759286678
+        },
+        "decision": 0
+      },
+      "8e380a7e-749f-445b-a5a2-057e91941b6b": {
+        "group": "person_proxy",
+        "logit": -1.7560705213467123,
+        "signals": {
+          "a3_a0_ratio": 0.7609620991253716,
+          "a2_magnitude_pct": 0.16846361185984465,
+          "a0_snr": 5.000000000000004,
+          "bme_snr": 2.6902929193662874
+        },
+        "decision": 0
+      },
+      "b0024797-130c-44a8-a82b-1735ea7894ae": {
+        "group": "person_proxy",
+        "logit": -1.900726219732431,
+        "signals": {
+          "a3_a0_ratio": 0.5658374312988134,
+          "a2_magnitude_pct": 0.27008777852803184,
+          "a0_snr": 5.0000000000000036,
+          "bme_snr": 5.017711727136764
+        },
+        "decision": 0
+      },
+      "0d415c2a-f6e2-410e-9243-5df53e2690a0": {
+        "group": "person_proxy",
+        "logit": -2.1438176324233895,
+        "signals": {
+          "a3_a0_ratio": 0.18511008111239405,
+          "a2_magnitude_pct": 0.16926201760325624,
+          "a0_snr": 4.499999999999985,
+          "bme_snr": 1.0783308419322
+        },
+        "decision": 0
+      },
+      "619aa027-ec47-4c3d-a75f-391461a941f9": {
+        "group": "person_coffee",
+        "logit": -1.576259713702556,
+        "signals": {
+          "a3_a0_ratio": 0.40279426668597457,
+          "a2_magnitude_pct": 0.10179843909060447,
+          "a0_snr": 5.000000000000004,
+          "bme_snr": 3.231719183364557
+        },
+        "decision": 0
+      },
+      "a0a71a45-f7da-47e2-a3a2-3998ab5c4141": {
+        "group": "coffee",
+        "logit": -1.6268082315064434,
+        "signals": {
+          "a3_a0_ratio": 0.5588921282799083,
+          "a2_magnitude_pct": 0.0683060109289441,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 4.682566669620088
+        },
+        "decision": 0
+      },
+      "265a41c2-bc88-46ec-8dd3-97500d67881b": {
+        "group": "coffee",
+        "logit": 0.2648824077202395,
+        "signals": {
+          "a3_a0_ratio": 1.5261218424962801,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 5.000000000000005,
+          "bme_snr": 10.492326912603675
+        },
+        "decision": 1
+      },
+      "92fe16cf-4077-4e42-8aee-2cb42648cdae": {
+        "group": "person_proxy",
+        "logit": -1.0043886649341087,
+        "signals": {
+          "a3_a0_ratio": 0.9946836425034802,
+          "a2_magnitude_pct": 0.33852403520649244,
+          "a0_snr": 6.99999999999997,
+          "bme_snr": 12.887223457729473
+        },
+        "decision": 0
+      },
+      "87f1f870-e847-4098-9914-2f1ec0b5b1af": {
+        "group": "person_proxy",
+        "logit": -0.8001569125993049,
+        "signals": {
+          "a3_a0_ratio": 2.1595850090342026,
+          "a2_magnitude_pct": 0.4037685060565229,
+          "a0_snr": 5.250000000000015,
+          "bme_snr": 12.55803689652175
+        },
+        "decision": 0
+      },
+      "6f528f4d-a0b7-49e0-bd72-6fda3c735075": {
+        "group": "person_proxy",
+        "logit": -1.2956607359382994,
+        "signals": {
+          "a3_a0_ratio": 1.0245393827729223,
+          "a2_magnitude_pct": 0.40214477211795785,
+          "a0_snr": 6.499999999999987,
+          "bme_snr": 13.045788558308587
+        },
+        "decision": 0
+      },
+      "d978a7ab-1d40-4ad0-afdd-08bb47d24e39": {
+        "group": "person_proxy",
+        "logit": -1.8280182870660946,
+        "signals": {
+          "a3_a0_ratio": 0.9415393654524286,
+          "a2_magnitude_pct": 0.20053475935827655,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 1.9242070515909695
+        },
+        "decision": 0
+      },
+      "bace2132-b785-4669-acb2-fb1f729b3cb3": {
+        "group": "person_proxy",
+        "logit": -1.0221376089178713,
+        "signals": {
+          "a3_a0_ratio": 1.7464700996677842,
+          "a2_magnitude_pct": 0.2000000000000076,
+          "a0_snr": 3.499999999999985,
+          "bme_snr": 14.049946351834924
+        },
+        "decision": 0
+      },
+      "d77eb735-e689-46b3-aa2f-c850249a329a": {
+        "group": "person_proxy",
+        "logit": -1.063352495512013,
+        "signals": {
+          "a3_a0_ratio": 0.7058079355951686,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 2.5000000000000204,
+          "bme_snr": 7.333187483528898
+        },
+        "decision": 0
+      },
+      "99bb8009-ab91-4770-bbd4-7215bf2521d8": {
+        "group": "person_proxy",
+        "logit": -2.492137509035585,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 10.500000000000028,
+          "bme_snr": 2.354683892594114
+        },
+        "decision": 0
+      },
+      "629baaad-8b80-4475-a7e5-e3d4cd759745": {
+        "group": "person_proxy",
+        "logit": -1.9598722487930194,
+        "signals": {
+          "a3_a0_ratio": 0.5779322256950078,
+          "a2_magnitude_pct": 0.20202020202020968,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 2.019185281479601
+        },
+        "decision": 0
+      },
+      "b83752c9-1aec-4c45-94bf-e438ebe1b90e": {
+        "group": "person_proxy",
+        "logit": -2.1861172951590513,
+        "signals": {
+          "a3_a0_ratio": 0.6308267370272684,
+          "a2_magnitude_pct": 0.33647375504709914,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 3.3582187288454586
+        },
+        "decision": 0
+      },
+      "56cb403e-0162-4a03-b715-5d2951138aa4": {
+        "group": "person_proxy",
+        "logit": -2.0255500621786053,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 1.4999999999999827,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "9951c7b6-510b-4426-9e57-c40f3f951b04": {
+        "group": "person_proxy",
+        "logit": -1.258348409497343,
+        "signals": {
+          "a3_a0_ratio": 2.9164169164169054,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 2.0000000000000018,
+          "bme_snr": 1.8493281259988401
+        },
+        "decision": 0
+      },
+      "b5e3358a-2043-4d6a-9cea-9636e6d24dff": {
+        "group": "person_proxy",
+        "logit": -0.6204233872348458,
+        "signals": {
+          "a3_a0_ratio": 2.490756116461865,
+          "a2_magnitude_pct": 0.13413816230718148,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 5.675129119319105
+        },
+        "decision": 0
+      },
+      "896e8214-b8b7-4ccd-9242-1551acf6ae3f": {
+        "group": "person_proxy",
+        "logit": -0.6904104913811657,
+        "signals": {
+          "a3_a0_ratio": 1.4159677960416093,
+          "a2_magnitude_pct": 0.20147750167896694,
+          "a0_snr": 3.0000000000000027,
+          "bme_snr": 8.544021282154539
+        },
+        "decision": 0
+      },
+      "baeda884-f06d-4e20-8638-449a8b5f7f8b": {
+        "group": "person_proxy",
+        "logit": -1.8616036722424756,
+        "signals": {
+          "a3_a0_ratio": 0.21772559952952528,
+          "a2_magnitude_pct": 0.06715916722632895,
+          "a0_snr": 7.749999999999998,
+          "bme_snr": 1.0087939576861737
+        },
+        "decision": 0
+      },
+      "78514f22-723e-4f1a-ac78-a220cf9fb095": {
+        "group": "person_proxy",
+        "logit": -2.5758127216465865,
+        "signals": {
+          "a3_a0_ratio": 0.3861068581384243,
+          "a2_magnitude_pct": 0.4688546550569303,
+          "a0_snr": 6.500000000000024,
+          "bme_snr": 1.6356925280651762
+        },
+        "decision": 0
+      },
+      "6e897d14-485c-40c9-9c3b-568fe2600c3f": {
+        "group": "person_proxy",
+        "logit": -1.539307586750735,
+        "signals": {
+          "a3_a0_ratio": 1.2497901143876546,
+          "a2_magnitude_pct": 0.466977985323547,
+          "a0_snr": 6.500000000000024,
+          "bme_snr": 10.637672141215763
+        },
+        "decision": 0
+      },
+      "52ac7fdd-ba1f-4e99-b876-77631a43174b": {
+        "group": "person_proxy",
+        "logit": -1.2777612362172042,
+        "signals": {
+          "a3_a0_ratio": 0.7112905034196615,
+          "a2_magnitude_pct": 0.13333333333333838,
+          "a0_snr": 3.749999999999994,
+          "bme_snr": 3.692493880031077
+        },
+        "decision": 0
+      },
+      "c8a2007b-6d38-40b1-ae00-ce9190a4f771": {
+        "group": "person_proxy",
+        "logit": -0.8047819835096146,
+        "signals": {
+          "a3_a0_ratio": 3.5447600391772904,
+          "a2_magnitude_pct": 0.06680026720107134,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 3.800873635807421
+        },
+        "decision": 0
+      },
+      "8b531818-86f1-4ec5-a727-736eb25ce551": {
+        "group": "person_proxy",
+        "logit": -2.9035272550165256,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.2643754130865734,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "d9586af0-c003-409e-96c0-59a04e2abb05": {
+        "group": "person_proxy",
+        "logit": -0.883953585618925,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.03369272237196893,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1757e823-8752-4413-b3f4-67a877c31b8c": {
+        "group": "coffee",
+        "logit": 1.421944224303591,
+        "signals": {
+          "a3_a0_ratio": 3.084581934784349,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 3.2500000000000124,
+          "bme_snr": 20.451900246062916
+        },
+        "decision": 1
+      },
+      "83ad1c1b-35a8-4194-b477-697b247734ec": {
+        "group": "person_proxy",
+        "logit": -2.4406695348208056,
+        "signals": {
+          "a3_a0_ratio": 1.6107436359992062,
+          "a2_magnitude_pct": 0.5416384563304,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 4.118891800695509
+        },
+        "decision": 0
+      },
+      "47781bf5-5f05-4416-8332-8d0daaa6b4e6": {
+        "group": "person_proxy",
+        "logit": -1.4557088777463414,
+        "signals": {
+          "a3_a0_ratio": 0.3962014134275635,
+          "a2_magnitude_pct": 0.20297699594044774,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.539855064867609
+        },
+        "decision": 0
+      },
+      "6ad6a2c2-3577-408a-806b-25244f9cdf65": {
+        "group": "person_proxy",
+        "logit": -2.5817661987237437,
+        "signals": {
+          "a3_a0_ratio": 0.45609280138767544,
+          "a2_magnitude_pct": 0.33806626098714626,
+          "a0_snr": 2.0000000000000018,
+          "bme_snr": 1.6340713191417653
+        },
+        "decision": 0
+      },
+      "f55453d6-aaab-4914-8003-d68f72e4e928": {
+        "group": "person_proxy",
+        "logit": -2.601427668729856,
+        "signals": {
+          "a3_a0_ratio": 2.0537142857142863,
+          "a2_magnitude_pct": 0.8801624915368924,
+          "a0_snr": 7.000000000000006,
+          "bme_snr": 15.84757751405448
+        },
+        "decision": 0
+      },
+      "4ed827a5-ccb2-44bb-9231-40f26cae60e2": {
+        "group": "person_proxy",
+        "logit": -1.7461366797284845,
+        "signals": {
+          "a3_a0_ratio": 0.7098236935565596,
+          "a2_magnitude_pct": 0.3378378378378306,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 3.3529876323848704
+        },
+        "decision": 0
+      },
+      "d3618888-3b39-4c74-b9fe-877b5bbc8f1a": {
+        "group": "person_proxy",
+        "logit": -1.045384006960084,
+        "signals": {
+          "a3_a0_ratio": 1.2914696813977347,
+          "a2_magnitude_pct": 0.40458530006742627,
+          "a0_snr": 7.000000000000005,
+          "bme_snr": 5.106845404690783
+        },
+        "decision": 0
+      },
+      "fbe083f7-f0be-4fe4-b820-d72db452a32b": {
+        "group": "person_proxy",
+        "logit": 0.851990618868488,
+        "signals": {
+          "a3_a0_ratio": 1.7002207348333813,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 10.000000000000009,
+          "bme_snr": 21.595413904551013
+        },
+        "decision": 1
+      },
+      "a831857e-d092-4e99-801a-44f823e5f0d2": {
+        "group": "person_coffee",
+        "logit": 0.16689483012661133,
+        "signals": {
+          "a3_a0_ratio": 1.827153857329658,
+          "a2_magnitude_pct": 0.33852403520649244,
+          "a0_snr": 9.999999999999972,
+          "bme_snr": 9.586498879851307
+        },
+        "decision": 1
+      },
+      "d04e6b15-6bbf-4c05-bce3-7b57b96dba37": {
+        "group": "person_proxy",
+        "logit": -1.3908000624809134,
+        "signals": {
+          "a3_a0_ratio": 0.5244625738355795,
+          "a2_magnitude_pct": 0.47586675730795164,
+          "a0_snr": 11.499999999999991,
+          "bme_snr": 5.559507390832723
+        },
+        "decision": 0
+      },
+      "1088d9b9-321d-4a05-9ff1-b97fc5793bd2": {
+        "group": "person_proxy",
+        "logit": -3.5802609322368593,
+        "signals": {
+          "a3_a0_ratio": 6.135644517815385,
+          "a2_magnitude_pct": 1.0217983651226141,
+          "a0_snr": 1.2500000000000104,
+          "bme_snr": 21.492026509188886
+        },
+        "decision": 0
+      },
+      "d5235d9d-c50b-4db6-94fa-196f000c6102": {
+        "group": "person_proxy",
+        "logit": -2.4806935282237053,
+        "signals": {
+          "a3_a0_ratio": 0.5258383636981138,
+          "a2_magnitude_pct": 0.5449591280653956,
+          "a0_snr": 18.499999999999996,
+          "bme_snr": 18.187075902234106
+        },
+        "decision": -1
+      },
+      "7e174545-a7ff-463b-9bb3-0b27e3a625fc": {
+        "group": "person_proxy",
+        "logit": -3.947282853394263,
+        "signals": {
+          "a3_a0_ratio": 3.0990367657034277,
+          "a2_magnitude_pct": 0.8191126279863591,
+          "a0_snr": 2.6979630379063475,
+          "bme_snr": 4.664016933945517
+        },
+        "decision": 0
+      },
+      "71b6fde2-3b80-4725-aec9-0ca554ce3e90": {
+        "group": "person_coffee",
+        "logit": -2.5339538201160243,
+        "signals": {
+          "a3_a0_ratio": 1.5778368293096576,
+          "a2_magnitude_pct": 0.6143344709897642,
+          "a0_snr": 7.756643733980858,
+          "bme_snr": 14.815668546721119
+        },
+        "decision": 0
+      },
+      "64c2db31-077f-4bdf-94db-0b305638b727": {
+        "group": "person_coffee",
+        "logit": 1.4764555211655999,
+        "signals": {
+          "a3_a0_ratio": 2.833075734157643,
+          "a2_magnitude_pct": 0.680272108843543,
+          "a0_snr": 11.25000000000002,
+          "bme_snr": 49.55741447529662
+        },
+        "decision": 1
+      },
+      "b6a36294-9786-442b-9bd9-07e2560188c0": {
+        "group": "person_proxy",
+        "logit": -3.234818364729057,
+        "signals": {
+          "a3_a0_ratio": 0.03653051024580999,
+          "a2_magnitude_pct": 0.7560137457044552,
+          "a0_snr": 6.499999999999988,
+          "bme_snr": 4.018403690736421
+        },
+        "decision": 0
+      },
+      "20f8e038-1ec3-485f-8238-dc0682dd98f2": {
+        "group": "person_proxy",
+        "logit": -1.6678443897831672,
+        "signals": {
+          "a3_a0_ratio": 1.5782903934491814,
+          "a2_magnitude_pct": 0.48010973936899654,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 3.495464663195207
+        },
+        "decision": 0
+      },
+      "c7188e5e-900f-4329-8598-950c28253383": {
+        "group": "person_proxy",
+        "logit": -2.2123580651327606,
+        "signals": {
+          "a3_a0_ratio": 1.2348039703880724,
+          "a2_magnitude_pct": 0.684462696783031,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 7.335952697380759
+        },
+        "decision": 0
+      },
+      "1e82c692-3a4f-448c-83b1-812594ad5014": {
+        "group": "person_proxy",
+        "logit": -1.2364322336961677,
+        "signals": {
+          "a3_a0_ratio": 1.551316984559502,
+          "a2_magnitude_pct": 0.1369863013698682,
+          "a0_snr": 1.499999999999983,
+          "bme_snr": 1.1217535752188663
+        },
+        "decision": 0
+      },
+      "912b40f6-a327-485d-b79b-1a36b3f7d993": {
+        "group": "person_proxy",
+        "logit": -1.9999541869955055,
+        "signals": {
+          "a3_a0_ratio": 0.4724713556194461,
+          "a2_magnitude_pct": 0.44535799931483044,
+          "a0_snr": 5.250000000000013,
+          "bme_snr": 3.3510025647428963
+        },
+        "decision": 0
+      },
+      "d7eaa1dc-f1dc-41f6-b332-d9d1d9f38e17": {
+        "group": "person_proxy",
+        "logit": -1.2782594685229345,
+        "signals": {
+          "a3_a0_ratio": 1.988802336903601,
+          "a2_magnitude_pct": 0.7801418439716187,
+          "a0_snr": 8.000000000000007,
+          "bme_snr": 7.902532371646257
+        },
+        "decision": -1
+      },
+      "533aa57e-7657-4ead-8458-152fd5265bae": {
+        "group": "person_proxy",
+        "logit": -1.6000355928860666,
+        "signals": {
+          "a3_a0_ratio": 1.302219434862903,
+          "a2_magnitude_pct": 0.5657708628005663,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 24.120765833673726
+        },
+        "decision": 0
+      },
+      "e2fa1697-d43e-4120-8842-148b0138cfea": {
+        "group": "person_proxy",
+        "logit": -1.2776586616683088,
+        "signals": {
+          "a3_a0_ratio": 1.2255847953216354,
+          "a2_magnitude_pct": 0.7072135785007131,
+          "a0_snr": 7.4999999999999885,
+          "bme_snr": 20.69820966663278
+        },
+        "decision": -1
+      },
+      "a1e3e398-66c0-4d6b-b118-1bbec6ae6fb8": {
+        "group": "person_proxy",
+        "logit": -1.7171966101155625,
+        "signals": {
+          "a3_a0_ratio": 0.82808567012586,
+          "a2_magnitude_pct": 0.4595263343937752,
+          "a0_snr": 3.499999999999984,
+          "bme_snr": 19.67642267397114
+        },
+        "decision": 0
+      }
+    },
+    "v2": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 3,
+      "tn": 69,
+      "uncertain_positive": 0,
+      "uncertain_negative": 5,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.9444444444444444
+    }
+  },
+  "session": {
+    "binary": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 3,
+      "tn": 74,
+      "uncertain_positive": 0,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 1.0
+    },
+    "v3": {
+      "n": 90,
+      "tp": 9,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 1,
+      "tn": 65,
+      "uncertain_positive": 1,
+      "uncertain_negative": 11,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.8666666666666667
+    },
+    "folds": {
+      "0af23325-5d0e-4d07-a200-38072b82eed0": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.5
+        }
+      },
+      "1070b19c-5644-4823-9b4e-ab562929d78d": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "53f59e3a-e323-4ea5-8d3f-28c1452ed60a": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "67f3a676-d804-4509-a0f6-cdbe3c54dd54": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 6,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6666666666666666
+        }
+      },
+      "6d3de711-22cb-4180-b959-c361329dddeb": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 3,
+          "uncertain_positive": 0,
+          "uncertain_negative": 2,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6
+        }
+      },
+      "782674e0-f4c0-4ac9-ba06-44cc74380b99": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 1,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "8e5ecc16-f075-40f9-860e-0eec6ead6b91": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 2,
+          "tp": 1,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 1,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "90fa90bf-ad8b-4e0f-85a3-8742d8fc9a17": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 6,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 6,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "936f83f1-d395-4c5b-91a1-639b8c066aba": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 4,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "9fd1ff00-be94-4e3c-9440-1b796b8914ec": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 6,
+          "tp": 1,
+          "fn": 1,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "adf04d42-0239-4d86-86ad-bbeb614a5193": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.8
+        }
+      },
+      "b86b1607-5175-448c-9ade-a10423c392c1": {
+        "policy": {
+          "ratio_min": 0.8,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 10,
+          "tp": 5,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 3,
+          "uncertain_positive": 1,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.8
+        }
+      },
+      "be1b3236-0e58-4cf1-9e03-63e0bd2ea484": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 8,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 8,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "c4d405e0-7152-45c5-ba50-eda78ef3fdd9": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "dcb8c461-f2c0-4d88-b11d-c9446e7911c8": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 3,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6666666666666666
+        }
+      },
+      "e4775950-a2ca-4761-b32f-7112fa852e0f": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            8.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 7,
+          "tp": 1,
+          "fn": 2,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 4,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "e69bb8ab-15f2-45d9-a14c-41fc72c2f62f": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 8,
+          "tp": 1,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 1,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.875
+        }
+      },
+      "e76b8c9c-5bb8-4fd3-8710-99faa9e3509d": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": null
+        },
+        "metrics": {
+          "n": 5,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 5,
+          "uncertain_positive": 0,
+          "uncertain_negative": 0,
+          "uncertain_unlabeled": 0,
+          "coverage": 1.0
+        }
+      },
+      "e8feac3d-b2e6-40e3-bd9c-cf2f9ff744e7": {
+        "policy": {
+          "ratio_min": 0.5,
+          "weak": [
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "metrics": {
+          "n": 3,
+          "tp": 0,
+          "fn": 0,
+          "fp_air": 0,
+          "fp_proxy": 0,
+          "tn": 2,
+          "uncertain_positive": 0,
+          "uncertain_negative": 1,
+          "uncertain_unlabeled": 0,
+          "coverage": 0.6666666666666666
+        }
+      }
+    },
+    "trials": {
+      "ade1a38e-4114-4206-bd1f-ebd9cf65cbf6": {
+        "group": "person_proxy",
+        "logit": -1.2279056436976648,
+        "signals": {
+          "a3_a0_ratio": 0.49478672985782857,
+          "a2_magnitude_pct": 0.20311442112390748,
+          "a0_snr": 4.999999999999968,
+          "bme_snr": 8.673763512053995
+        },
+        "decision": 0
+      },
+      "f37741eb-1c65-4263-acf1-c9a4caf3ffad": {
+        "group": "person_proxy",
+        "logit": -0.2742056439695529,
+        "signals": {
+          "a3_a0_ratio": 0.742979025950936,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 14.500000000000032,
+          "bme_snr": 14.259490614860917
+        },
+        "decision": -1
+      },
+      "1c580a4f-8c76-424b-ace1-552138ee4dc9": {
+        "group": "person_proxy",
+        "logit": -0.3864156520329442,
+        "signals": {
+          "a3_a0_ratio": 1.1291216403435833,
+          "a2_magnitude_pct": 0.3367003367003295,
+          "a0_snr": 16.500000000000036,
+          "bme_snr": 4.949267938405422
+        },
+        "decision": 0
+      },
+      "f6549288-a8d3-4117-8cc3-9b8b6b77dd2d": {
+        "group": "air",
+        "logit": -1.6233423974466357,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06680026720107134,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "e88b267e-9344-4c50-bd54-bbe07404e661": {
+        "group": "air",
+        "logit": -1.4181247323284139,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.3302509907529652,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "dbca60cd-793a-47a8-9e6a-c999e5d0b933": {
+        "group": "person_proxy",
+        "logit": -1.8406058427385767,
+        "signals": {
+          "a3_a0_ratio": 0.5949759761160599,
+          "a2_magnitude_pct": 0.5326231691078567,
+          "a0_snr": 4.384189936597719,
+          "bme_snr": 10.290437849595373
+        },
+        "decision": 0
+      },
+      "2c4cf4d2-cb0e-40e3-be2b-c8ae6213f9f3": {
+        "group": "person_proxy",
+        "logit": 0.463218865601669,
+        "signals": {
+          "a3_a0_ratio": 0.43550147863033206,
+          "a2_magnitude_pct": 0.46388336646785744,
+          "a0_snr": 29.500000000000004,
+          "bme_snr": 21.183927362269074
+        },
+        "decision": -1
+      },
+      "62f68654-454a-472e-bbdc-9e96e0069348": {
+        "group": "air",
+        "logit": -1.4122578954318397,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06761325219743325,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "656c7794-a42e-4f9c-a10c-2d1d71288e60": {
+        "group": "air",
+        "logit": -1.253185366794649,
+        "signals": {
+          "a3_a0_ratio": 2.1834061135371314,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 0.6744907594765452,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "b75789c9-eb5e-4c30-a8bf-1ff0e2219c84": {
+        "group": "air",
+        "logit": -0.8507400624827166,
+        "signals": {
+          "a3_a0_ratio": 1.6069412275622394,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.3370861591458733
+        },
+        "decision": 0
+      },
+      "a3d739c7-960d-48bd-a85a-0bb06a87355c": {
+        "group": "person_proxy",
+        "logit": -0.4878047977262233,
+        "signals": {
+          "a3_a0_ratio": 0.1731729879740989,
+          "a2_magnitude_pct": 0.27063599458727033,
+          "a0_snr": 15.850532847699387,
+          "bme_snr": 20.661332440823536
+        },
+        "decision": -1
+      },
+      "e20df718-0e45-49c3-860d-3003b301061c": {
+        "group": "person_proxy",
+        "logit": -0.3735054185116228,
+        "signals": {
+          "a3_a0_ratio": 0.19546742209631704,
+          "a2_magnitude_pct": 0.4054054054054007,
+          "a0_snr": 23.607176581679933,
+          "bme_snr": 27.580802603567147
+        },
+        "decision": -1
+      },
+      "298a9dd9-3c01-48ae-a460-431f38be780e": {
+        "group": "air",
+        "logit": -1.4234590441118224,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06671114076050953,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1070222e-c9c1-4c07-8d33-b01f8bc22590": {
+        "group": "air",
+        "logit": -1.3084264928028762,
+        "signals": {
+          "a3_a0_ratio": 0.37077844311378344,
+          "a2_magnitude_pct": 0.13342228152101906,
+          "a0_snr": 2.500000000000021,
+          "bme_snr": 1.481613490228637
+        },
+        "decision": 0
+      },
+      "6209dffd-c68b-4835-8efc-3c651dd4c5b5": {
+        "group": "person_proxy",
+        "logit": 1.3089819331242012,
+        "signals": {
+          "a3_a0_ratio": 0.41094373061586276,
+          "a2_magnitude_pct": 0.3992015968063826,
+          "a0_snr": 36.99999999999999,
+          "bme_snr": 56.244581646985964
+        },
+        "decision": -1
+      },
+      "4958f2dd-190a-4132-b866-2145b3cf85e1": {
+        "group": "person_proxy",
+        "logit": -2.758713425473918,
+        "signals": {
+          "a3_a0_ratio": 0.25443380044661473,
+          "a2_magnitude_pct": 0.9980039920159665,
+          "a0_snr": 3.249819113841843,
+          "bme_snr": 22.166344424495495
+        },
+        "decision": 0
+      },
+      "6660d4a2-70df-4ffe-aa9f-328388b6c5e8": {
+        "group": "coffee",
+        "logit": 11.091525018762184,
+        "signals": {
+          "a3_a0_ratio": 2.4136816132051395,
+          "a2_magnitude_pct": 0.2657807308970004,
+          "a0_snr": 31.500000000000004,
+          "bme_snr": 88.63771984406907
+        },
+        "decision": 1
+      },
+      "8ab84c34-5c11-4ff5-a1b0-eeb9c321de54": {
+        "group": "coffee",
+        "logit": 3.843096067407874,
+        "signals": {
+          "a3_a0_ratio": 2.9424087389380493,
+          "a2_magnitude_pct": 0.39814200398141547,
+          "a0_snr": 10.791852151625921,
+          "bme_snr": 45.99204320372138
+        },
+        "decision": 1
+      },
+      "9d7d07d4-4c94-4951-8c0b-bd0a3ff751ed": {
+        "group": "coffee",
+        "logit": 6.51466691617459,
+        "signals": {
+          "a3_a0_ratio": 2.813662368639376,
+          "a2_magnitude_pct": 0.3970880211780428,
+          "a0_snr": 16.000000000000014,
+          "bme_snr": 60.02347022232134
+        },
+        "decision": 1
+      },
+      "b2be8095-9fce-45cf-9d00-1706bc4b79b5": {
+        "group": "coffee",
+        "logit": 1.007400802710479,
+        "signals": {
+          "a3_a0_ratio": 0.9779467096675133,
+          "a2_magnitude_pct": 0.06644518272425501,
+          "a0_snr": 9.000000000000044,
+          "bme_snr": 27.86587898601364
+        },
+        "decision": 1
+      },
+      "ed319df2-db69-4b3c-bf46-7e808424c97d": {
+        "group": "coffee",
+        "logit": 5.876278625948684,
+        "signals": {
+          "a3_a0_ratio": 3.9585911196800088,
+          "a2_magnitude_pct": 0.3309066843150161,
+          "a0_snr": 15.499999999999996,
+          "bme_snr": 50.41371431119086
+        },
+        "decision": 1
+      },
+      "ac2cf6e1-479a-417b-98d2-362e234904c0": {
+        "group": "person_coffee",
+        "logit": 0.6525389393491351,
+        "signals": {
+          "a3_a0_ratio": 0.6207429368239913,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 17.250000000000025,
+          "bme_snr": 14.18415339145454
+        },
+        "decision": -1
+      },
+      "06693edc-cae9-4f2a-ae98-1d32dc5377cc": {
+        "group": "air",
+        "logit": -0.9133666148317559,
+        "signals": {
+          "a3_a0_ratio": 0.13477088948787572,
+          "a2_magnitude_pct": 0.06693440428380441,
+          "a0_snr": 0.5000000000000189,
+          "bme_snr": 0.2697827517050322
+        },
+        "decision": 0
+      },
+      "fe95129a-c19f-46d1-938a-b4daaa65500f": {
+        "group": "person_proxy",
+        "logit": -0.5628097952003376,
+        "signals": {
+          "a3_a0_ratio": 1.63898117386491,
+          "a2_magnitude_pct": 0.06738544474393786,
+          "a0_snr": 4.499999999999985,
+          "bme_snr": 1.6338415885388717
+        },
+        "decision": 0
+      },
+      "130e8cee-ddf7-4964-abd2-1a1cce0d0a06": {
+        "group": "person_proxy",
+        "logit": -1.1629405241225608,
+        "signals": {
+          "a3_a0_ratio": 1.422402756116275,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 3.5000000000000218,
+          "bme_snr": 3.7893703080089507
+        },
+        "decision": 0
+      },
+      "36c75863-409a-4977-9c68-8ff65b14ca76": {
+        "group": "person_proxy",
+        "logit": -1.0758423141616653,
+        "signals": {
+          "a3_a0_ratio": 1.50021491510853,
+          "a2_magnitude_pct": 0.2691790040376753,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 3.1798651062937817
+        },
+        "decision": 0
+      },
+      "2e3f3d7e-db9a-4016-8274-9671e34aba8e": {
+        "group": "person_proxy",
+        "logit": -1.350314426211511,
+        "signals": {
+          "a3_a0_ratio": 0.9266183687777471,
+          "a2_magnitude_pct": 0.20174848688633606,
+          "a0_snr": 2.7499999999999925,
+          "bme_snr": 4.6931119678801565
+        },
+        "decision": 0
+      },
+      "f5a4e2a8-debf-4fc4-8887-67fa6dafeeb2": {
+        "group": "person_proxy",
+        "logit": -0.7684544343944557,
+        "signals": {
+          "a3_a0_ratio": 0.7367601246105875,
+          "a2_magnitude_pct": 0.13605442176871263,
+          "a0_snr": 7.000000000000005,
+          "bme_snr": 4.856818552217293
+        },
+        "decision": 0
+      },
+      "14b38d5f-1756-4e27-8058-591b6378041c": {
+        "group": "person_proxy",
+        "logit": -1.1134291428365568,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1a04df16-95bb-4647-a3eb-9f8fa69696ab": {
+        "group": "person_proxy",
+        "logit": -1.6321759863551084,
+        "signals": {
+          "a3_a0_ratio": 1.5927545284197242,
+          "a2_magnitude_pct": 0.20394289598911064,
+          "a0_snr": 0.0,
+          "bme_snr": 1.3461829869906512
+        },
+        "decision": 0
+      },
+      "5781753a-8243-43cf-9b70-fc86ce314db6": {
+        "group": "person_proxy",
+        "logit": -0.7723456162807611,
+        "signals": {
+          "a3_a0_ratio": 3.8013488657265473,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 1.5000000000000195,
+          "bme_snr": 0.4496740165317564
+        },
+        "decision": 0
+      },
+      "386a4b74-b699-475f-99c7-fccdb0022fbb": {
+        "group": "person_proxy",
+        "logit": -0.809612890544686,
+        "signals": {
+          "a3_a0_ratio": 1.4657142857143002,
+          "a2_magnitude_pct": 0.06666666666666919,
+          "a0_snr": 4.999999999999967,
+          "bme_snr": 2.015728141257759
+        },
+        "decision": 0
+      },
+      "2e476d97-243e-4238-b50a-afd0d08140d2": {
+        "group": "person_proxy",
+        "logit": -1.331816193642154,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06657789613848454,
+          "a0_snr": 3.0000000000000027,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "9af806bd-cbaf-4433-b28d-c899e372d061": {
+        "group": "person_proxy",
+        "logit": -1.7559977089286822,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.13289036544849037,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "ee9b8c11-a7d6-4de8-b921-21ebf5b6f209": {
+        "group": "air",
+        "logit": -1.7259767637868375,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0664010624170012,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "61dd06d0-1b95-471e-87ee-dc92111f4203": {
+        "group": "person_proxy",
+        "logit": -0.5308147769699496,
+        "signals": {
+          "a3_a0_ratio": 0.8584625460748712,
+          "a2_magnitude_pct": 0.06653359946773373,
+          "a0_snr": 8.500000000000025,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "976f08b4-5254-48bd-8eb2-e0860eef88ae": {
+        "group": "person_proxy",
+        "logit": -0.5136282056964718,
+        "signals": {
+          "a3_a0_ratio": 1.647398556136431,
+          "a2_magnitude_pct": 0.06657789613848454,
+          "a0_snr": 4.999999999999967,
+          "bme_snr": 1.6837433436762153
+        },
+        "decision": 0
+      },
+      "4d7bd16b-c290-497d-9d57-26798c315fce": {
+        "group": "person_proxy",
+        "logit": -1.7054350239668161,
+        "signals": {
+          "a3_a0_ratio": 0.7427581084426826,
+          "a2_magnitude_pct": 0.19986675549632363,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "a8a0257e-42de-4586-bd48-c5336e39d89c": {
+        "group": "person_proxy",
+        "logit": -1.237703306217321,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.13306719893546745,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "50652fcd-9757-4da6-aa35-a8d5630291da": {
+        "group": "person_proxy",
+        "logit": -2.6943694033041243,
+        "signals": {
+          "a3_a0_ratio": 1.2214076246334253,
+          "a2_magnitude_pct": 0.5401755570560437,
+          "a0_snr": 3.5000000000000218,
+          "bme_snr": 5.360759286678
+        },
+        "decision": 0
+      },
+      "8e380a7e-749f-445b-a5a2-057e91941b6b": {
+        "group": "person_proxy",
+        "logit": -2.090391018574404,
+        "signals": {
+          "a3_a0_ratio": 0.7609620991253716,
+          "a2_magnitude_pct": 0.16846361185984465,
+          "a0_snr": 5.000000000000004,
+          "bme_snr": 2.6902929193662874
+        },
+        "decision": 0
+      },
+      "b0024797-130c-44a8-a82b-1735ea7894ae": {
+        "group": "person_proxy",
+        "logit": -2.2355054636472413,
+        "signals": {
+          "a3_a0_ratio": 0.5658374312988134,
+          "a2_magnitude_pct": 0.27008777852803184,
+          "a0_snr": 5.0000000000000036,
+          "bme_snr": 5.017711727136764
+        },
+        "decision": 0
+      },
+      "0d415c2a-f6e2-410e-9243-5df53e2690a0": {
+        "group": "person_proxy",
+        "logit": -2.592841023876241,
+        "signals": {
+          "a3_a0_ratio": 0.18511008111239405,
+          "a2_magnitude_pct": 0.16926201760325624,
+          "a0_snr": 4.499999999999985,
+          "bme_snr": 1.0783308419322
+        },
+        "decision": 0
+      },
+      "619aa027-ec47-4c3d-a75f-391461a941f9": {
+        "group": "person_coffee",
+        "logit": -1.9030288636642954,
+        "signals": {
+          "a3_a0_ratio": 0.40279426668597457,
+          "a2_magnitude_pct": 0.10179843909060447,
+          "a0_snr": 5.000000000000004,
+          "bme_snr": 3.231719183364557
+        },
+        "decision": 0
+      },
+      "a0a71a45-f7da-47e2-a3a2-3998ab5c4141": {
+        "group": "coffee",
+        "logit": -2.0048186679444333,
+        "signals": {
+          "a3_a0_ratio": 0.5588921282799083,
+          "a2_magnitude_pct": 0.0683060109289441,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 4.682566669620088
+        },
+        "decision": 0
+      },
+      "265a41c2-bc88-46ec-8dd3-97500d67881b": {
+        "group": "coffee",
+        "logit": 0.2590804729622094,
+        "signals": {
+          "a3_a0_ratio": 1.5261218424962801,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 5.000000000000005,
+          "bme_snr": 10.492326912603675
+        },
+        "decision": 1
+      },
+      "92fe16cf-4077-4e42-8aee-2cb42648cdae": {
+        "group": "person_proxy",
+        "logit": -0.44125583619334396,
+        "signals": {
+          "a3_a0_ratio": 0.9946836425034802,
+          "a2_magnitude_pct": 0.33852403520649244,
+          "a0_snr": 6.99999999999997,
+          "bme_snr": 12.887223457729473
+        },
+        "decision": -1
+      },
+      "87f1f870-e847-4098-9914-2f1ec0b5b1af": {
+        "group": "person_proxy",
+        "logit": -0.5092365479469524,
+        "signals": {
+          "a3_a0_ratio": 2.1595850090342026,
+          "a2_magnitude_pct": 0.4037685060565229,
+          "a0_snr": 5.250000000000015,
+          "bme_snr": 12.55803689652175
+        },
+        "decision": 0
+      },
+      "6f528f4d-a0b7-49e0-bd72-6fda3c735075": {
+        "group": "person_proxy",
+        "logit": -1.042333277987567,
+        "signals": {
+          "a3_a0_ratio": 1.0245393827729223,
+          "a2_magnitude_pct": 0.40214477211795785,
+          "a0_snr": 6.499999999999987,
+          "bme_snr": 13.045788558308587
+        },
+        "decision": -1
+      },
+      "d978a7ab-1d40-4ad0-afdd-08bb47d24e39": {
+        "group": "person_proxy",
+        "logit": -1.3171100029543386,
+        "signals": {
+          "a3_a0_ratio": 0.9415393654524286,
+          "a2_magnitude_pct": 0.20053475935827655,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 1.9242070515909695
+        },
+        "decision": 0
+      },
+      "bace2132-b785-4669-acb2-fb1f729b3cb3": {
+        "group": "person_proxy",
+        "logit": -0.4978296586518938,
+        "signals": {
+          "a3_a0_ratio": 1.7464700996677842,
+          "a2_magnitude_pct": 0.2000000000000076,
+          "a0_snr": 3.499999999999985,
+          "bme_snr": 14.049946351834924
+        },
+        "decision": 0
+      },
+      "d77eb735-e689-46b3-aa2f-c850249a329a": {
+        "group": "person_proxy",
+        "logit": -0.362041466598088,
+        "signals": {
+          "a3_a0_ratio": 0.7058079355951686,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 2.5000000000000204,
+          "bme_snr": 7.333187483528898
+        },
+        "decision": 0
+      },
+      "99bb8009-ab91-4770-bbd4-7215bf2521d8": {
+        "group": "person_proxy",
+        "logit": -2.1406644801821972,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.26990553306343806,
+          "a0_snr": 10.500000000000028,
+          "bme_snr": 2.354683892594114
+        },
+        "decision": 0
+      },
+      "629baaad-8b80-4475-a7e5-e3d4cd759745": {
+        "group": "person_proxy",
+        "logit": -1.4957446057893442,
+        "signals": {
+          "a3_a0_ratio": 0.5779322256950078,
+          "a2_magnitude_pct": 0.20202020202020968,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 2.019185281479601
+        },
+        "decision": 0
+      },
+      "b83752c9-1aec-4c45-94bf-e438ebe1b90e": {
+        "group": "person_proxy",
+        "logit": -1.8435157123956278,
+        "signals": {
+          "a3_a0_ratio": 0.6308267370272684,
+          "a2_magnitude_pct": 0.33647375504709914,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 3.3582187288454586
+        },
+        "decision": 0
+      },
+      "56cb403e-0162-4a03-b715-5d2951138aa4": {
+        "group": "person_proxy",
+        "logit": -1.2450188128231465,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 1.4999999999999827,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "9951c7b6-510b-4426-9e57-c40f3f951b04": {
+        "group": "person_proxy",
+        "logit": -0.6643770351983734,
+        "signals": {
+          "a3_a0_ratio": 2.9164169164169054,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 2.0000000000000018,
+          "bme_snr": 1.8493281259988401
+        },
+        "decision": 0
+      },
+      "b5e3358a-2043-4d6a-9cea-9636e6d24dff": {
+        "group": "person_proxy",
+        "logit": -0.1605297148098111,
+        "signals": {
+          "a3_a0_ratio": 2.490756116461865,
+          "a2_magnitude_pct": 0.13413816230718148,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 5.675129119319105
+        },
+        "decision": 0
+      },
+      "896e8214-b8b7-4ccd-9242-1551acf6ae3f": {
+        "group": "person_proxy",
+        "logit": -0.03935989030650089,
+        "signals": {
+          "a3_a0_ratio": 1.4159677960416093,
+          "a2_magnitude_pct": 0.20147750167896694,
+          "a0_snr": 3.0000000000000027,
+          "bme_snr": 8.544021282154539
+        },
+        "decision": 0
+      },
+      "baeda884-f06d-4e20-8638-449a8b5f7f8b": {
+        "group": "person_proxy",
+        "logit": -1.1862433783700728,
+        "signals": {
+          "a3_a0_ratio": 0.21772559952952528,
+          "a2_magnitude_pct": 0.06715916722632895,
+          "a0_snr": 7.749999999999998,
+          "bme_snr": 1.0087939576861737
+        },
+        "decision": 0
+      },
+      "78514f22-723e-4f1a-ac78-a220cf9fb095": {
+        "group": "person_proxy",
+        "logit": -2.381253686203623,
+        "signals": {
+          "a3_a0_ratio": 0.3861068581384243,
+          "a2_magnitude_pct": 0.4688546550569303,
+          "a0_snr": 6.500000000000024,
+          "bme_snr": 1.6356925280651762
+        },
+        "decision": 0
+      },
+      "6e897d14-485c-40c9-9c3b-568fe2600c3f": {
+        "group": "person_proxy",
+        "logit": -1.3113485342138969,
+        "signals": {
+          "a3_a0_ratio": 1.2497901143876546,
+          "a2_magnitude_pct": 0.466977985323547,
+          "a0_snr": 6.500000000000024,
+          "bme_snr": 10.637672141215763
+        },
+        "decision": -1
+      },
+      "52ac7fdd-ba1f-4e99-b876-77631a43174b": {
+        "group": "person_proxy",
+        "logit": -0.6419283587590517,
+        "signals": {
+          "a3_a0_ratio": 0.7112905034196615,
+          "a2_magnitude_pct": 0.13333333333333838,
+          "a0_snr": 3.749999999999994,
+          "bme_snr": 3.692493880031077
+        },
+        "decision": 0
+      },
+      "c8a2007b-6d38-40b1-ae00-ce9190a4f771": {
+        "group": "person_proxy",
+        "logit": -0.3705947875307776,
+        "signals": {
+          "a3_a0_ratio": 3.5447600391772904,
+          "a2_magnitude_pct": 0.06680026720107134,
+          "a0_snr": 2.4999999999999836,
+          "bme_snr": 3.800873635807421
+        },
+        "decision": 0
+      },
+      "8b531818-86f1-4ec5-a727-736eb25ce551": {
+        "group": "person_proxy",
+        "logit": -2.1699258095932348,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.2643754130865734,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "d9586af0-c003-409e-96c0-59a04e2abb05": {
+        "group": "person_proxy",
+        "logit": -1.4577586097849604,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.03369272237196893,
+          "a0_snr": 0.0,
+          "bme_snr": 0.0
+        },
+        "decision": 0
+      },
+      "1757e823-8752-4413-b3f4-67a877c31b8c": {
+        "group": "coffee",
+        "logit": 1.6096003274879338,
+        "signals": {
+          "a3_a0_ratio": 3.084581934784349,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 3.2500000000000124,
+          "bme_snr": 20.451900246062916
+        },
+        "decision": 1
+      },
+      "83ad1c1b-35a8-4194-b477-697b247734ec": {
+        "group": "person_proxy",
+        "logit": -1.4325073018324148,
+        "signals": {
+          "a3_a0_ratio": 1.6107436359992062,
+          "a2_magnitude_pct": 0.5416384563304,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 4.118891800695509
+        },
+        "decision": 0
+      },
+      "47781bf5-5f05-4416-8332-8d0daaa6b4e6": {
+        "group": "person_proxy",
+        "logit": -1.4385389738735914,
+        "signals": {
+          "a3_a0_ratio": 0.3962014134275635,
+          "a2_magnitude_pct": 0.20297699594044774,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.539855064867609
+        },
+        "decision": 0
+      },
+      "6ad6a2c2-3577-408a-806b-25244f9cdf65": {
+        "group": "person_proxy",
+        "logit": -2.034857885781237,
+        "signals": {
+          "a3_a0_ratio": 0.45609280138767544,
+          "a2_magnitude_pct": 0.33806626098714626,
+          "a0_snr": 2.0000000000000018,
+          "bme_snr": 1.6340713191417653
+        },
+        "decision": 0
+      },
+      "f55453d6-aaab-4914-8003-d68f72e4e928": {
+        "group": "person_proxy",
+        "logit": -0.965066816976453,
+        "signals": {
+          "a3_a0_ratio": 2.0537142857142863,
+          "a2_magnitude_pct": 0.8801624915368924,
+          "a0_snr": 7.000000000000006,
+          "bme_snr": 15.84757751405448
+        },
+        "decision": -1
+      },
+      "4ed827a5-ccb2-44bb-9231-40f26cae60e2": {
+        "group": "person_proxy",
+        "logit": -1.4273755809269013,
+        "signals": {
+          "a3_a0_ratio": 0.7098236935565596,
+          "a2_magnitude_pct": 0.3378378378378306,
+          "a0_snr": 4.500000000000022,
+          "bme_snr": 3.3529876323848704
+        },
+        "decision": 0
+      },
+      "d3618888-3b39-4c74-b9fe-877b5bbc8f1a": {
+        "group": "person_proxy",
+        "logit": -0.739120963224802,
+        "signals": {
+          "a3_a0_ratio": 1.2914696813977347,
+          "a2_magnitude_pct": 0.40458530006742627,
+          "a0_snr": 7.000000000000005,
+          "bme_snr": 5.106845404690783
+        },
+        "decision": 0
+      },
+      "fbe083f7-f0be-4fe4-b820-d72db452a32b": {
+        "group": "person_proxy",
+        "logit": 1.3743402659706678,
+        "signals": {
+          "a3_a0_ratio": 1.7002207348333813,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 10.000000000000009,
+          "bme_snr": 21.595413904551013
+        },
+        "decision": 1
+      },
+      "a831857e-d092-4e99-801a-44f823e5f0d2": {
+        "group": "person_coffee",
+        "logit": 1.7011079584845175,
+        "signals": {
+          "a3_a0_ratio": 1.827153857329658,
+          "a2_magnitude_pct": 0.33852403520649244,
+          "a0_snr": 9.999999999999972,
+          "bme_snr": 9.586498879851307
+        },
+        "decision": 1
+      },
+      "d04e6b15-6bbf-4c05-bce3-7b57b96dba37": {
+        "group": "person_proxy",
+        "logit": -1.6361961403872605,
+        "signals": {
+          "a3_a0_ratio": 0.5244625738355795,
+          "a2_magnitude_pct": 0.47586675730795164,
+          "a0_snr": 11.499999999999991,
+          "bme_snr": 5.559507390832723
+        },
+        "decision": 0
+      },
+      "1088d9b9-321d-4a05-9ff1-b97fc5793bd2": {
+        "group": "person_proxy",
+        "logit": -3.8286586543979757,
+        "signals": {
+          "a3_a0_ratio": 6.135644517815385,
+          "a2_magnitude_pct": 1.0217983651226141,
+          "a0_snr": 1.2500000000000104,
+          "bme_snr": 21.492026509188886
+        },
+        "decision": 0
+      },
+      "d5235d9d-c50b-4db6-94fa-196f000c6102": {
+        "group": "person_proxy",
+        "logit": -2.212909777745214,
+        "signals": {
+          "a3_a0_ratio": 0.5258383636981138,
+          "a2_magnitude_pct": 0.5449591280653956,
+          "a0_snr": 18.499999999999996,
+          "bme_snr": 18.187075902234106
+        },
+        "decision": 0
+      },
+      "7e174545-a7ff-463b-9bb3-0b27e3a625fc": {
+        "group": "person_proxy",
+        "logit": -3.425814238464489,
+        "signals": {
+          "a3_a0_ratio": 3.0990367657034277,
+          "a2_magnitude_pct": 0.8191126279863591,
+          "a0_snr": 2.6979630379063475,
+          "bme_snr": 4.664016933945517
+        },
+        "decision": 0
+      },
+      "71b6fde2-3b80-4725-aec9-0ca554ce3e90": {
+        "group": "person_coffee",
+        "logit": -2.048597077605496,
+        "signals": {
+          "a3_a0_ratio": 1.5778368293096576,
+          "a2_magnitude_pct": 0.6143344709897642,
+          "a0_snr": 7.756643733980858,
+          "bme_snr": 14.815668546721119
+        },
+        "decision": 0
+      },
+      "64c2db31-077f-4bdf-94db-0b305638b727": {
+        "group": "person_coffee",
+        "logit": 3.804190099065816,
+        "signals": {
+          "a3_a0_ratio": 2.833075734157643,
+          "a2_magnitude_pct": 0.680272108843543,
+          "a0_snr": 11.25000000000002,
+          "bme_snr": 49.55741447529662
+        },
+        "decision": 1
+      },
+      "b6a36294-9786-442b-9bd9-07e2560188c0": {
+        "group": "person_proxy",
+        "logit": -3.234818364729057,
+        "signals": {
+          "a3_a0_ratio": 0.03653051024580999,
+          "a2_magnitude_pct": 0.7560137457044552,
+          "a0_snr": 6.499999999999988,
+          "bme_snr": 4.018403690736421
+        },
+        "decision": 0
+      },
+      "20f8e038-1ec3-485f-8238-dc0682dd98f2": {
+        "group": "person_proxy",
+        "logit": -1.6678443897831672,
+        "signals": {
+          "a3_a0_ratio": 1.5782903934491814,
+          "a2_magnitude_pct": 0.48010973936899654,
+          "a0_snr": 3.000000000000002,
+          "bme_snr": 3.495464663195207
+        },
+        "decision": 0
+      },
+      "c7188e5e-900f-4329-8598-950c28253383": {
+        "group": "person_proxy",
+        "logit": -2.2123580651327606,
+        "signals": {
+          "a3_a0_ratio": 1.2348039703880724,
+          "a2_magnitude_pct": 0.684462696783031,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 7.335952697380759
+        },
+        "decision": 0
+      },
+      "1e82c692-3a4f-448c-83b1-812594ad5014": {
+        "group": "person_proxy",
+        "logit": -1.2364322336961677,
+        "signals": {
+          "a3_a0_ratio": 1.551316984559502,
+          "a2_magnitude_pct": 0.1369863013698682,
+          "a0_snr": 1.499999999999983,
+          "bme_snr": 1.1217535752188663
+        },
+        "decision": 0
+      },
+      "912b40f6-a327-485d-b79b-1a36b3f7d993": {
+        "group": "person_proxy",
+        "logit": -1.9999541869955055,
+        "signals": {
+          "a3_a0_ratio": 0.4724713556194461,
+          "a2_magnitude_pct": 0.44535799931483044,
+          "a0_snr": 5.250000000000013,
+          "bme_snr": 3.3510025647428963
+        },
+        "decision": 0
+      },
+      "d7eaa1dc-f1dc-41f6-b332-d9d1d9f38e17": {
+        "group": "person_proxy",
+        "logit": -1.2782594685229345,
+        "signals": {
+          "a3_a0_ratio": 1.988802336903601,
+          "a2_magnitude_pct": 0.7801418439716187,
+          "a0_snr": 8.000000000000007,
+          "bme_snr": 7.902532371646257
+        },
+        "decision": -1
+      },
+      "533aa57e-7657-4ead-8458-152fd5265bae": {
+        "group": "person_proxy",
+        "logit": -1.6000355928860666,
+        "signals": {
+          "a3_a0_ratio": 1.302219434862903,
+          "a2_magnitude_pct": 0.5657708628005663,
+          "a0_snr": 4.499999999999986,
+          "bme_snr": 24.120765833673726
+        },
+        "decision": 0
+      },
+      "e2fa1697-d43e-4120-8842-148b0138cfea": {
+        "group": "person_proxy",
+        "logit": -1.2776586616683088,
+        "signals": {
+          "a3_a0_ratio": 1.2255847953216354,
+          "a2_magnitude_pct": 0.7072135785007131,
+          "a0_snr": 7.4999999999999885,
+          "bme_snr": 20.69820966663278
+        },
+        "decision": -1
+      },
+      "a1e3e398-66c0-4d6b-b118-1bbec6ae6fb8": {
+        "group": "person_proxy",
+        "logit": -1.7171966101155625,
+        "signals": {
+          "a3_a0_ratio": 0.82808567012586,
+          "a2_magnitude_pct": 0.4595263343937752,
+          "a0_snr": 3.499999999999984,
+          "bme_snr": 19.67642267397114
+        },
+        "decision": 0
+      }
+    },
+    "v2": {
+      "n": 90,
+      "tp": 10,
+      "fn": 3,
+      "fp_air": 0,
+      "fp_proxy": 4,
+      "tn": 64,
+      "uncertain_positive": 0,
+      "uncertain_negative": 9,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.9
+    }
+  },
+  "nov07": {
+    "v3": {
+      "n": 16,
+      "tp": 1,
+      "fn": 2,
+      "fp_air": 0,
+      "fp_proxy": 0,
+      "tn": 0,
+      "uncertain_positive": 6,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.625
+    },
+    "trials": {
+      "dc9ba10c-1b9d-4843-b7e7-03cba846d677": {
+        "group": "unknown",
+        "logit": -1.3656444079464414,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.06648936170213018,
+          "a0_snr": 4.0000000000000036,
+          "bme_snr": 0.16874130701669576
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "02bdd2ff-e1f8-4ab9-a659-dede13e570ef": {
+        "group": "unknown",
+        "logit": -2.2418519410056934,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 0.07494341771962662,
+          "bme_snr": 0.0
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "ee56cde0-b0cd-4a7e-9010-8508c136e378": {
+        "group": "unknown",
+        "logit": -1.584696159776759,
+        "signals": {
+          "a3_a0_ratio": 0.06994818652848964,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 4.046944556859721,
+          "bme_snr": 0.0
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "5a6a71ca-c7f3-4bbb-8575-d0117d918698": {
+        "group": "unknown",
+        "logit": -1.9422561510170784,
+        "signals": {
+          "a3_a0_ratio": 0.06789312308365866,
+          "a2_magnitude_pct": 0.2680965147453185,
+          "a0_snr": 11.500000000000066,
+          "bme_snr": 3.0212133477980037
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "3597e89a-cd3c-45de-9a29-26d7a3986013": {
+        "group": "unknown",
+        "logit": -1.4387280464778862,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 9.000000000000046,
+          "bme_snr": 0.0
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "9424e67e-e9a1-45ff-9dc9-4fee94684798": {
+        "group": "unknown",
+        "logit": -1.3925037261082711,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 5.395926075812563,
+          "bme_snr": 0.22503375762599467
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "aa150e05-3fe1-48c7-882a-367d7bdb1e2f": {
+        "group": "coffee",
+        "logit": 0.8920771926438436,
+        "signals": {
+          "a3_a0_ratio": 1.673896954789839,
+          "a2_magnitude_pct": 0.06688963210702595,
+          "a0_snr": 14.000000000000014,
+          "bme_snr": 15.219817047169894
+        },
+        "decision": 1,
+        "reason": null
+      },
+      "aeba65a8-ea56-4fc4-9dc9-f761838de7ec": {
+        "group": "person_coffee",
+        "logit": -1.6483462466848988,
+        "signals": {
+          "a3_a0_ratio": 0.26986076705071627,
+          "a2_magnitude_pct": 0.2670226969292491,
+          "a0_snr": 10.750000000000002,
+          "bme_snr": 9.381083847793679
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      },
+      "a730e8b7-9cda-4b3b-b53b-09344b903e62": {
+        "group": "ambient",
+        "logit": -1.3941115250592115,
+        "signals": {
+          "a3_a0_ratio": 1.4485708080656088,
+          "a2_magnitude_pct": 0.06675567423231228,
+          "a0_snr": 2.023472278429819,
+          "bme_snr": 0.0
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "0500f321-0624-4270-9cda-4df2a0ad4864": {
+        "group": "person_coffee",
+        "logit": -1.7252210015096017,
+        "signals": {
+          "a3_a0_ratio": 0.0,
+          "a2_magnitude_pct": 0.19986675549632363,
+          "a0_snr": 12.50000000000003,
+          "bme_snr": 3.0258526527441125
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "23ca2bb5-4ba6-4758-8022-fa1d0779bacc": {
+        "group": "person_coffee",
+        "logit": -1.4556259104417832,
+        "signals": {
+          "a3_a0_ratio": 0.7413113695090446,
+          "a2_magnitude_pct": 0.332889480692403,
+          "a0_snr": 8.999999999999972,
+          "bme_snr": 8.182461053176217
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      },
+      "104fd3f0-8eea-4289-a572-d33178c21517": {
+        "group": "person_coffee",
+        "logit": -1.0301820344078316,
+        "signals": {
+          "a3_a0_ratio": 0.43383119752541066,
+          "a2_magnitude_pct": 0.19986675549632363,
+          "a0_snr": 8.43113449345709,
+          "bme_snr": 7.3374875882509265
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      },
+      "2ab3b414-e11c-4fa4-be8a-b9a30f8a21ba": {
+        "group": "coffee",
+        "logit": -0.7184418072731196,
+        "signals": {
+          "a3_a0_ratio": 0.6463217196814466,
+          "a2_magnitude_pct": 0.06653359946771402,
+          "a0_snr": 15.499999999999995,
+          "bme_snr": 8.381963127606703
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      },
+      "8240f075-b39f-461a-80c8-4972d52425ef": {
+        "group": "coffee",
+        "logit": -1.0323240737262989,
+        "signals": {
+          "a3_a0_ratio": 0.15627137341423192,
+          "a2_magnitude_pct": 0.06653359946771402,
+          "a0_snr": 12.499999999999956,
+          "bme_snr": 11.376459367849009
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      },
+      "b7d8323e-aa8f-4f0a-8727-0033b5ab1108": {
+        "group": "coffee",
+        "logit": -1.1421430012761875,
+        "signals": {
+          "a3_a0_ratio": 0.12065783103364709,
+          "a2_magnitude_pct": 0.0,
+          "a0_snr": 6.070416835289477,
+          "bme_snr": 3.8098182996699
+        },
+        "decision": 0,
+        "reason": null
+      },
+      "7ab1c386-561c-48db-9340-73616b7298ad": {
+        "group": "coffee",
+        "logit": -1.0310657812855373,
+        "signals": {
+          "a3_a0_ratio": 0.22987042996888749,
+          "a2_magnitude_pct": 0.06657789613848454,
+          "a0_snr": 13.827060569270724,
+          "bme_snr": 6.25913565701682
+        },
+        "decision": -1,
+        "reason": "COFFEE_LIKE_RESPONSE_WITH_NEGATIVE_LOGIT"
+      }
+    },
+    "v2": {
+      "n": 16,
+      "tp": 1,
+      "fn": 2,
+      "fp_air": 0,
+      "fp_proxy": 0,
+      "tn": 0,
+      "uncertain_positive": 6,
+      "uncertain_negative": 0,
+      "uncertain_unlabeled": 0,
+      "coverage": 0.625
+    }
+  }
+}

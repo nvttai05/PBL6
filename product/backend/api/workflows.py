@@ -14,6 +14,7 @@ from ..models import DeviceSession, InferenceResult, Measurement, OdorSample, Pe
 from ..schemas import StrictInput
 from ..security import admin_user, csrf_user, current_user, db_session
 from ..services.backup import create_backup, restore_backup
+from ..lists import page
 
 router=APIRouter(prefix='/api/v1')
 
@@ -79,10 +80,11 @@ def bad_request(error):raise HTTPException(409,str(error))
 
 
 @router.get('/persons')
-def people(user: User=Depends(current_user),db: Session=Depends(db_session)):
-    query=select(Person)
+def people(user: User=Depends(current_user),db: Session=Depends(db_session),q:str='',offset:int=0,limit:int=200,paged:bool=False):
+    query=select(Person).where(Person.status!='DELETED')
     if user.role!='ADMIN':query=query.where(Person.owner_id==user.id)
-    return [view(p) for p in db.scalars(query.order_by(Person.created_at.desc()).limit(200))]
+    if q.strip():query=query.where(or_(Person.display_name.icontains(q.strip(),autoescape=True),Person.code.icontains(q.strip(),autoescape=True)))
+    return page(db,query.order_by(Person.created_at.desc(),Person.id),view,offset,limit,paged)
 
 
 @router.post('/persons',status_code=201)
@@ -97,7 +99,11 @@ def person_create(data:PersonInput,user:User=Depends(csrf_user),db:Session=Depen
 
 @router.patch('/persons/{identifier}')
 def person_update(identifier:str,data:PersonInput,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    actor_id=user.id
+    db.rollback();db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+    user=db.get(User,actor_id)
     person=owned(db,Person,identifier,user)
+    if person.status=='DELETED':raise HTTPException(409,'Hồ sơ đã xóa')
     if not data.display_name.strip():raise HTTPException(422,'Tên không được trống')
     person.display_name=data.display_name.strip();person.consent=data.consent
     person.status='ACTIVE' if data.consent else 'REVOKED'
@@ -107,20 +113,41 @@ def person_update(identifier:str,data:PersonInput,user:User=Depends(csrf_user),d
     db.commit();return view(person)
 
 
+@router.delete('/persons/{identifier}')
+def person_delete(identifier:str,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    actor_id,actor_role=user.id,user.role
+    # Same lock ordering as enrollment creation; serialize reference/AI commits in DB.
+    with request.app.state.station.lock:
+        db.rollback();db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+        person=db.get(Person,identifier)
+        if not person or (actor_role!='ADMIN' and person.owner_id!=actor_id):raise HTTPException(404,'Không tìm thấy hồ sơ')
+        if person.status=='DELETED':return {'status':'DELETED','id':identifier}
+        pending=db.scalar(select(Measurement.id).where(Measurement.person_id==identifier,
+            Measurement.status.in_(('CREATED','CAPTURING','FINALIZING','PENDING_SYNC'))))
+        if pending:raise HTTPException(409,'Hồ sơ đang có lượt đăng ký. Hãy hoàn tất hoặc hủy lượt trước khi xóa.')
+        person.status='DELETED';person.consent=False
+        for sample in db.scalars(select(OdorSample).where(OdorSample.reference_person_id==identifier,OdorSample.reference_status=='REGISTERED')):
+            sample.reference_status='REVOKED';sample.qc={**sample.qc,'ai_ready':False}
+        db.add(SystemLog(actor_id=actor_id,action='PERSON_DELETED',message=json.dumps({'person_id':identifier},ensure_ascii=False)))
+        db.commit()
+        return {'status':'DELETED','id':identifier}
+
+
 @router.get('/persons/{identifier}/reference-options')
 def reference_options(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session),
-                      q:str='',offset:int=0,mode:str=''):
+                      q:str='',offset:int=0,mode:str='',limit:int=100):
     person=owned(db,Person,identifier,user)
+    if person.status=='DELETED':raise HTTPException(404,'Hồ sơ đã xóa')
     mode=mode or {'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
     if mode not in ('SIMULATED','EMULATED','HARDWARE') or offset<0:raise HTTPException(422,'Chế độ hoặc phân trang không hợp lệ')
     base=select(OdorSample).where(OdorSample.owner_id==person.owner_id,OdorSample.mode==mode)
     eligible=base.where(OdorSample.process_status=='COMPLETE',OdorSample.finalized.is_(True),
         or_(OdorSample.reference_person_id.is_(None),OdorSample.reference_person_id==person.id))
-    if q:eligible=eligible.where(OdorSample.display_name.contains(q,autoescape=True))
-    rows=list(db.scalars(eligible.order_by(OdorSample.created_at.desc(),OdorSample.id).offset(offset).limit(101)))
+    if q.strip():eligible=eligible.where(OdorSample.display_name.icontains(q.strip(),autoescape=True))
+    if not 1<=limit<=100:raise HTTPException(422,'Phân trang không hợp lệ')
+    listing=page(db,eligible.order_by(OdorSample.created_at.desc(),OdorSample.id),view,offset,limit,True)
     active=db.scalars(base.where(OdorSample.reference_person_id==person.id,OdorSample.reference_status=='REGISTERED'))
-    return {'samples':[view(s) for s in rows[:100]],'active_samples':[view(s) for s in active],
-            'mode':mode,'offset':offset,'has_more':len(rows)>100}
+    return {**listing,'samples':listing['items'],'active_samples':[view(s) for s in active],'mode':mode}
 
 
 @router.post('/persons/{identifier}/reference')
@@ -173,11 +200,13 @@ def measure(data:MeasureInput,request:Request,user:User=Depends(csrf_user)):
 
 
 @router.get('/measurements')
-def measurements(user:User=Depends(current_user),db:Session=Depends(db_session),offset:int=0):
+def measurements(user:User=Depends(current_user),db:Session=Depends(db_session),offset:int=0,q:str='',status:str='',limit:int=100,paged:bool=False):
     if offset<0:raise HTTPException(422,'Invalid offset')
-    q=select(Measurement)
-    if user.role!='ADMIN':q=q.where(Measurement.owner_id==user.id)
-    return [view(m) for m in db.scalars(q.order_by(Measurement.created_at.desc(),Measurement.id).offset(offset).limit(100))]
+    query=select(Measurement)
+    if user.role!='ADMIN':query=query.where(Measurement.owner_id==user.id)
+    if q.strip():query=query.where(or_(Measurement.draft_name.icontains(q.strip(),autoescape=True),Measurement.auto_name.icontains(q.strip(),autoescape=True)))
+    if status:query=query.where(Measurement.status==status)
+    return page(db,query.order_by(Measurement.created_at.desc(),Measurement.id),view,offset,limit,paged)
 
 
 @router.get('/measurements/{identifier}')
@@ -212,18 +241,32 @@ def cancel(identifier:str,request:Request,user:User=Depends(csrf_user),db:Sessio
 
 
 @router.get('/samples')
-def samples(user:User=Depends(current_user),db:Session=Depends(db_session),q:str='',status:str='',offset:int=0):
+def samples(request:Request,user:User=Depends(current_user),db:Session=Depends(db_session),q:str='',status:str='',offset:int=0,
+            eligible_for_inference:bool=False,limit:int=100,paged:bool=False):
     if offset<0:raise HTTPException(422,'Invalid offset')
     query=select(OdorSample)
     if user.role!='ADMIN':query=query.where(OdorSample.owner_id==user.id)
-    if q:query=query.where(OdorSample.display_name.contains(q,autoescape=True))
+    if q.strip():query=query.where(OdorSample.display_name.icontains(q.strip(),autoescape=True))
     if status:query=query.where(OdorSample.reference_status==status)
-    return [view(s,user.role=='ADMIN') for s in db.scalars(query.order_by(OdorSample.created_at.desc(),OdorSample.id).offset(offset).limit(100))]
+    if eligible_for_inference:
+        mode={'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
+        query=query.where(OdorSample.finalized.is_(True),OdorSample.process_status=='COMPLETE',OdorSample.mode==mode)
+    return page(db,query.order_by(OdorSample.created_at.desc(),OdorSample.id),lambda s:view(s,user.role=='ADMIN'),offset,limit,paged)
 
 
 @router.get('/samples/{identifier}')
-def sample_detail(identifier:str,user:User=Depends(current_user),db:Session=Depends(db_session)):
-    return view(owned(db,OdorSample,identifier,user),user.role=='ADMIN')
+def sample_detail(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session)):
+    s=owned(db,OdorSample,identifier,user)
+    mode={'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
+    return {**view(s,user.role=='ADMIN'),'eligible_for_inference':s.finalized and s.process_status=='COMPLETE' and s.mode==mode}
+
+
+@router.get('/samples/{identifier}/eligibility')
+def sample_eligibility(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session)):
+    s=owned(db,OdorSample,identifier,user)
+    mode={'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
+    if not s.finalized or s.process_status!='COMPLETE' or s.mode!=mode:raise HTTPException(409,'Mẫu chưa hoàn chỉnh hoặc khác chế độ hiện tại')
+    return view(s,user.role=='ADMIN')
 
 
 @router.patch('/samples/{identifier}')
@@ -242,6 +285,8 @@ def revoke(identifier:str,user:User=Depends(csrf_user),db:Session=Depends(db_ses
 def infer(identifier:str,data:InferInput,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
     s=owned(db,OdorSample,identifier,user)
     if not s.finalized or s.process_status!='COMPLETE':raise HTTPException(409,'Chỉ chạy AI trên mẫu COMPLETE đã chốt')
+    mode={'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[request.app.state.settings.mode]
+    if data.task in ('IDENTIFICATION','COFFEE') and s.mode!=mode:raise HTTPException(409,'Mẫu khác chế độ hiện tại')
     if data.idempotency_key.startswith('auto:'):raise HTTPException(422,'Idempotency key dành cho hệ thống')
     if data.task=='REFERENCE':
         data.target_person_id=s.reference_person_id

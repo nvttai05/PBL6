@@ -8,7 +8,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import delete, func, select, text
+from sqlalchemy import delete, func, select, text, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -21,6 +21,7 @@ from .security import (COOKIE, DUMMY_HASH, AuthLimiter, admin_user, csrf_for,
 from .services.measurement import StationService
 from .services.ai import AIService
 from .api.workflows import router
+from .lists import page
 
 
 def audit(db, actor, action, message):
@@ -182,7 +183,7 @@ def create_app(settings: Settings | None = None):
         rows = db.scalars(select(Measurement).where(Measurement.owner_id == user.id).order_by(Measurement.created_at.desc()).limit(5))
         return {"display_name": user.display_name, "samples": count(OdorSample), "measurements": count(Measurement),
                 "reference_samples": count(OdorSample, OdorSample.reference_status == 'REGISTERED'),
-                "persons": count(Person), "recent_measurements": [{"id": m.id, "name": m.draft_name or m.auto_name, "status": m.status} for m in rows],
+                "persons": count(Person, Person.status!='DELETED'), "recent_measurements": [{"id": m.id, "name": m.draft_name or m.auto_name, "status": m.status} for m in rows],
                 "stage": 7, "ai_status": request.app.state.ai.status(), "station_status": request.app.state.station.state}
 
     @app.get("/api/v1/models/status")
@@ -194,15 +195,17 @@ def create_app(settings: Settings | None = None):
         return {"accounts": db.scalar(select(func.count()).select_from(User)),
                 "active_sessions": db.scalar(select(func.count()).select_from(AuthSession).where(AuthSession.expires_at > int(time.time()))),
                 "samples": db.scalar(select(func.count()).select_from(OdorSample)),
-                "persons": db.scalar(select(func.count()).select_from(Person)),
+                "persons": db.scalar(select(func.count()).select_from(Person).where(Person.status!='DELETED')),
                 "station_status": request.app.state.station.state, "stage": 7,
                 "hardware_enabled": settings.hardware_enabled, "ai_status": request.app.state.ai.status()}
 
-    @app.get("/api/v1/admin/users", response_model=list[UserView])
-    def admin_accounts(_: User = Depends(admin_user), db: Session = Depends(db_session), offset: int = 0):
-        if offset < 0:
-            raise HTTPException(422, "Offset không hợp lệ")
-        return list(db.scalars(select(User).order_by(User.created_at, User.id).offset(offset).limit(50)))
+    @app.get("/api/v1/admin/users")
+    def admin_accounts(_: User = Depends(admin_user), db: Session = Depends(db_session), offset: int = 0,
+                       q: str = '', status: str = '', limit: int = 50, paged: bool = False):
+        query=select(User)
+        if q.strip():query=query.where(or_(User.display_name.icontains(q.strip(),autoescape=True),User.username.icontains(q.strip(),autoescape=True)))
+        if status:query=query.where(User.status==status)
+        return page(db,query.order_by(User.created_at,User.id),public_user,offset,limit,paged)
 
     @app.patch("/api/v1/admin/users/{user_id}/status", response_model=UserView, dependencies=[Depends(admin_user)])
     def account_status(user_id: str, data: AccountStatus, actor: User = Depends(csrf_user), db: Session = Depends(db_session)):
@@ -219,10 +222,13 @@ def create_app(settings: Settings | None = None):
         return user
 
     @app.get("/api/v1/admin/logs")
-    def logs(_: User = Depends(admin_user), db: Session = Depends(db_session)):
-        rows = db.scalars(select(SystemLog).order_by(SystemLog.created_at.desc(), SystemLog.id).limit(30))
-        return [{"id": row.id, "action": row.action, "message": row.message,
-                 "actor_id": row.actor_id, "created_at": row.created_at} for row in rows]
+    def logs(_: User = Depends(admin_user), db: Session = Depends(db_session), q: str = '', action: str = '',
+             offset: int = 0, limit: int = 30, paged: bool = False):
+        query=select(SystemLog)
+        if q.strip():query=query.where(or_(SystemLog.message.icontains(q.strip(),autoescape=True),SystemLog.action.icontains(q.strip(),autoescape=True)))
+        if action:query=query.where(SystemLog.action==action)
+        return page(db,query.order_by(SystemLog.created_at.desc(),SystemLog.id),
+            lambda row:{'id':row.id,'action':row.action,'message':row.message,'actor_id':row.actor_id,'created_at':row.created_at},offset,limit,paged)
 
     app.include_router(router)
 

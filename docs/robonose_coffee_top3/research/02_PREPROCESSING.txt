@@ -1,0 +1,28 @@
+QC and signal preprocessing
+
+The existing S3 input contract verifies robonose.dataset.v1, one trial ID,
+HARDWARE, ordered BASELINE/EXPOSURE, the s3_bringup_300_100_t2h2p4.v1 profile
+and PWM 80%. Baseline and exposure must span at least 50 and 105 seconds,
+respectively. Required channels have at least 90% valid readings in each
+phase and no time gap above 3 seconds. BME also requires fresh, valid gas,
+stable heater and a new reading. Each window needs 80% of expected 1 Hz points.
+
+A0–A3 use 100*(x-b)/abs(b); b is the positive median baseline. BME uses
+100*ln(x/b) and needs positive resistance. Invalid values are not imputed.
+The windows are [0,15), [15,35), [35,55), [55,75), [75,95), [95,115).
+Peak uses the maximum signed median, with the BME sign reversed at pooling.
+Low SNR does not invalidate a sample. Robust noise uses max(1.4826*MAD, floor),
+with 2 ADC counts for analog and 0.1 in the BME log-response units.
+
+RH/T, baseline median/MAD/slope, and recovery residual are recorded for
+investigation. Recovery is relative to the baseline with at least 10 valid
+tail points. A route change can contribute to residual. V6A uses no correction
+for humidity or temperature. Prior V3/V4 research on RH/T did not show a
+consistent gain; these data alone do not identify a causal humidity effect.
+
+Binary benchmark threshold is zero for all candidates. Review uses the
+pre-existing V4 threshold of 6, fixed for comparison. Sensor-ablation models
+without A0 or BME omit this review so the removed sensor remains absent.
+The code refits weights, feature scaling and Q scales inside each fold.
+Input windows and formulas are fixed. Whole-phase contrasts, fixed W3,
+lag, A2 magnitude and sustained response are compared independently.

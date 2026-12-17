@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { useList, ListToolbar, ListState, Pagination } from './lists'
+import { useSearchParams } from 'react-router-dom'
 import { api, ApiError, setCsrf } from './api'
 import { Empty, Glyph, Mark } from './components'
 import type { AuditLog, Auth, User } from './types'
@@ -112,14 +114,17 @@ function useLoad<T>(path: string) {
 function PageTitle({ title, text }: { title: string; text: string }) { return <div className="page-title"><div><span className="eyebrow">ROBONOSE WORKSPACE</span><h1>{title}</h1><p>{text}</p></div></div> }
 function ErrorBox({ error }: { error: string }) { return error ? <p className="error" role="alert">{error}</p> : null }
 function Accounts() {
-  const { data, error, reload } = useLoad<User[]>('/admin/users'), [actionError, setActionError] = useState(''), [pending, setPending] = useState('')
-  async function toggle(u: User) { setPending(u.id); setActionError(''); try { await api(`/admin/users/${u.id}/status`, 'PATCH', { status: u.status === 'ACTIVE' ? 'DISABLED' : 'ACTIVE' }); reload() } catch (e) { setActionError((e as Error).message) } finally { setPending('') } }
-  return <><PageTitle title="Quản lý tài khoản" text="Tài khoản người dùng và quyền truy cập vào hệ thống sản phẩm." /><ErrorBox error={error || actionError} /><section className="panel table-wrap"><table><caption>Tối đa 50 tài khoản đầu tiên · USER mới không được tự cấp quyền ADMIN</caption><thead><tr><th>Tên hiển thị</th><th>Đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>{data?.map(u => <tr key={u.id}><td><strong>{u.display_name}</strong></td><td>{u.username}</td><td>{u.role}</td><td><span className={`badge ${u.status === 'ACTIVE' ? 'green' : 'amber'}`}>{u.status === 'ACTIVE' ? 'Hoạt động' : 'Đã khóa'}</span></td><td>{u.role === 'ADMIN' ? <span className="muted">Được bảo vệ</span> : <button className="button subtle" disabled={pending === u.id} onClick={() => toggle(u)}>{u.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở lại'}</button>}</td></tr>)}</tbody></table></section></>
+  const [params] = useSearchParams()
+  const list = useList<User>('/admin/users', { status: params.get('account_filter') || '' }, 'account_')
+  const [error, setError] = useState(''), [pending, setPending] = useState('')
+  async function toggle(u: User) { setPending(u.id); setError(''); try { await api(`/admin/users/${u.id}/status`, 'PATCH', { status: u.status === 'ACTIVE' ? 'DISABLED' : 'ACTIVE' }); list.reload() } catch (e) { setError((e as Error).message) } finally { setPending('') } }
+  return <><PageTitle title="Quản lý tài khoản" text="Danh sách tài khoản trong hệ thống." /><ErrorBox error={error} /><section className="panel table-wrap"><ListToolbar label="Tìm tài khoản" value={list.term} onChange={list.setSearch}><label>Trạng thái<select value={list.filter} onChange={e => list.setFilter(e.target.value)}><option value="">Tất cả</option><option value="ACTIVE">Hoạt động</option><option value="DISABLED">Đã khóa</option></select></label></ListToolbar><ListState loading={list.loading} error={list.error} empty={!list.data?.items.length} retry={list.reload} />
+    <table><thead><tr><th>Tên hiển thị</th><th>Đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>{list.data?.items.map(u => <tr key={u.id}><td><strong>{u.display_name}</strong></td><td>{u.username}</td><td>{u.role}</td><td>{u.status === 'ACTIVE' ? 'Hoạt động' : 'Đã khóa'}</td><td>{u.role === 'ADMIN' ? 'Được bảo vệ' : <button className="button subtle" disabled={pending === u.id} onClick={() => toggle(u)}>{u.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở lại'}</button>}</td></tr>)}</tbody></table><Pagination data={list.data} offset={list.offset} onChange={list.setOffset} disabled={list.loading} /></section></>
 }
 
 function Logs() {
-  const { data, error } = useLoad<AuditLog[]>('/admin/logs')
-  return <><PageTitle title="Nhật ký hệ thống" text="30 sự kiện gần nhất: tài khoản, thiết bị, lượt lỗi và backup." /><ErrorBox error={error} /><section className="panel">{data?.length ? <div className="audit-list">{data.map(l => <article key={l.id}><span className="audit-icon"><Glyph kind="shield" /></span><div><strong>{l.message}</strong><small>{l.action}</small></div><time>{new Date(l.created_at * 1000).toLocaleString('vi-VN')}</time></article>)}</div> : <Empty title="Chưa có sự kiện">Nhật ký xuất hiện khi có thao tác hệ thống.</Empty>}</section></>
+  const list = useList<AuditLog>('/admin/logs', {}, 'log_')
+  return <><PageTitle title="Nhật ký hệ thống" text="Tìm sự kiện theo nội dung hoặc loại thao tác." /><section className="panel"><ListToolbar label="Tìm sự kiện" value={list.term} onChange={list.setSearch} /><ListState loading={list.loading} error={list.error} empty={!list.data?.items.length} retry={list.reload} /><div className="audit-list">{list.data?.items.map(l => <article key={l.id}><span className="audit-icon"><Glyph kind="shield" /></span><div><strong>{l.message}</strong><small>{l.action}</small></div><time>{new Date(l.created_at * 1000).toLocaleString('vi-VN')}</time></article>)}</div><Pagination data={list.data} offset={list.offset} onChange={list.setOffset} disabled={list.loading} /></section></>
 }
 
 function Account() {

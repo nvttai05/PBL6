@@ -20,6 +20,8 @@ from sqlalchemy import select
 
 def main():
     real='--real' in sys.argv
+    lists='--lists' in sys.argv
+    if lists and real:raise ValueError('Choose one isolated scenario')
     run=ROOT/'runtime/product/simple_user_e2e'/secrets.token_hex(5);run.mkdir(parents=True)
     with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
     adapter='plugin:product.ai_extensions.gallery_z_bme:GalleryZBMEAI' if real else 'mock'
@@ -31,6 +33,18 @@ def main():
     migrate(settings.database_path);password=secrets.token_urlsafe(24)
     bootstrap_admin(settings,'simpleadmin','Product E2E',password)
     query_id=''
+    if lists:
+        from test_lists_delete import seed_list
+        from product.backend.models import OdorSample
+        engine=make_engine(settings.database_path)
+        with sessions(engine)() as db:
+            owner=db.scalar(select(User).where(User.username=='simpleadmin'))
+            ids=seed_list(db,owner.id)
+            db.get(OdorSample,ids[1]).display_name='sample1'
+            db.get(OdorSample,ids[2]).display_name='Tai_xacminh02'
+            for i in range(25):db.add(Person(owner_id=owner.id,display_name=f'List person {i:02}',code='LIST'+str(i),consent=True,created_at=i+1))
+            db.commit()
+        engine.dispose()
     if real:
         from test_gallery_ai import gallery_sample
         from legacy_fixture import seed_sample
@@ -47,6 +61,7 @@ def main():
     env=dict(os.environ,ROBONOSE_PRODUCT_CONFIG=str(config),ROBONOSE_E2E_URL=f'http://127.0.0.1:{port}',
         ROBONOSE_E2E_PASSWORD=password,ROBONOSE_SIMPLE_REAL='1' if real else '0',ROBONOSE_SIMPLE_QUERY=query_id,
         ROBONOSE_E2E_OUTPUT=str(run/'artifacts'),ROBONOSE_E2E_REPORT=str(run/'results.json'))
+    if lists:env['ROBONOSE_LISTS_E2E']='1'
     env.pop('ROBONOSE_PRODUCT_SIMULATION',None);env['PATH']=str(node)+os.pathsep+env.get('PATH','')
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with (run/'server.log').open('w',encoding='utf-8') as log:
@@ -60,8 +75,8 @@ def main():
                 except OSError:time.sleep(.1)
             else:raise RuntimeError('Readiness timed out')
             result=subprocess.run([str(node/'node.exe'),str(ROOT/'product/frontend/node_modules/@playwright/test/cli.js'),
-                'test','simple-user.spec.ts'],cwd=ROOT/'product/frontend',env=env)
-            latest=ROOT/'runtime/product/simple_user_e2e'/('real-latest.json' if real else 'mock-latest.json')
+                'test','lists-profiles.spec.ts' if lists else 'simple-user.spec.ts'],cwd=ROOT/'product/frontend',env=env)
+            latest=ROOT/'runtime/product/simple_user_e2e'/('lists-latest.json' if lists else 'real-latest.json' if real else 'mock-latest.json')
             latest.write_text(json.dumps({'run':str(run),'exit_code':result.returncode}),encoding='utf-8')
             print('Desktop E2E artifacts:',run)
             return result.returncode

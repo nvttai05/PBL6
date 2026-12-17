@@ -1,0 +1,35 @@
+COFFEE V6 RESEARCH RESULT
+
+V6A preserves V5 recall of 11/13 on both grouped protocols while reducing
+proxy positives from 3 to 1 on held-out days and from 4 to 2 on held-out
+sessions. All three baseline/final configurations give 0/9 air positives
+at threshold 0. The nested chooser reaches 11/13 with 2 proxy positives in
+each protocol. V6A is frozen for trial use; keep V5 as the peak-only baseline.
+
+The dominant limitation remains the weak-response domain. Relative to V5,
+V6A makes no additional correct positive calls at threshold zero. It withdraws
+positive calls for proxy cases 2c4cf4d2 and 6209dffd. Both need independent
+label confirmation. fbe083f7 stays positive despite the new contrasts.
+V6A retains the V5 rescue of 71b6fde2 and misses 619aa027 and a0a71a45.
+The V6A historical score on 07/11 remains 1/9; review flags six and two remain
+definite negative calls. This historical day was excluded from fit and selection.
+
+Combined A2/A3/BME information matters most for the demonstrated trade-off.
+Without BME or A3, recall falls and proxy errors rise. Removing A2 adds many
+proxy errors. Keep A1 because removal loses one true positive by day even
+though it slightly reduces proxy positives by session. Synchronized D2
+(BME against A0) gives the clearest gain in the targeted feature ablation.
+Adding absolute A2, window lag or explicit agreement did not improve on
+V6A's counts. Fixed W3 and full-phase contrast yield more proxy positives.
+
+Stress holdouts give V6A binary TP of 7/9, 9/10 and 3/7, matching V5 recall.
+The largest remaining setback is the 3/7 pair when only one positive day
+is represented in train. The diagnostic matched-FP curve is not a source
+of deployment thresholds. Proxy labels and archive reuse limit conclusions.
+Prioritize confirmed same-person matched controls and weak positives at
+several known sample amounts in a day held outside development. Record
+sample timing and carryover controls. Compare under a pre-locked policy.
+
+See the existing coffee/README.md for the full decision table, per-case
+discussion and foregrounded limitations. Detailed outputs and the frozen
+artifact are in this directory. V1–V5, web, firmware and raw were not edited.
