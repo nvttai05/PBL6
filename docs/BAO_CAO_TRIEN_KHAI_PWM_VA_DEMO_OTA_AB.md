@@ -42,3 +42,23 @@ Bản ghi trạm 15:28:13 ngày 18/12/2026 ghi firmware `3.1.0 / usb_irq_handoff
 ## Còn chờ trước khi áp dụng production
 
 Xác minh board và bộ Tools/FQBN/core từ hồ sơ nạp thành công, chuẩn bị bộ phục hồi tương ứng, kiểm dải chạy bơm/driver/nguồn, xây BIN/ELF, nạp và nghiệm thu trong cửa sổ bảo trì được duyệt. Chuẩn bị trust production, managed updater và A ở OFF/drained trước buổi demo. Quy trình web A → B → A chỉ cập nhật ứng dụng Pi. Firmware 3.2.0 đã nghiệm thu một lần có thể giữ xuyên suốt khi chuyển ứng dụng. Đây là yêu cầu tương thích đã kiểm trên emulator, chưa là chứng nhận trên hardware thật.
+
+## Chuẩn bị production ngày 19/12/2026
+
+| Hạng mục | Trạng thái và bằng chứng |
+| --- | --- |
+| Web chính | Backend CLI hiện tại vẫn dùng loopback 8001 và Caddy chạy trên HTTPS cổng 443. Lúc kiểm tra không có updater lắng nghe 8011, mô tả unit production chưa được cài, không thấy thư mục trust production và không có tty mở bởi backend. DB không ghi phiên ACTIVE hoặc AI PENDING/RUNNING tại lúc chụp. Điều kiện này phải kiểm lại ngay trước cutover. |
+| Backup production | Đã tạo snapshot SQLite bằng SQLite backup API, kiểm schema `0003_model_selection`, integrity và foreign keys. Backup theo cơ chế Product đã đọc 85 file thuộc cây dữ liệu, đối chiếu danh sách/size/mtime ổn định trước và sau. Đã restore thử trong thư mục cô lập, kiểm file theo hash và DB integrity. Archive, snapshot và config gốc có quyền truy cập riêng trong `production-ota-prepared/private`. Log bằng chứng ở `production-ota-prepared/evidence/backup-restore-check.json`. Cần chụp backup cuối sau khi backend cũ dừng trước cutover. |
+| Managed A | Seed `baseline / 0.7.30` đã tạo trong `production-ota-prepared/managed-candidate`, đối chiếu file với BUILD_MANIFEST. Test lifespan trên bản DB đã restore chạy ở mode simulation, trạm OFFLINE, Gallery/F2/V6A sẵn sàng. Model RESCNN trong seed khớp bytes model đang cấu hình về artifact, metadata và weights. Seed giữ đường DB/raw/log/backup/extension thực, HTTPS cookie/origin, timing và LED của hiện trạng. Chưa chạy seed trên DB/thiết bị production. |
+| Updater / reverse proxy | Updater đã cài venv riêng bằng wheel offline và hash, qua pip check. Hai user unit được verify với executable ứng viên. Ứng viên Caddy qua validate và kiểm route, có proxy Admin loopback 8011, chặn public access đến health nội bộ, giữ route HTTPS cũ và fallback backend 8001. Chưa thay service/route production. |
+| Ký B | Bộ `robonose-pwm-b-0.7.34-WINDOWS-SIGNING-KIT.zip` được tạo tại thư mục artifact. Backend payload đối chiếu với tag `ota/pwm-b-0.7.34`; frontend build và lock giữ bytes đã test. Công cụ đã chạy thử đầy đủ với khóa Ed25519 dùng một lần rồi xóa khóa thử. Bộ kit chỉ chứa mã ký, payload, các manifest compatibility và changelog. Chưa có public fingerprint production đã xác nhận hoặc ZIP có chữ ký production. |
+| Firmware | Full sketch và source cũ đã kiểm hash. Không thấy artifact khôi phục xác minh từ lần nạp thật hoặc Arduino CLI/core tương ứng trên Pi. Release firmware đang có mặc định 80–80%, bước 1%. Chưa có dải phần cứng được duyệt, BIN board thật, nạp hay PWM thật. |
+| Nghiệm thu cuối | OTA A → B → A đã có bằng chứng staging. Production chờ xác nhận cửa sổ bảo trì và SSH dự phòng, public key/ZIP REHEARSAL, và thông tin phần cứng nếu muốn nghiệm thu PWM thật. |
+
+### Phát hành và cutover
+
+Bản B REHEARSAL và DEMO cùng payload version `0.7.34`. Release ID riêng để nghiệm thu bằng bản REHEARSAL rồi giữ ID của DEMO trước lần upload chính thức. Updater từ chối ID đã tồn tại. Các hash payload cần đối chiếu với BUILD_MANIFEST trước activation.
+
+Khi đủ đầu vào, đối chiếu lại config và an toàn ngay trước khi dừng backend, xác nhận không có AI/lượt thu/writer/serial hoạt động. Sau khi dừng backend cũ, tạo backup cuối. Dùng quy trình chuyển lần đầu trong `deploy/pi/updater/README.md` với seed đã kiểm, kho Torch CPU đã xác minh, public key đúng fingerprint và hai unit chạy bằng user pi. Kích hoạt backend A trước, kiểm health loopback và điều kiện OFFLINE, sau đó kích hoạt updater và route Caddy. Kiểm trang quản lý đòi đăng nhập Admin và health nội bộ bị chặn qua HTTPS. Giữ config/Caddyfile gốc cùng đường chạy backend cũ để phục hồi nếu cutover lỗi.
+
+Nếu upload bị chặn, xem key ID, hash ZIP, release ID và trạng thái trạm trước khi thử lại. Nếu MCU thiếu capability hoặc bounds chưa khớp, UI B khóa thanh PWM và luồng 80% vẫn khả dụng. ACK lỗi hoặc timeout cần kiểm log/telemetry, không coi giá trị đã chọn là giá trị đã áp.

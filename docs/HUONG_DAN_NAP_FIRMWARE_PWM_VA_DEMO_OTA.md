@@ -69,3 +69,32 @@ Get-FileHash .\robonose-pwm-b-0.7.34-STAGING.zip -Algorithm SHA256
 3. Mở A, vào **Thiết bị & tín hiệu → Phiên thiết bị**, kiểm 80% và giao diện chưa có slider. Kết thúc an toàn. Xác nhận OFF, writer đã flush và serial đã được trả.
 4. Mở **Quản lý phiên bản → Kiểm tra gói → Cập nhật**. Đối chiếu release ID thực, job thành công và health. B khởi động ở OFFLINE. Mở phiên bằng tay, thấy màu nút mới và khối PWM. Chọn một mức đã nghiệm thu, bấm **Áp dụng**, đối chiếu giá trị ESP32 xác nhận. **Về 80%** để phục hồi mức mặc định. Trong simulation slider bị khóa.
 5. Nếu có lượt demo thu hoặc vệ sinh, kiểm yêu cầu đồng thời bị khóa, ESP32 về 80% và có telemetry mới trước START. Sau khi kết thúc phiên và xác nhận OFF, mở **Quản lý phiên bản → Quay lại bản ổn định**. Kiểm lại release A, không slider và 80% khi mở phiên tiếp theo. Trong đoạn demo này, các thao tác cập nhật diễn ra trên web và firmware MCU giữ nguyên.
+
+## Ký B cho web chính trên laptop Windows
+
+Lấy `robonose-pwm-b-0.7.34-WINDOWS-SIGNING-KIT.zip` và `WINDOWS-SIGNING-KIT.sha256` ở thư mục artifact trên Pi. Kiểm SHA-256 trên laptop rồi giải nén. Bộ này chỉ cần Python 3.11 và OpenSSL 3. Bên trong có các file payload đã test và công cụ ký gốc. Dùng khóa production đang được chủ hệ thống quản lý nếu đã có. Nếu tạo khóa mới, chạy từ PowerShell.
+
+```powershell
+$KeyDir = Join-Path $env:LOCALAPPDATA 'RoboNoseKeys'
+New-Item -ItemType Directory -Force $KeyDir | Out-Null
+$Private = Join-Path $KeyDir 'release-private.pem'
+$Public = Join-Path $KeyDir 'robonose-prod-2026.pem'
+if ((Test-Path $Private) -or (Test-Path $Public)) { throw 'Đã có file khóa. Xác nhận và tái sử dụng cặp khóa hiện có.' }
+openssl genpkey -algorithm Ed25519 -aes-256-cbc -out $Private
+if ($LASTEXITCODE -ne 0) { throw 'Không tạo được khóa' }
+openssl pkey -in $Private -pubout -out $Public
+if ($LASTEXITCODE -ne 0) { throw 'Không xuất được public key' }
+Get-FileHash $Public -Algorithm SHA256
+```
+
+Mở PowerShell trong thư mục `signing-kit` đã giải nén. Chuẩn bị mật khẩu để nhập khi OpenSSL hỏi, công cụ ký hiện có giới hạn 15 giây cho mỗi lần gọi OpenSSL. Không đặt mật khẩu trong lệnh hoặc file log.
+
+```powershell
+$KeyDir = Join-Path $env:LOCALAPPDATA 'RoboNoseKeys'
+$Public = Join-Path $KeyDir 'robonose-prod-2026.pem'
+py -3.11 .\sign_b.py --private-key (Join-Path $KeyDir 'release-private.pem') --public-key $Public --output-dir .\signed
+if ($LASTEXITCODE -ne 0) { throw 'Ký hoặc kiểm chữ ký chưa thành công' }
+Get-FileHash .\signed\*.zip -Algorithm SHA256
+```
+
+Chuyển file **public** `robonose-prod-2026.pem` và ZIP `robonose-pwm-b-0.7.34-PRODUCTION-REHEARSAL.zip` lên Pi, rồi đối chiếu SHA-256 PEM với số hiển thị trên laptop qua kênh quản trị. Giữ khóa riêng trên laptop. ZIP `robonose-pwm-b-0.7.34-PRODUCTION-DEMO.zip` để sẵn trên laptop. Hai gói có cùng version, code, assets và các hash payload, với release ID lần lượt `pi-pwm-b-0.7.34-check` và `pi-pwm-b-0.7.34`. Updater hiện chặn ID đã tồn tại, vì vậy dùng REHEARSAL để nghiệm thu, rollback về A rồi giữ gói DEMO chưa từng upload vào hệ thống cho buổi trình diễn.
