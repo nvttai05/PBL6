@@ -8,12 +8,13 @@ import uuid
 from .config import Config
 from .simulated import SimDevice
 from .state import StateMachine
-from .usb_protocol import CHANNEL_MAP, FIRMWARE, PROFILE_ID, PROTOCOL
+from .usb_protocol import (CHANNEL_MAP, FIRMWARE, PROFILE_ID, PROTOCOL, PWM_CAPABILITY,
+                           PWM_FIRMWARE, PWM_REVISION, valid_pwm)
 from .schema import SCHEMA
 
 
 class EmulatedTransport:
-    def __init__(self,clock,split_size=4096):
+    def __init__(self,clock,split_size=4096, *, pwm_profile=None):
         self.clock=clock; self.config=Config(); self.state=StateMachine(self.config)
         self.sim=SimDevice(self.config,'emulator',clock)
         self.boot_id='emulated-boot-1'; self.session_id=''
@@ -24,13 +25,15 @@ class EmulatedTransport:
         self.cache_session=''
         self.drop_ack_verbs=set(); self.drop_first_ack=set(); self.hello_changes={}
         self.sample_errors={}; self.latched=False; self.samples_enabled=True
+        self.pwm_profile=pwm_profile; self.pwm_revision=0
 
     def _common(self,kind):
         return {'type':kind,'protocol':PROTOCOL,'schema':SCHEMA,'mode':'HARDWARE',
                 'boot_id':self.boot_id,'session_id':self.session_id,'device_ms':round(self.clock.now()*1000)}
 
     def context(self):
-        return {**self.state.context(self.clock.now()),'device_ms':round(self.clock.now()*1000),
+        pwm={'pwm_revision':self.pwm_revision} if self.pwm_profile else {}
+        return {**pwm,**self.state.context(self.clock.now()),'device_ms':round(self.clock.now()*1000),
             'phase_started_ms':round(self.state.phase_started*1000),
             'deadline_ms':None if self.state.deadline is None else round(self.state.deadline*1000),
             'trial_index':self.state.trial_count,'trial_status':self.state.trial.status if self.state.trial else 'ACTIVE',
@@ -38,6 +41,14 @@ class EmulatedTransport:
             'recovery_s':self.state.durations['recovery']}
 
     def hello(self):
+        pwm={}
+        if self.pwm_profile:
+            low,high,step=self.pwm_profile
+            pwm=dict(firmware_version=PWM_FIRMWARE,firmware_revision=PWM_REVISION,
+                     serial_transport='idf_usb_serial_jtag',serial_ready=True,serial_init_error=0,
+                     serial_irq_diagnostics_available=True,serial_irq_owned_mask=12,
+                     serial_irq_enabled_before=4,serial_irq_pending_before=0,serial_irq_enabled_after_init=4,
+                     pump_pwm_capability=PWM_CAPABILITY,pump_pwm_min=low,pump_pwm_max=high,pump_pwm_step=step)
         return {**self._common('hello'),**self.context(),'firmware_version':FIRMWARE,
             'firmware_kind':'robonose_dataset_s3','device_id':'EMULATED-NOT-A-BOARD','channel_map':CHANNEL_MAP,
             'begin_ticket':self.begin_ticket,
@@ -52,7 +63,7 @@ class EmulatedTransport:
             'sensors_initialized':True,'sensors_ready':True,'output_ready':True,'fault_latched':self.latched,
             'pump_pin':5,'valve_pin':4,'pump_pwm_hz':1000,'pump_pwm_bits':10,
             'valve_off_air_path':'FILTERED_AIR','valve_on_air_path':'SAMPLE',
-            'sample_interval_ms':1000,'lease_ms':15000,'reset_reason':'EMULATED',**self.hello_changes}
+            'sample_interval_ms':1000,'lease_ms':15000,'reset_reason':'EMULATED',**pwm,**self.hello_changes}
 
     def inject(self,packet):
         with self.lock:
@@ -130,8 +141,16 @@ class EmulatedTransport:
             accepted=True; reason='accepted'
         elif session!=self.session_id:
             reason='session_mismatch'
-        elif verb=='PING' and (self.state.pwm==80 or self.state.phase=='OFF'):
+        elif verb=='PING' and (self.state.pwm==80 or self.state.phase=='OFF'
+                              or (self.state.phase=='MONITOR' and valid_pwm(self.state.pwm,self.pwm_profile))):
             self.heartbeat=now; accepted=True; reason='accepted'
+        elif verb=='SET_PWM' and self.pwm_profile:
+            pct=int(argument) if argument and len(argument)<=3 and argument.isascii() and argument.isdecimal() else None
+            if self.state.phase=='MONITOR' and not self.sample_errors and valid_pwm(pct,self.pwm_profile):
+                self.pwm_revision+=int(self.state.pwm!=pct)
+                self.state.pwm=pct; accepted=True; reason='accepted'
+        elif verb=='START' and self.state.pwm!=80:
+            reason='start_requires_pwm_80'
         elif verb=='STATUS':
             accepted=True; reason='accepted'
         elif verb=='MARK':
