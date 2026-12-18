@@ -119,3 +119,57 @@ def test_new_hello_rejects_wrong_revision_bounds_or_irq():
                        ('serial_irq_enabled_after_init',512),('pump_pwm_pct',70)]:
         with pytest.raises(ProtocolError):
             validate_hello({**hello,name:value})
+
+
+@pytest.mark.parametrize('purpose',['COFFEE','MAINTENANCE'])
+def test_station_before_start_resets_duty_with_real_queue(tmp_path,monkeypatch,purpose):
+    from sqlalchemy import select
+    from product.backend.cli import bootstrap_admin
+    from product.backend.database import make_engine, migrate, sessions
+    from product.backend.models import User
+    from product.backend.services.measurement import StationService
+    from robonose_s3 import serial_device
+
+    transports=[]
+    def transport(_):
+        from robonose_s3.clock import Clock
+        em=EmulatedTransport(Clock(),pwm_profile=BOUNDS)
+        transports.append(em)
+        return em
+    monkeypatch.setattr(serial_device,'open_serial_transport',transport)
+    settings=replace(Settings(),mode='hardware',hardware_enabled=True,serial_port='EMULATOR-ONLY',
+                     database_path=tmp_path/'db.sqlite3',data_root=tmp_path/'data',
+                     pump_pwm_bounds=BOUNDS)
+    migrate(settings.database_path)
+    bootstrap_admin(settings,'operator','Test operator','staging-test-password')
+    engine=make_engine(settings.database_path)
+    session_factory=sessions(engine)
+    with session_factory() as db:
+        operator=db.scalar(select(User).where(User.username=='operator'))
+        db.expunge(operator)
+
+    station=StationService(settings,session_factory)
+    try:
+        station.open()
+        station.gateway.wait(lambda s: station.pwm.reason(s) is None,timeout=8)
+        with station.lock:
+            job=station.pwm.submit(operator.id,'first-test-pwm',70)
+        station.gateway.wait(lambda s:station.pwm.latest.state=='APPLIED' and s['pump_pwm_pct']==70,timeout=7)
+        assert station.pwm.latest.id==job['id']
+        with station.lock:
+            if purpose=='MAINTENANCE':
+                station.clean(1,operator,'test-clean-1')
+            else:
+                station.create(operator,purpose,None,'','test-capture-1')
+            with pytest.raises(ValueError):
+                station.pwm.submit(operator.id,'second-test-pwm',75)
+        phase='WAIT_NAME' if purpose=='MAINTENANCE' else 'BASELINE'
+        snapshot=station.gateway.wait(lambda s:s['phase']==phase,timeout=10)
+        assert snapshot['pump_pwm_pct']==80
+        commands=[line.decode().strip().split()[3:] for line in transports[0].writes if line.startswith(b'@')]
+        assert commands.index(['SET_PWM','70']) < commands.index(['SET_PWM','80'])
+        assert commands.index(['SET_PWM','80']) < next(i for i, cmd in enumerate(commands) if cmd and cmd[0]=='START')
+        assert any(row['phase']=='MONITOR' and row['pump_pwm_pct']==70 for row in snapshot['history'])
+    finally:
+        station.shutdown()
+        engine.dispose()

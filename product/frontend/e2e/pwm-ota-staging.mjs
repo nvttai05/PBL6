@@ -76,12 +76,12 @@ try {
   console.log('PASS Admin rollback B→A with same login and no slider')
   if (process.env.ROBONOSE_PWM_SKIP_FORCED_FAILURE !== '1') {
     await post.goto('/admin/updates/')
-  await post.locator('#package').setInputFiles(join(lab,'health-fail.zip'))
-  await post.getByRole('button',{name:'Kiểm tra gói'}).click()
-  await expect.poll(async () => (await release()).jobs[0]?.state,{timeout:480000}).toBe('READY')
-  await post.getByRole('button',{name:'Cập nhật',exact:true}).click()
-  await expect.poll(async () => (await release()).jobs[0]?.state,{timeout:150000}).toBe('ROLLED_BACK')
-  expect((await release()).actual).toBe('baseline')
+    await post.locator('#package').setInputFiles(join(lab,'health-fail.zip'))
+    await post.getByRole('button',{name:'Kiểm tra gói'}).click()
+    await expect.poll(async () => (await release()).jobs[0]?.state,{timeout:480000}).toBe('READY')
+    await post.getByRole('button',{name:'Cập nhật',exact:true}).click()
+    await expect.poll(async () => (await release()).jobs[0]?.state,{timeout:150000}).toBe('ROLLED_BACK')
+    expect((await release()).actual).toBe('baseline')
     console.log('PASS signed candidate with invalid frontend health automatically rolled back to A under the same DB')
   }
 } finally {
