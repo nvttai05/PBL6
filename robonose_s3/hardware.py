@@ -12,7 +12,7 @@ from .quality import evaluate
 from .schema import COLUMNS, SCHEMA, DEVICES
 from .serial_device import SerialDevice
 from .state import HELP
-from .usb_protocol import ProtocolError, SAMPLE_PHASES
+from .usb_protocol import ProtocolError, SAMPLE_PHASES, valid_pwm
 
 
 class DeviceState:
@@ -25,7 +25,7 @@ class DeviceState:
 
 
 class HardwareEngine:
-    def __init__(self,config,clock,recorder,options,transport_factory=None):
+    def __init__(self,config,clock,recorder,options,transport_factory=None, *, allow_pwm=False):
         self.config,self.clock,self.recorder=config,clock,recorder
         if config.sampling_hz != 1:
             raise ValueError('Hardware firmware v1 requires the approved 1 Hz profile')
@@ -40,6 +40,7 @@ class HardwareEngine:
         self.trials={}; self.finalizations={}
         self.last_event_epoch=0; self.highest_ingested=0; self.anchor=None
         self.hardware_config_hash=None; self.pending=None; self.pending_text=''
+        self.pwm_scan=None; self.pwm_reply=None; self.pwm_host_id=None
         self.startup='HANDSHAKE'; self.preflight_seq=None; self.started=clock.now()
         self.fault_reason=None; self.shutdown_count=0; self.quit_requested=False
         self.bad_scans=0; self.errors=0; self.stale=0
@@ -47,7 +48,7 @@ class HardwareEngine:
         self.last_ui_read=clock.now(); self.last_control_tick=clock.now()
         self.quality=evaluate([],0,config)
         self.device=SerialDevice(options,recorder.session_id,clock,
-            lambda payload:recorder.submit('wire',payload),self.healthy,transport_factory)
+            lambda payload:recorder.submit('wire',payload),self.healthy,transport_factory,allow_pwm=allow_pwm)
         self.device.start()
 
     @property
@@ -104,8 +105,10 @@ class HardwareEngine:
         self._update_context(packet)
 
     def _update_context(self,packet):
-        key=(packet.get('context_epoch',0),packet.get('device_ms',0))
-        current=(self.context['context_epoch'],self.context['device_ms'])
+        def order(frame):
+            return (frame['context_epoch'], frame.get('pwm_revision',0), frame['device_ms'])
+        key=order(packet)
+        current=order(self.context)
         if key>=current:
             self.context=dict(packet)
             if not self.fault_reason:
@@ -185,6 +188,10 @@ class HardwareEngine:
         self.errors+=sum(packet[f'{sensor}_status']=='ERROR' for sensor in DEVICES)
         self.stale+=sum(packet[f'{sensor}_status']=='STALE' for sensor in DEVICES)
         scan_healthy=all(packet[f'{sensor}_fresh'] and packet[f'{sensor}_valid'] for sensor in DEVICES)
+        if 'pwm_revision' in packet:
+            fields=('boot_id','session_id','phase','context_epoch','pwm_revision','pump_pwm_pct','seq')
+            self.pwm_scan=({**{key:packet[key] for key in fields},'received':self.clock.now()}
+                           if scan_healthy and not packet['context_straddled'] else None)
         self.bad_scans=0 if scan_healthy else self.bad_scans+1
         if self.startup=='PREFLIGHT' and self.preflight_seq is None and scan_healthy:
             self.preflight_seq=packet['seq']; self.recorder.submit('sync',{})
@@ -249,6 +256,8 @@ class HardwareEngine:
                     if not result['accepted']:
                         raise ProtocolError('BEGIN rejected: '+result['reason'])
                     self.startup='ACTIVE'
+                if self.pending.verb=='SET_PWM':
+                    self.pwm_reply={**result,'host_id':self.pwm_host_id}
                 if result['accepted'] and self.pending.verb=='MARK':
                     self._event('marker',effective_mono_s=result['applied_ms']/1000,
                                 text=self.pending_text.partition(' ')[2],request_id=self.pending.request_id)
@@ -301,6 +310,17 @@ class HardwareEngine:
             if command=='quit' and not argument:
                 self.quit_requested=True; self.device.priority_off()
                 return {**result,'accepted':None,'reason':'priority OFF requested; awaiting MCU confirmation'}
+            if command=='set_pwm':
+                pct=int(argument) if len(argument)<=3 and argument.isascii() and argument.isdecimal() else None
+                bounds=self.device.pwm_profile if self.device.allow_pwm else None
+                if (not self.command_ready or self.state.phase!='MONITOR' or not self.healthy()
+                        or not valid_pwm(pct,bounds) or self.device.off_requested.is_set()):
+                    self.pwm_reply={'host_id':request_id,'accepted':False,'reason':'pwm_not_ready'}
+                    return {**result,'reason':'pwm_not_ready'}
+                self.pwm_host_id=request_id
+                self.pending=self.device.request('SET_PWM',str(pct),'MONITOR')
+                self.pending_text=text
+                return {**result,'accepted':None,'reason':'awaiting MCU PWM ACK'}
             verbs={'start':'BASELINE','expose':'EXPOSURE','recover':'RECOVERY','finish':'WAIT_NAME',
                    'abort':'WAIT_NAME','next':'MONITOR','pause':'OFF','resume':'MONITOR',
                     'extend':'RECOVERY','mark':None,'configure':'MONITOR'}
@@ -365,7 +385,11 @@ class HardwareEngine:
             'errors':self.errors,'stale':self.stale,'heartbeat_healthy':self.healthy(),
             'simulated_heartbeat_healthy':False,'startup':self.startup,
             'off_confirmed':self.device.off_acknowledged,'fault':self.fault_reason,
-            'device_info':device_info}
+            'device_info':device_info,'pwm_profile':self.device.pwm_profile,
+            'pwm_revision':packet.get('pwm_revision'),'pwm_scan':self.pwm_scan,
+            'pwm_reply':self.pwm_reply,'session_id':self.recorder.session_id,
+            'pwm_heartbeat':self.device.last_ping_ack is not None and self.clock.now()-self.device.last_ping_ack<5,
+            'pwm_scan_fresh':self.pwm_scan is not None and self.clock.now()-self.pwm_scan['received']<3}
 
     def note_ui_read(self):
         self.last_ui_read=self.clock.now()

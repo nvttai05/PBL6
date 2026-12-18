@@ -7,7 +7,10 @@ from .schema import COLUMNS, DEVICES, SCHEMA
 
 PROTOCOL="robonose.usb.v1"
 FIRMWARE="3.1.0"
-SUPPORTED_FIRMWARE={"3.0.0", FIRMWARE}
+PWM_FIRMWARE="3.2.0"
+PWM_REVISION="pump_pwm_monitor.v5"
+PWM_CAPABILITY="pump_pwm_monitor_v1"
+SUPPORTED_FIRMWARE={"3.0.0", FIRMWARE, PWM_FIRMWARE}
 SAFE_LEGACY_REVISIONS={"usb_irq_handoff.v3", "session_durations.v4"}
 PROFILE_ID="s3_bringup_300_100_t2h2p4.v1"
 CHANNEL_MAP=','.join(f'{key}={value}' for key,value in CHANNELS.items())
@@ -86,7 +89,29 @@ def require(packet,key,expected):
         raise ProtocolError(f'{key}: expected {expected!r}, received {packet.get(key)!r}')
 
 
+def pwm_bounds(hello):
+    if hello.get('firmware_version') != PWM_FIRMWARE:
+        return None
+    require(hello,'firmware_revision',PWM_REVISION)
+    require(hello,'pump_pwm_capability',PWM_CAPABILITY)
+    low,high,step=(hello.get('pump_pwm_'+key) for key in ('min','max','step'))
+    if (any(type(value) is not int for value in (low,high,step))
+            or not (1<=low<=80<=high<=100 and 1<=step<=100)
+            or (80-low)%step or (high-low)%step):
+        raise ProtocolError('Invalid MCU PWM bounds')
+    return (low,high,step)
+
+
+def valid_pwm(pct,bounds):
+    return type(pct) is int and bounds is not None and bounds[0]<=pct<=bounds[1] and (pct-bounds[0])%bounds[2]==0
+
+
 def validate_hello(packet, initial=True):
+    bounds=pwm_bounds(packet)
+    if bounds is not None:
+        validate_context(packet,None if initial else bounds,revised=True)
+        if packet.get('serial_transport') not in ('idf_usb_serial_jtag','arduino_usb_otg_cdc','arduino_uart'):
+            raise ProtocolError('Unrecognized transport for PWM firmware')
     if packet.get('firmware_version') not in SUPPORTED_FIRMWARE:
         raise ProtocolError(f"firmware_version: expected one of {sorted(SUPPORTED_FIRMWARE)!r}, received {packet.get('firmware_version')!r}")
     if (packet.get('firmware_version') == '3.0.0'
@@ -118,7 +143,7 @@ def validate_hello(packet, initial=True):
         for key,value in {'profile_readback_ok':True,'os_t_applied':2,'os_h_applied':2,
                           'os_p_applied':4,'heater_applied_ms':100}.items():
             require(packet,key,value)
-    if (packet.get('firmware_revision')=='usb_irq_handoff.v3'
+    if (packet.get('firmware_revision') in ('usb_irq_handoff.v3',PWM_REVISION)
         and packet.get('serial_transport')=='idf_usb_serial_jtag'):
         for key,value in {'serial_ready':True,'serial_init_error':0,
                           'serial_irq_diagnostics_available':True,'serial_irq_owned_mask':12}.items():
@@ -132,7 +157,7 @@ def validate_hello(packet, initial=True):
     return bool(packet.get('output_ready') and packet.get('sensors_initialized') and packet.get('profile_readback_ok'))
 
 
-def validate_context(packet):
+def validate_context(packet, bounds=None, revised=False):
     phase=packet.get('phase')
     if phase not in PHASES:
         raise ProtocolError('Unknown phase')
@@ -145,7 +170,13 @@ def validate_context(packet):
     if packet.get('valve_energized') is not (phase in SAMPLE_PHASES):
         raise ProtocolError('Phase/valve mismatch')
     require(packet,'air_path_commanded','SAMPLE' if phase in SAMPLE_PHASES else 'FILTERED_AIR')
-    require(packet,'pump_pwm_pct',0 if phase in ('OFF','CLOSED','ERROR') else 80)
+    if revised and (type(packet.get('pwm_revision')) is not int or not 0<=packet['pwm_revision']<=0xffffffff):
+        raise ProtocolError('Invalid PWM revision')
+    pct=packet.get('pump_pwm_pct')
+    if not (phase=='MONITOR' and valid_pwm(pct,bounds)):
+        if type(pct) is not int:
+            raise ProtocolError('Invalid pump_pwm_pct type')
+        require(packet,'pump_pwm_pct',0 if phase in ('OFF','CLOSED','ERROR') else 80)
     if packet.get('trial_id') is not None:
         import uuid
         try:
@@ -161,8 +192,8 @@ def validate_context(packet):
             raise ProtocolError(f'Invalid configured duration: {key}')
 
 
-def validate_sample(packet):
-    validate_context(packet)
+def validate_sample(packet, bounds=None, revised=False):
+    validate_context(packet,bounds,revised)
     for key in ('seq',):
         if type(packet.get(key)) is not int or packet[key]<1:
             raise ProtocolError(f'Invalid {key}')
@@ -201,8 +232,8 @@ def validate_sample(packet):
     require(packet,'profile_id',PROFILE_ID)
 
 
-def validate_ack(packet):
-    validate_context(packet)
+def validate_ack(packet, bounds=None, revised=False):
+    validate_context(packet,bounds,revised)
     if type(packet.get('request_id')) is not int or not 0 < packet['request_id'] <= 0xffffffff:
         raise ProtocolError('ACK invalid request_id')
     if type(packet.get('accepted')) is not bool:

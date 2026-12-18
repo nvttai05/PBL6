@@ -1,4 +1,5 @@
 #include "trial_engine.h"
+#include "config.h"
 #include "time_policy.h"
 #include <string.h>
 #include <stdlib.h>
@@ -57,7 +58,7 @@ void Engine::transition(Phase next,uint64_t effective,uint64_t processed,uint64_
     if(next==Phase::MONITOR||next==Phase::CLOSED||next==Phase::ERROR) state.trial[0]=0;
     ++state.epoch; ++state.segment;
     state.valve=next==Phase::MONITOR||next==Phase::BASELINE||next==Phase::WAIT_EXPOSURE||next==Phase::EXPOSURE||next==Phase::WAIT_RECOVERY;
-    // Pump duty is changed only by BEGIN/OFF. Transitions merely change route.
+    // Phase transitions change the valve route and preserve duty.
     io_.valve(state.valve);
     change.after=state; change.effective=effective; change.processed=processed; change.barrier=scanBarrier;
     if(event_) event_(change,user_);
@@ -75,7 +76,7 @@ void Engine::stop(uint64_t now,bool fault,const char* reason) {
     else if(fault) state.phase=Phase::ERROR;
 }
 void Engine::tick(uint64_t now) {
-    if(state.pwm&&elapsedMs(now,heartbeat_)>=15000) { stop(now,true,"lease_expired"); return; }
+    if(state.pwm&&elapsedMs(now,heartbeat_)>=Config::CONTROL_TIMEOUT_MS) { stop(now,true,"lease_expired"); return; }
     if(state.deadline&&now>=state.deadline) {
         Phase next=state.phase==Phase::BASELINE?Phase::WAIT_EXPOSURE:state.phase==Phase::EXPOSURE?Phase::WAIT_RECOVERY:Phase::WAIT_FINISH;
         transition(next,state.deadline,now);
@@ -98,10 +99,8 @@ Reply Engine::command(const Request& r,uint64_t now,bool sensorsReady) {
     } else if(strcmp(r.verb,"BEGIN")&&strcmp(r.session,session)) {
         reply.reason="session_mismatch"; return reply;
     }
-    uint32_t hash=2166136261u;
-    for(const char* s: {r.session,r.verb,r.arg}) for(;*s;++s) hash=(hash^static_cast<uint8_t>(*s))*16777619u;
     for(const auto& cached:cache_) if(cached.id==r.id) {
-        if(cached.hash==hash) return cached.reply;
+        if(!strcmp(cached.verb,r.verb)&&!strcmp(cached.arg,r.arg)) return cached.reply;
         reply.reason="request_id_reuse"; return reply;
     }
     if(r.id<=highest_) { reply.reason="request_id_expired"; return reply; }
@@ -116,7 +115,25 @@ Reply Engine::command(const Request& r,uint64_t now,bool sensorsReady) {
             if(applyOutputs(now)) { ++pumpStarts; transition(Phase::MONITOR,now,now); reason="accepted"; }
             else reason="output_fault"; }
     } else if(strcmp(session,r.session)) reason="session_mismatch";
-    else if(!strcmp(r.verb,"PING")&&!r.arg[0]&&(state.pwm==80||state.phase==Phase::OFF)) { heartbeat_=now; reason="accepted"; }
+    else if(!strcmp(r.verb,"PING")&&!r.arg[0]&&(state.pwm==Config::PWM_DEFAULT||
+            state.phase==Phase::OFF||(state.phase==Phase::MONITOR&&Config::validPwm(state.pwm)))) {
+        heartbeat_=now; reason="accepted";
+    } else if(!strcmp(r.verb,"SET_PWM")) {
+        unsigned pct=0;
+        bool digits=r.arg[0]&&strlen(r.arg)<=3;
+        for(const char* p=r.arg;digits&&*p;++p) {
+            digits=*p>='0'&&*p<='9';
+            if(digits) pct=pct*10+static_cast<unsigned>(*p-'0');
+        }
+        if(!digits||!Config::validPwm(pct)) reason="invalid_pwm";
+        else if(state.phase!=Phase::MONITOR||!ready||!sensorsReady||!state.pwm) reason="pwm_not_ready";
+        else if(pct==state.pwm) reason="accepted";
+        else if(io_.pump((pct*1023+50)/100)) {
+            state.pwm=static_cast<uint8_t>(pct); ++state.pwmRevision; reason="accepted";
+        } else {
+            ready=false; stop(now,true,"pwm_write_failed"); reason="output_fault";
+        }
+    }
     else if(!strcmp(r.verb,"CONFIG")&&state.phase==Phase::MONITOR&&r.arg[0]) {
         unsigned long values[3]{}; const char* cursor=r.arg; bool valid=true;
         for(unsigned index=0;index<3;++index) {
@@ -141,8 +158,11 @@ Reply Engine::command(const Request& r,uint64_t now,bool sensorsReady) {
             else reason="output_fault"; }
     }
     else if(!strcmp(r.verb,"START")&&identifier(r.arg,36)&&state.phase==Phase::MONITOR) {
-        strcpy(state.trial,r.arg); strcpy(state.status,"ACTIVE"); ++state.trialIndex;
-        transition(Phase::BASELINE,now,now,state.baselineMs); reason="accepted";
+        if(state.pwm!=Config::PWM_DEFAULT) reason="start_requires_pwm_80";
+        else {
+            strcpy(state.trial,r.arg); strcpy(state.status,"ACTIVE"); ++state.trialIndex;
+            transition(Phase::BASELINE,now,now,state.baselineMs); reason="accepted";
+        }
     } else if(!r.arg[0]&&!strcmp(r.verb,"EXPOSE")&&state.phase==Phase::WAIT_EXPOSURE) {
         transition(Phase::EXPOSURE,now,now,state.exposureMs); reason="accepted";
     } else if(!r.arg[0]&&!strcmp(r.verb,"RECOVER")&&state.phase==Phase::WAIT_RECOVERY) {
@@ -160,6 +180,8 @@ Reply Engine::command(const Request& r,uint64_t now,bool sensorsReady) {
         transition(Phase::MONITOR,now,now); state.trial[0]=0; reason="accepted";
     }
     reply.accepted=!strcmp(reason,"accepted"); reply.reason=reason; reply.context=state;
-    cache_[cacheIndex_++%16]={r.id,hash,reply}; return reply;
+    auto& cached=cache_[cacheIndex_++%16];
+    cached.id=r.id; strcpy(cached.verb,r.verb); strcpy(cached.arg,r.arg); cached.reply=reply;
+    return reply;
 }
 }

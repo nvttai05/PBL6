@@ -56,7 +56,7 @@ void stateFields(const Context& state) {
     if(state.trial[0]) json.text("trial_id",state.trial); else json.nullValue("trial_id");
     json.text("trial_status",state.status); json.integer("phase_started_ms",state.started);
     if(state.deadline) json.integer("deadline_ms",state.deadline); else json.nullValue("deadline_ms");
-    json.integer("pump_pwm_pct",state.pwm); json.boolean("valve_energized",state.valve);
+    json.integer("pwm_revision",state.pwmRevision); json.integer("pump_pwm_pct",state.pwm); json.boolean("valve_energized",state.valve);
     json.number("baseline_s",state.baselineMs/1000.0); json.number("exposure_s",state.exposureMs/1000.0);
     json.number("recovery_s",state.recoveryMs/1000.0);
     json.text("air_path_commanded",state.valve?"SAMPLE":"FILTERED_AIR");
@@ -81,6 +81,9 @@ SensorInfo infoSnapshot() {
 void hello() {
     SensorInfo info=infoSnapshot(); common("hello"); json.text("firmware_version",Config::FIRMWARE_VERSION);
     json.text("firmware_revision",Config::FIRMWARE_REVISION);
+    json.text("pump_pwm_capability","pump_pwm_monitor_v1");
+    json.integer("pump_pwm_min",Config::PWM_MIN); json.integer("pump_pwm_max",Config::PWM_MAX);
+    json.integer("pump_pwm_step",Config::PWM_STEP);
     json.text("serial_transport",serialTransportName()); json.boolean("serial_ready",serialReady);
     json.integer("serial_init_error",serialTransportError());
     json.integer("serial_tx_buffer_requested_bytes",Config::SERIAL_TX_BUFFER_BYTES);
@@ -131,7 +134,8 @@ void sample(const ScanResult& scan) {
     json.number("schedule_lag_s",(scan.started-scan.job.scheduled)/1000.0);
     json.integer("skipped_cycles",scan.job.skipped);
     json.number("phase_elapsed_s",(scan.started-scan.job.context.started)/1000.0);
-    json.boolean("context_straddled",scan.job.context.epoch!=engine.state.epoch);
+    json.boolean("context_straddled",scan.job.context.epoch!=engine.state.epoch
+                 ||scan.job.context.pwmRevision!=engine.state.pwmRevision);
     json.text("profile_id",Config::PROFILE); json.text("quality_flags","HARDWARE;COMMAND_STATE_ONLY");
     for(unsigned channel=0;channel<4;++channel) {
         const AdsReading& reading=scan.analog[channel]; const char* id=Config::ANALOG_NAMES[channel]; char key[64];

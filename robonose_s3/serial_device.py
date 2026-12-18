@@ -5,7 +5,7 @@ import queue
 import threading
 import time
 
-from .usb_protocol import (PROTOCOL, Framer, ProtocolError,
+from .usb_protocol import (pwm_bounds, PROTOCOL, Framer, ProtocolError,
                            validate_ack, validate_context, validate_hello, validate_sample)
 from .schema import SCHEMA
 
@@ -36,7 +36,7 @@ def open_serial_transport(options):
 
 
 class SerialDevice:
-    def __init__(self,options,session_id,clock,wire_sink,health,transport_factory=None):
+    def __init__(self,options,session_id,clock,wire_sink,health,transport_factory=None, *, allow_pwm=False):
         self.options,self.session_id,self.clock=options,session_id,clock
         self.wire_sink,self.health=wire_sink,health
         self.factory=transport_factory or (lambda:open_serial_transport(options))
@@ -45,6 +45,7 @@ class SerialDevice:
         self.framer=Framer()
         self.ready=threading.Event(); self.stopping=threading.Event(); self.off_requested=threading.Event()
         self.closed=threading.Event()
+        self.allow_pwm=allow_pwm; self.pwm_profile=None; self.last_ping_ack=None
         self.hello=None; self.boot_id=None; self.error=None; self.off_acknowledged=False
         self.last_sample_at=None; self.last_seq=0; self.gaps=0; self.dropped=0
         self.begun_epoch=None; self.off_barrier=0
@@ -150,6 +151,12 @@ class SerialDevice:
             raise ProtocolError('Device reboot/boot_id changed; no automatic resume')
         if kind=='hello':
             ready=validate_hello(packet,initial=not self.ready.is_set())
+            profile=pwm_bounds(packet)
+            if profile is not None:
+                validate_context(packet,profile if self.allow_pwm else None,revised=True)
+            if self.hello is not None and self.pwm_profile!=profile:
+                raise ProtocolError('PWM capability changed during the device session')
+            self.pwm_profile=profile
             self.boot_id=packet['boot_id']; self.hello=packet
             if ready:
                 self.ready.set()
@@ -174,8 +181,10 @@ class SerialDevice:
                                 and packet.get('phase') in ('CLOSED','ERROR'))
             if not (idle_frame or correlated_off or terminal_off_event):
                 raise ProtocolError('Foreign session telemetry/ACK')
+        revised=self.pwm_profile is not None
+        bounds=self.pwm_profile if self.allow_pwm else None
         if kind=='sample':
-            validate_sample(packet)
+            validate_sample(packet,bounds,revised)
             seq=packet['seq']
             if seq<=self.last_seq:
                 self.dropped+=1; self._parser_event('duplicate_or_reordered_sample',seq=seq); return
@@ -184,11 +193,10 @@ class SerialDevice:
                 self._parser_event('sequence_gap',previous=self.last_seq,seq=seq)
             self.last_seq=seq; self.last_sample_at=self.clock.now()
         elif kind in ('ack','event'):
-            validate_context(packet)
             if kind=='ack':
-                if request is None:
+                if request is None or (self.off_requested.is_set() and request is not self.off_pending):
                     self._parser_event('old_or_unsolicited_ack',request_id=packet.get('request_id')); return
-                validate_ack(packet)
+                validate_ack(packet,bounds,revised)
                 if request is self.off_pending:
                     self.off_acknowledged=(packet['accepted'] and packet['pump_pwm_pct']==0 and packet['valve_energized'] is False)
                     self.off_barrier=packet.get('barrier_seq',0)
@@ -198,11 +206,17 @@ class SerialDevice:
                     raise ProtocolError(f'ACK state mismatch for {request.verb}: {packet["phase"]}')
                 if packet['accepted'] and request.verb=='START' and packet.get('trial_id')!=request.argument:
                     raise ProtocolError('ACK trial UUID mismatch')
+                if packet['accepted'] and request.verb=='SET_PWM' and packet['pump_pwm_pct']!=int(request.argument):
+                    raise ProtocolError('SET_PWM ACK duty mismatch')
+                if packet['accepted'] and request.verb=='PING':
+                    self.last_ping_ack=self.clock.now()
                 if packet['accepted'] and request.verb=='BEGIN':
                     self.begun_epoch=packet['context_epoch']
                 request.result=packet; request.done.set()
                 if request is self.pending:
                     self.pending=None
+            else:
+                validate_context(packet,bounds,revised)
         else:
             raise ProtocolError(f'Unknown frame type: {kind}')
         self._publish(packet)
