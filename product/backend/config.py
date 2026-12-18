@@ -40,10 +40,19 @@ class Settings:
     update_root: Path | None = None
     model_extension_root: Path | None = None
     result_led: ResultLedConfig = ResultLedConfig()
+    pump_pwm_bounds: tuple[int, int, int] | None = None
     allowed_origins: tuple[str, ...] = ("http://127.0.0.1:8001", "http://localhost:8001",
                                       "http://127.0.0.1:5173", "http://localhost:5173")
 
     def __post_init__(self):
+        if self.pump_pwm_bounds is not None:
+            bounds = self.pump_pwm_bounds
+            if (not isinstance(bounds, (tuple,list)) or len(bounds)!=3
+                    or any(type(value) is not int for value in bounds)):
+                raise ValueError("PWM bounds must contain integers [min,max,step]")
+            low, high, step = bounds
+            if not (1<=low<=80<=high<=100 and 1<=step<=100) or (80-low)%step or (high-low)%step:
+                raise ValueError("Invalid PWM bounds")
         if self.mode not in ("simulation", "emulation", "hardware"):
             raise ValueError("Unknown mode")
         if self.mode == "hardware" and (not self.hardware_enabled or not self.serial_port or self.simulation_speed != 1):
