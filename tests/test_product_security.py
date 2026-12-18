@@ -244,3 +244,18 @@ def test_telemetry_windows_use_device_time_and_preserve_gaps(lab, monkeypatch):
         assert next(c for c in data['channels'] if c['key']=='gas')['value']==80
         assert next(c for c in data['channels'] if c['key']=='mq3_1')['value'] is None
     assert client.get('/api/v1/device/status?history_seconds=9999').status_code==422
+
+
+def test_pwm_admin_only_requires_csrf_and_strict_integer(lab):
+    _, client, _, credentials = lab
+    endpoint='/api/v1/admin/device/pwm'
+    payload={'pct':80,'idempotency_key':'pwm-auth-check'}
+    headers,_=login(client,credentials,'alice')
+    assert client.post(endpoint,json=payload,headers=headers).status_code==403
+    assert 'pump_pwm' not in client.get('/api/v1/device/status').json()
+    headers,_=login(client,credentials,'opsadmin')
+    assert client.post(endpoint,json=payload).status_code==403
+    assert client.post(endpoint,json=payload,headers={**headers,'Origin':'https://outside.test'}).status_code==403
+    for invalid in (True,80.0,'80',0):
+        assert client.post(endpoint,json={**payload,'pct':invalid},headers=headers).status_code==422
+    assert client.post(endpoint,json=payload,headers=headers).status_code==409

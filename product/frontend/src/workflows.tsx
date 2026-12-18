@@ -135,13 +135,43 @@ function MeasurementHistory() {
   </section>
 }
 
+function PumpPwmControls({ status, reload }: { status: Device['pump_pwm']; reload: () => void }) {
+  const [draft, setDraft] = useState(80), [busy, setBusy] = useState(false), [error, setError] = useState('')
+  const [jobId, setJobId] = useState<string | null>(null)
+  const [min, max, step] = status?.bounds ?? [80, 80, 1]
+  const value = Math.min(max, Math.max(min, draft))
+  const queued = jobId !== null && status?.job?.id !== jobId && status?.applied_pct != null
+  const pending = busy || queued || status?.job?.state === 'PENDING'
+  const reason = status?.reason ?? (!status ? 'Đang tải trạng thái thiết bị' : '')
+  const disabled = Boolean(reason || pending)
+  async function apply(pct: number) {
+    setBusy(true); setError('')
+    try {
+      const job = await api<{ id: string }>('/admin/device/pwm', 'POST', { pct, idempotency_key: createIdempotencyKey() })
+      setJobId(job.id); reload()
+    } catch (e) { setError((e as Error).message) }
+    finally { setBusy(false) }
+  }
+  return <fieldset className="pump-pwm">
+    <legend>Mức điều khiển bơm (PWM %)</legend>
+    <label>Giá trị chọn {value}%<input type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={event => setDraft(Number(event.currentTarget.value))} /></label>
+    <p aria-live="polite">ESP32 đã xác nhận {status?.applied_pct == null ? '—' : status.applied_pct + '%'}</p>
+    <div className="button-row">
+      <button className="button primary" disabled={disabled} onClick={() => void apply(value)}>Áp dụng</button>
+      <button className="button subtle" disabled={disabled} onClick={() => { setDraft(80); void apply(80) }}>Về 80%</button>
+    </div>
+    {pending ? <p role="status">Đang chờ ESP32 xác nhận</p> : reason && <p>{reason}</p>}
+    <Feedback error={error || status?.job?.error || ''} />
+  </fieldset>
+}
+
 export function DeviceControls({ section = 'session' }: { section?: 'session' | 'timing' }) {
   const state = useResource<Device>('/device/status', 1000), config = useResource<Record<string, number>>('/admin/settings')
   const [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [seconds, setSeconds] = useState(60)
-  async function action(action: string) { setBusy(true); setError(''); try { await api('/admin/device/actions', 'POST', { action, seconds }); setMessage('Đã thực hiện: ' + action); state.reload() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
+  async function action(action: string) { setBusy(true); setError(''); try { await api('/admin/device/actions', 'POST', { action, seconds, ...(action === 'clean' ? { idempotency_key: createIdempotencyKey() } : {}) }); setMessage('Đã thực hiện: ' + action); state.reload() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
   async function timings(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const d = new FormData(e.currentTarget), body = Object.fromEntries([...d].map(([k, v]) => [k, Number(v)])); try { await api('/admin/settings', 'PATCH', body); setMessage('Đã lưu cấu hình. Các lượt đang có giữ snapshot cũ.'); config.reload() } catch (e) { setError((e as Error).message) } }
   const d = state.data
-  return <>{section === 'session' && <section className="panel"><h2>Phiên thiết bị & bảo trì</h2><Feedback error={error || state.error || config.error} message={message} /><div className="device-summary"><span className="badge">{d?.station_status || '…'} · {d?.phase || 'Chưa mở'}</span><span>Bơm {d?.pump_pwm_pct ?? 0}%</span><span>Van {d?.valve_energized ? 'ON/B · Lấy mẫu' : 'OFF/A · Khí lọc'}</span><span>Heartbeat: {d?.heartbeat_healthy === undefined ? '—' : d.heartbeat_healthy ? 'OK' : 'Chưa ổn định'}</span></div><p>{d?.message}</p><div className="button-row"><button className="button primary" disabled={busy || d?.station_status !== 'OFFLINE'} onClick={() => action('open')}>Mở phiên & warm-up</button><button className="button danger" disabled={busy || d?.station_status === 'OFFLINE'} onClick={() => action('close')}>Kết thúc phiên an toàn</button></div><p className="muted">Mở phiên hardware sẽ tự bật bơm 80% sau preflight hợp lệ. Kết thúc phiên gửi OFF và đóng kết nối. Sau lỗi phải kết thúc và kiểm tra thiết bị trước khi mở lại.</p><div className="inline-form"><label>Vệ sinh bằng khí lọc (giây)<input type="number" value={seconds} min={1} max={3600} onChange={e => setSeconds(Number(e.target.value))} /></label><button className="button subtle" disabled={busy || d?.station_status !== 'READY'} onClick={() => action('clean')}>Vệ sinh đường khí</button>{d?.synthetic && <button className="button subtle" disabled={busy || d?.station_status === 'OFFLINE'} onClick={() => action('fault')}>Giả lập lỗi thiết bị</button>}</div><p className="muted">Vệ sinh được ghi thành lượt kỹ thuật ABORTED, giữ bơm 80% và van khí lọc; không làm mẫu tham chiếu.</p>{d?.writer && <details><summary>Thông tin kỹ thuật, quality & ACK</summary><pre>{JSON.stringify({ device: d.device_info, writer: d.writer, quality: d.quality, messages: d.messages, off_confirmed: d.off_confirmed }, null, 2)}</pre></details>}</section>}
+  return <>{section === 'session' && <section className="panel pump-session"><h2>Phiên thiết bị & bảo trì</h2><Feedback error={error || state.error || config.error} message={message} /><div className="device-summary"><span className="badge">{d?.station_status || '…'} · {d?.phase || 'Chưa mở'}</span><span>Bơm {d?.pump_pwm_pct ?? 0}%</span><span>Van {d?.valve_energized ? 'ON/B · Lấy mẫu' : 'OFF/A · Khí lọc'}</span><span>Heartbeat: {d?.heartbeat_healthy === undefined ? '—' : d.heartbeat_healthy ? 'OK' : 'Chưa ổn định'}</span></div><PumpPwmControls status={d?.pump_pwm} reload={state.reload} /><p>{d?.message}</p><div className="button-row"><button className="button primary" disabled={busy || d?.station_status !== 'OFFLINE'} onClick={() => action('open')}>Mở phiên & warm-up</button><button className="button danger" disabled={busy || d?.station_status === 'OFFLINE'} onClick={() => action('close')}>Kết thúc phiên an toàn</button></div><p className="muted">Mở phiên hardware sẽ tự bật bơm 80% sau preflight hợp lệ. Kết thúc phiên gửi OFF và đóng kết nối. Sau lỗi phải kết thúc và kiểm tra thiết bị trước khi mở lại.</p><div className="inline-form"><label>Vệ sinh bằng khí lọc (giây)<input type="number" value={seconds} min={1} max={3600} onChange={e => setSeconds(Number(e.target.value))} /></label><button className="button subtle" disabled={busy || d?.station_status !== 'READY'} onClick={() => action('clean')}>Vệ sinh đường khí</button>{d?.synthetic && <button className="button subtle" disabled={busy || d?.station_status === 'OFFLINE'} onClick={() => action('fault')}>Giả lập lỗi thiết bị</button>}</div><p className="muted">Vệ sinh được ghi thành lượt kỹ thuật ABORTED, giữ bơm 80% và van khí lọc; không làm mẫu tham chiếu.</p>{d?.writer && <details><summary>Thông tin kỹ thuật, quality & ACK</summary><pre>{JSON.stringify({ device: d.device_info, writer: d.writer, quality: d.quality, messages: d.messages, off_confirmed: d.off_confirmed }, null, 2)}</pre></details>}</section>}
     {section === 'timing' && <section className="panel"><h2>Thời gian quy trình</h2><p className="muted">Chỉ đổi khi trạm rảnh. Mỗi giá trị từ 1 đến 3600 giây. Mặc định 60 + 30 + 60 + 120 + 30 = 300 giây.</p>{config.data && <form className="inline-form" key={JSON.stringify(config.data)} onSubmit={timings}>{Object.entries(config.data).map(([key, value]) => <label key={key}>{{ baseline_s: 'Nền', wait_prepare_s: 'Chuẩn bị', wait_stabilize_s: 'Ổn định', exposure_s: 'Thu mùi', recovery_s: 'Hồi phục' }[key] || key}<input name={key} type="number" min={1} max={3600} defaultValue={value} required /></label>)}<button className="button primary" disabled={d?.capturing}>Lưu thời gian</button></form>}<Feedback error={error || config.error} message={message} /></section>}</>
 }
 

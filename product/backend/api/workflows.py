@@ -46,6 +46,12 @@ class ReferenceSelection(StrictInput):
 class ActionInput(StrictInput):
     action: str = Field(pattern='^(open|close|clean|fault)$')
     seconds: int = Field(default=60,ge=1,le=3600)
+    idempotency_key: str | None = Field(default=None,min_length=8,max_length=100)
+
+
+class PumpPwmInput(StrictInput):
+    pct: int = Field(strict=True,ge=1,le=100)
+    idempotency_key: str = Field(min_length=8,max_length=100)
 
 
 class UserSessionAction(StrictInput):
@@ -365,7 +371,7 @@ def action(data:ActionInput,request:Request,user:User=Depends(csrf_user)):
         if data.action=='open':station.open()
         elif data.action=='close':station.end()
         elif data.action=='fault':station.gateway.simulate_fault()
-        else:station.clean(data.seconds,user)
+        else:station.clean(data.seconds,user,data.idempotency_key)
         station.log(data.action+' by '+user.id,'ADMIN_DEVICE_ACTION')
     except (OSError,RuntimeError,ValueError) as e:
         request.app.state.security_audit.record('DEVICE_ACTION_FAILED')
@@ -373,6 +379,16 @@ def action(data:ActionInput,request:Request,user:User=Depends(csrf_user)):
             raise HTTPException(409,'Thao tác thiết bị thất bại. Kiểm tra trạng thái và log tại Pi.') from e
         bad_request(e)
     return station.snapshot(True)
+
+
+@router.post('/admin/device/pwm',status_code=202,dependencies=[Depends(admin_user)])
+def pump_pwm(data:PumpPwmInput,request:Request,user:User=Depends(csrf_user)):
+    station=request.app.state.station
+    try:
+        with station.lock:
+            return station.pwm.submit(user.id,data.idempotency_key,data.pct)
+    except ValueError as e:
+        raise HTTPException(409,str(e)) from e
 
 
 @router.get('/admin/settings',dependencies=[Depends(admin_user)])

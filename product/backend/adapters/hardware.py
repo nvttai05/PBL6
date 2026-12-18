@@ -50,7 +50,8 @@ class HardwareAdapter:
                 options = SerialOptions(self.settings.serial_port, self.settings.serial_kind)
                 factory = None
                 mode = 'HARDWARE'
-            kwargs['engine_factory'] = lambda cfg, clk, rec: HardwareEngine(cfg, clk, rec, options, factory)
+            kwargs['engine_factory'] = lambda cfg, clk, rec: HardwareEngine(cfg, clk, rec, options, factory,
+                allow_pwm=self.settings.mode=='hardware')
         self.injected_error = None
         self.session = Session(root, config=config, clock=clock, mode=mode,
             io_hook=self._io_hook, on_message=self.messages.append, **kwargs)
@@ -63,6 +64,9 @@ class HardwareAdapter:
     def _io_hook(self, _):
         if self.injected_error:
             raise OSError(self.injected_error)
+
+    def post_pwm(self, pct, identifier):
+        return self.settings.mode=='hardware' and self.session and self.session.post(f'set_pwm {pct}',identifier)
 
     def snapshot(self):
         return self.session.snapshot() if self.session else None

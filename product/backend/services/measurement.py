@@ -15,6 +15,7 @@ from ..adapters.hardware import HardwareAdapter
 from ..collection_protocol import collection_protocol
 from ..models import DeviceSession, Measurement, OdorSample, Person, Setting, SystemLog
 from .preview import CHANNELS
+from .pump_pwm import PumpPwm
 from ..update_gate import synced_flag
 
 ACTIVE = ('CREATED', 'CAPTURING', 'FINALIZING', 'PENDING_SYNC')
@@ -31,6 +32,7 @@ class StationService:
         self.state = 'OFFLINE'
         self.error = None
         self.closing = False
+        self.pwm = PumpPwm(self)
         self.sync_started = None
         self.config = {k:getattr(settings,k) for k in ('baseline_s','wait_prepare_s','wait_stabilize_s','exposure_s','recovery_s')}
         self.lease = DatasetLease(settings.database_path.parent / 'station-owner')
@@ -45,9 +47,9 @@ class StationService:
             self.lease.close()
             raise
 
-    def log(self, message, action='DEVICE_EVENT'):
+    def log(self, message, action='DEVICE_EVENT', actor_id=None):
         with self.sessions() as db:
-            db.add(SystemLog(action=action,message=message));db.commit()
+            db.add(SystemLog(actor_id=actor_id,action=action,message=message));db.commit()
 
     def open(self):
         with self.lock:
@@ -121,12 +123,14 @@ class StationService:
             if self.result_led is not None:
                 self.result_led.clear(identifier)
 
-    def clean(self, seconds, owner):
+    def clean(self, seconds, owner, key=None):
         # The core owns the filtered route in WAIT_NAME after ABORT. Keep the
         # maintenance raw as an ABORTED technical trial, never a reference.
         with self.lock,self.sessions() as db:
-            m=self.create(owner,'MAINTENANCE',None,'Ve_sinh_'+str(int(time.time())),str(__import__('uuid').uuid4()))
+            m=self.create(owner,'MAINTENANCE',None,'Ve_sinh_'+str(int(time.time())),key or str(__import__('uuid').uuid4()))
             row=db.get(Measurement,m.id)
+            if 'clean_seconds' in row.config and row.config['clean_seconds']!=seconds:
+                raise ValueError('Khóa vệ sinh đã dùng với thời lượng khác')
             row.config={**row.config,'clean_seconds':seconds};db.commit()
 
     def configure(self, values):
@@ -147,6 +151,7 @@ class StationService:
                 self.result_led.clear()
             try:
                 s=self.gateway.close()
+                self.pwm.cancel()
                 if self.active_id:
                     self._recover_one(self.active_id,'Kết thúc phiên khi đang đo')
                     self.active_id=None
@@ -175,6 +180,7 @@ class StationService:
         while not self.stop.wait(.04):
             try:
                 with self.lock:
+                    self.pwm.tick(self.gateway.snapshot())
                     if self.active_id: self._advance()
                     elif self.state in ('READY','WARMING_UP') and self.gateway.session:
                         snapshot=self.gateway.snapshot()
@@ -190,6 +196,7 @@ class StationService:
                     self.result_led.clear()
                 try:
                     self.gateway.close('product workflow fault')
+                    self.pwm.cancel()
                     if self.active_id: self._recover_one(self.active_id,self.error)
                     self.log(type(e).__name__,'MEASUREMENT_FAULT')
                 except Exception:
@@ -201,6 +208,17 @@ class StationService:
         with self.sessions() as db:
             m=db.get(Measurement,self.active_id)
             if m.status=='CREATED':
+                if m.cancel_requested:
+                    # Finish a reset already sent to the MCU before releasing
+                    # the reservation, without ever starting the cancelled trial.
+                    if self.pwm.start and self.pwm.start['sent']:
+                        if not self.pwm.before_start(self.gateway.snapshot(),m.id):
+                            return
+                    self.pwm.start=None
+                    m.status='CANCELLED';m.station_slot=None;m.ended_at=int(time.time());db.commit()
+                    self.active_id=None;self.state='READY';return
+                if not self.pwm.before_start(self.gateway.snapshot(),m.id):
+                    return
                 s=self.gateway.command('start','BASELINE')
                 m.trial_uuid=s['trial']['trial_id'];m.status='CAPTURING';db.commit()
                 # Durable link lives outside raw/metadata, survives DB/finalize interruptions.
@@ -341,4 +359,5 @@ class StationService:
                 result['remaining_s']=max(0,self.config['wait_prepare_s']+self.config['wait_stabilize_s']-elapsed)
                 result['instruction']='Chuẩn bị vào vị trí' if elapsed<self.config['wait_prepare_s'] else 'Giữ đúng vị trí; vẫn đang ghi tín hiệu'
             if admin:result.update(device_info=s.get('device_info',{}),writer=s.get('writer'),heartbeat_healthy=s.get('heartbeat_healthy',s.get('simulated_heartbeat_healthy')),messages=list(self.gateway.messages)[-12:])
+        if admin:result['pump_pwm']=self.pwm.status(s)
         return result

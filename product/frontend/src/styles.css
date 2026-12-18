@@ -64,3 +64,9 @@ body{color:#15243B;background:#F3F6FB}a{color:#0E7490}p{font-size:1rem;line-heig
 .sample-picker-scroll:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .sample-picker-action{display:flex;justify-content:flex-end;margin:8px 0 12px}
 @media(max-width:760px){.overview-trace{height:155px}.sample-picker-scroll{max-height:240px}}
+
+.pump-session { --device-accent: #176858; }
+.pump-pwm { margin: 12px 0; border: 1px solid #cbdad7; border-radius: 8px; padding: 12px 16px; }
+.pump-pwm legend { font-weight: 700; padding: 0 6px; }
+.pump-pwm input[type="range"] { width: min(100%, 30rem); min-height: 26px; padding: 0; accent-color: var(--device-accent); }
+.pump-session .button.primary:not(:disabled) { background: var(--device-accent); color: #fff; }
