@@ -219,7 +219,12 @@ void receiveTask(void*) {
 void executeLine(const ReceivedLine& line) {
     if(line.overflow) { common("parser_event"); json.text("reason","command_too_long_or_invalid_control_byte"); send(); }
     else if(!strcmp(line.bytes,"HELLO")) hello();
-    else ack(engine.command(parseRequest(line.bytes),nowMs(),preflight&&nowMs()-lastFreshScan<3000));
+    else {
+        Request request=parseRequest(line.bytes);
+        bool healthy=preflight&&nowMs()-lastFreshScan<3000;
+        if (!strcmp(request.verb,"SET_PWM")) healthy=healthy&&tasksReady&&!txFault&&!rxFault;
+        ack(engine.command(request,nowMs(),healthy));
+    }
 }
 void commands() {
     if(urgentReady.exchange(false)) {

@@ -165,3 +165,20 @@ stop unmeasured. Logging failure cannot prevent the bounded OFF attempt or ACK
 parsing. Permanent disconnection still reports OFF unconfirmed and ERROR.
 Unconfirmed trial finalization uses MCU-mapped clock time and marks
 `host_shutdown_clock_estimate`; it is not a measured MCU OFF transition.
+
+## ESP32 3.2.0 monitor PWM extension
+
+The exact firmware pair is `3.2.0 / pump_pwm_monitor.v5`. HELLO advertises
+`pump_pwm_capability=pump_pwm_monitor_v1` and integer `pump_pwm_min`,
+`pump_pwm_max`, `pump_pwm_step`. Both endpoints must authorize the same range
+before Product B enables control. The source defaults to a locked range of 80%.
+Version-aware host A accepts the HELLO and enforces 80% for active phases.
+
+`@<id> <boot> <session> SET_PWM <pct>` uses decimal ASCII in MONITOR only.
+A successful change advances `pwm_revision` in the reply and subsequent
+samples; phase epoch and valve state do not change. A sample across either
+a phase transition or PWM change reports `context_straddled=true`. An ACK's
+`barrier_seq` fences samples already issued. START is permitted only at 80%.
+ACK confirms the MCU output command; verifying electrical PWM or pump motion
+requires separate measurement. BEGIN/RESUME remain 80% and the lease and
+priority OFF retain their original behavior. Older firmware keeps the 80% path.

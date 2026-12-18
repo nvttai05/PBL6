@@ -58,7 +58,7 @@ def test_firmware_300_unsafe_older_revision_is_rejected():
 
 def test_unknown_newer_firmware_is_not_silently_accepted():
     hello=EmulatedTransport(FakeClock()).hello()
-    hello['firmware_version']='3.2.0'
+    hello['firmware_version']='99.0.0'
     with pytest.raises(ProtocolError,match='firmware_version'):
         validate_hello(hello)
 
