@@ -6,8 +6,9 @@ import math
 from collections import OrderedDict
 from pathlib import Path
 
+from product.backend.collection_protocol import LEGACY_PROTOCOL, collection_protocol, uses_score_phases
+
 ROOT = Path(__file__).resolve().parents[3]
-PROTOCOL = 'product_auto_60_90_120_60.v1'
 WARNING = 'Chưa kiểm chứng độ chính xác trên quy trình Product có WAIT_EXPOSURE 90 giây.'
 
 
@@ -78,13 +79,12 @@ class LegacyRuntime:
                 or digest(raw) != sample['raw_sha256']
                 or metadata.get('trial_id') != sample['metadata'].get('trial_id')):
             raise SampleUnavailable('SAMPLE_NOT_FINALIZED_OR_HASH_MISMATCH')
-        if sample.get('collection_protocol_version') != PROTOCOL:
-            raise SampleUnavailable('UNSUPPORTED_COLLECTION_PROTOCOL')
         config = sample['config']
-        expected = {'baseline_s': 60, 'exposure_s': 120, 'recovery_s': 60,
-                    'wait_prepare_s': 30, 'wait_stabilize_s': 60}
-        if any(config.get(k) != v for k, v in expected.items()):
-            raise SampleUnavailable('INCOMPATIBLE_PHASE_DURATIONS: cần quy trình 60/90/120/60')
+        if not uses_score_phases(config):
+            raise SampleUnavailable('INCOMPATIBLE_PHASE_DURATIONS: cần nền 60s, chờ 90s và thu 120s')
+        protocol = sample.get('collection_protocol_version')
+        if protocol != LEGACY_PROTOCOL and ('recovery_s' not in config or protocol != collection_protocol(config)):
+            raise SampleUnavailable('UNSUPPORTED_COLLECTION_PROTOCOL')
         if config.get('simulation_speed', 1) != 1:
             raise SampleUnavailable('ACCELERATED_COLLECTION_NOT_SUPPORTED')
         # Coffee has no sensor contract manifest of its own. Apply the conservative

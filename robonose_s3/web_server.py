@@ -422,10 +422,19 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/trials":
                 self._json({"trials": self.app.catalog.list()})
             elif parsed.path == '/api/inference/models':
-                if query.get('task',['reference_comparison'])[0]!='reference_comparison':
-                    raise ValueError('Only reference_comparison supports model selection')
+                task=query.get('task',['reference_comparison'])[0]
+                if task not in ('reference_comparison','coffee_models'):raise ValueError('Unknown model task')
                 registry=self.app.inference.comparison_models
-                self._json({'models':registry.describe() if registry else [],'max_candidates':registry.max_candidates if registry else None})
+                models=registry.describe() if registry else []
+                if task=='coffee_models':
+                    item=registry.items.get('coffee_top3',{}) if registry else {}
+                    models=[dict(item,model_key='coffee_'+k,display_name='Coffee '+k.upper()) for k in ('v6a','v5','v4')]
+                self._json({'models':models,'max_candidates':registry.max_candidates if registry else None})
+            elif parsed.path == '/api/inference/unknown-profiles':
+                from .unknown_detection import snapshot
+                registry=self.app.inference.comparison_models
+                if not registry:raise ValueError('Real model registry required')
+                self._json(snapshot(registry.config))
             elif parsed.path == "/api/inference/results":
                 after = int(query.get("after", ["0"])[0])
                 self._json({"jobs": self.app.inference.snapshot(after)})
@@ -468,12 +477,17 @@ class WebRequestHandler(BaseHTTPRequestHandler):
                     if any(candidate.is_relative_to(root) for root in self.app.catalog.data_roots):
                         coffee_raw = str(candidate)
                 self._json(self.app.inference.submit_identity(sample_id, coffee_raw), HTTPStatus.ACCEPTED)
+            elif parsed.path == '/api/inference/label':
+                self._json(self.app.inference.label_result(payload.get('job_id'),payload.get('label'),payload.get('identity','')))
+            elif parsed.path == '/api/inference/coffee-models':
+                self._json(self.app.inference.submit_coffee_models(payload.get('sample_id')),HTTPStatus.ACCEPTED)
             elif parsed.path == "/api/inference/compare":
                 candidates = payload.get("candidate_ids")
                 if not isinstance(candidates, list):
                     raise ValueError("candidate_ids must be a list")
                 self._json(self.app.inference.submit_comparison(
-                    payload.get("reference_id"), candidates,payload.get('model_key'),payload.get('model_keys')), HTTPStatus.ACCEPTED)
+                    payload.get("reference_id"), candidates,payload.get('model_key'),payload.get('model_keys'),
+                    payload.get('detect_unknown',False),payload.get('unknown_variant','score_margin')), HTTPStatus.ACCEPTED)
             else:
                 self._error(HTTPStatus.NOT_FOUND, "Not found")
         except ValueError as error:

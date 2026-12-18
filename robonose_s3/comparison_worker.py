@@ -25,6 +25,19 @@ def run(request):
     bundle=Path(request['bundle']).resolve()
     selection=request['selection'];key=selection['model_key']
     if key=='multi_pipeline':return run_multi(request)
+    from .additional_models import IDENTITY, COFFEE, invoke
+    if key in (*IDENTITY,COFFEE):
+        cache=request.get('_cache')
+        token=(key,tuple(request['candidate_ids']))
+        if cache is not None and token in cache.setdefault('additional',{}):return cache['additional'][token]
+        siblings=request.get('_additional_selections',[])
+        if key.startswith('dsrm_') and cache is not None and siblings:
+            outputs=invoke(request,siblings)
+            for model,result in outputs.items():cache['additional'][(model,tuple(request['candidate_ids']))]=result
+            return outputs[key]
+        result=invoke(request)
+        if cache is not None:cache['additional'][token]=result
+        return result
     from .handoff_catalog import RECONSTRUCTED_KEYS
     if key in RECONSTRUCTED_KEYS:
         from .handoff_bme import run_reconstructed
@@ -264,7 +277,7 @@ def run_multi(request):
     from .handoff_catalog import RECONSTRUCTED_KEYS
     selection=request['selection'];started=time.monotonic()
     cache={'models':{},'vectors':{},'stats':{'model_loads':{},'encoded_trials':{},'vector_cache_hits':0}}
-    work=dict(request,_cache=cache)
+    work=dict(request,_cache=cache,_additional_selections=[s for s in selection['dependencies'].values() if s['model_key'].startswith('dsrm_')])
     query_id=request['reference_id'];requested=request['candidate_ids']
     resolver=TrialResolver(request['roots']);snapshots={};seen=set();rejected=[];candidates=[]
     for identifier in [query_id,*requested]:

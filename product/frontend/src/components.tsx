@@ -1,3 +1,4 @@
+import { signalDomain, signalPath, type SignalWindow } from './signal-window'
 import type { Channel } from './types'
 
 export function Mark({ small = false }: { small?: boolean }) {
@@ -29,18 +30,18 @@ export function Glyph({ kind }: { kind: string }) {
   return <svg aria-hidden="true" className="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[kind] || paths.wave} /></svg>
 }
 
-export function Trace({ channel }: { channel: Channel }) {
+export function Trace({ channel, offsets, seconds = 120 }: { channel: Channel; offsets?: number[]; seconds?: SignalWindow }) {
   const color = ({ A0: '#0E7490', A1: '#4F46E5', A2: '#7E22CE', A3: '#B45309', BME: '#0369A1' } as Record<string, string>)[channel.source] || '#0E7490'
   const valid = channel.values.filter((v): v is number => v !== null && Number.isFinite(v))
   const lo = valid.length ? Math.min(...valid) : 0, hi = valid.length ? Math.max(...valid) : 0
-  const span = Math.max(hi - lo, .001)
-  let gap = true
-  const points = channel.values.map((v, i) => { if (v === null || !Number.isFinite(v)) { gap = true; return '' }; const command = gap ? 'M' : 'L'; gap = false; return `${command}${i * 280 / Math.max(1, channel.values.length - 1)},${102 - (v - lo) / span * 83}` }).join(' ')
+  const minimumSpans: Record<string, number> = { V: .15, 'kΩ': 8, '°C': 2, '%RH': 5, hPa: 3 }
+  const [bottom, top] = signalDomain(valid, minimumSpans[channel.unit] || .1)
+  const points = signalPath(channel.values, offsets, seconds, 0, 280, value=>102 - (value - bottom) / (top - bottom) * 83)
   return <article className="channel-card">
     <div className="channel-head"><span>{channel.label}</span><span className="source">{channel.source}</span></div>
     <div className="reading" style={{ color }}>{channel.value?.toLocaleString('vi-VN', { maximumFractionDigits: channel.unit === 'V' ? 3 : 1 }) ?? '—'}<span>{channel.unit}</span></div>
     <svg className="trace" viewBox="0 0 280 120" preserveAspectRatio="none" role="img" aria-label={`Biểu đồ ${channel.label}`}><path d="M0 20H280 M0 60H280 M0 100H280" className="chart-grid" strokeDasharray="3 4" /><path d={points} fill="none" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" /></svg>
-    <div className="trace-caption"><span>Đầu cửa sổ</span><span>Hiện tại</span></div>
+    <div className="trace-caption"><span>{seconds} giây trước</span><span>Mẫu mới nhất</span></div>
     <div className="signal-range">Min–max: {valid.length ? `${lo.toLocaleString('vi-VN', { maximumFractionDigits: 4 })} – ${hi.toLocaleString('vi-VN', { maximumFractionDigits: 4 })} ${channel.unit}` : 'Chưa đủ dữ liệu'}</div>
   </article>
 }

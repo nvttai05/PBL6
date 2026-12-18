@@ -10,6 +10,7 @@ from copy import deepcopy
 import csv
 from datetime import datetime, timezone
 import hashlib
+import json
 from pathlib import Path
 import queue
 import threading
@@ -169,7 +170,9 @@ class InferenceCoordinator:
         except (OSError, UnicodeError, csv.Error) as error:
             return {"status": "UNAVAILABLE", "reason": f"Không đọc được tín hiệu. {error}"}
 
-    def submit_comparison(self, reference_id, candidate_ids, model_key=None, model_keys=None):
+    def submit_comparison(self, reference_id, candidate_ids, model_key=None, model_keys=None, detect_unknown=False, unknown_variant='score_margin'):
+        if type(detect_unknown) is not bool:raise ValueError('detect_unknown must be boolean')
+        if detect_unknown and not self.comparison_models:raise ValueError('Unknown detection needs the real model registry')
         reference_id = str(reference_id or "").strip()
         candidates = [str(value).strip() for value in candidate_ids if str(value).strip()]
         if not reference_id:
@@ -180,6 +183,7 @@ class InferenceCoordinator:
             raise ValueError("Candidate UUIDs must be unique")
         payload={"reference_id": reference_id, "candidate_ids": candidates}
         if self.comparison_models:
+            if model_key=='coffee_top3':raise ValueError('Use the separate coffee task')
             reference_id=str(uuid.UUID(reference_id));candidates=[str(uuid.UUID(v)) for v in candidates]
             if reference_id in candidates or len(set(candidates))!=len(candidates):
                 raise ValueError('Duplicate or self trial in comparison')
@@ -189,13 +193,38 @@ class InferenceCoordinator:
             payload.update(reference_id=reference_id,candidate_ids=candidates,
                 selection=self.comparison_models.batch_selection(model_keys) if model_keys is not None
                 else self.comparison_models.selection(model_key or 'legacy_rescnn64'))
+            if detect_unknown:payload['selection']=self.comparison_models.freeze_unknown_policy(payload['selection'],unknown_variant)
         elif model_key is not None or model_keys is not None:
             raise ValueError('Comparison model registry is not configured')
         return self._submit("reference_comparison",payload)
 
+    def submit_coffee_models(self, sample_id):
+        if not self.comparison_models:raise ValueError('Model registry is not configured')
+        from .additional_models import COFFEE
+        return self._submit('coffee_models',{'reference_id':str(uuid.UUID(str(sample_id))),
+            'candidate_ids':[],'selection':self.comparison_models.selection(COFFEE)})
+
     def snapshot(self, after=0):
         with self.lock:
             return [deepcopy(item) for item in self.results if item["sequence"] > after]
+
+    def label_result(self, job_id, label, identity=''):
+        """Human research annotation only; never changes a trial or a model."""
+        identifier=str(uuid.UUID(str(job_id)))
+        if label not in ('KNOWN','OUTSIDE_GALLERY','UNLABELED'):raise ValueError('Invalid research label')
+        if not isinstance(identity,str) or len(identity)>120:raise ValueError('Identity label exceeds 120 characters')
+        if label=='KNOWN' and not identity.strip():raise ValueError('KNOWN needs a confirmed identity')
+        with self.lock:
+            job=next((j for j in self.results if j['job_id']==identifier),None)
+            if not job or job['state']!='SUCCEEDED' or job['task']!='reference_comparison':raise ValueError('Completed comparison job required')
+            document={'schema':'robonose.research.annotation.v1','job_id':identifier,'label':label,
+                      'confirmed_identity':identity.strip() if label=='KNOWN' else None,
+                      'source':'USER_CONFIRMED','recorded_at':_timestamp(),'result':deepcopy(job['result'])}
+        root=Path(__file__).resolve().parents[1]/'runtime/model_trials'
+        root.mkdir(parents=True,exist_ok=True)
+        path=root/(identifier+'-'+uuid.uuid4().hex+'.json')
+        with path.open('x',encoding='utf-8') as handle:json.dump(document,handle,ensure_ascii=True,allow_nan=False)
+        return {'saved':True,'path':str(path.relative_to(root.parents[1])),'annotation':{k:v for k,v in document.items() if k!='result'}}
 
     def describe(self):
         describe = getattr(self.predictor, "describe", None)

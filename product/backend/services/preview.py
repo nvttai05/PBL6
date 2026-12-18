@@ -2,6 +2,8 @@
 import math
 import time
 
+from ..collection_protocol import DEFAULT_RECOVERY_S, SCORE_PHASE_DURATIONS, collection_protocol
+
 
 CHANNELS = (
     ("tgs2602", "TGS2602", "A0", "V", 1.25, .07, "#167866"),
@@ -29,5 +31,6 @@ def snapshot():
             "channels": channels, "history_seconds": 60,
             "message": "Tín hiệu minh họa giao diện; chưa kết nối phần cứng hoặc thu mẫu.",
             "capabilities": {"measurement": False, "hardware": False, "ai": False},
-            "collection_protocol": {"version": "product_auto_60_90_120_60.v1",
-                "baseline_s": 60, "wait_exposure_s": 90, "exposure_s": 120, "recovery_s": 60}}
+            "collection_protocol": {
+                "version": collection_protocol({**SCORE_PHASE_DURATIONS, 'recovery_s': DEFAULT_RECOVERY_S}),
+                "baseline_s": 60, "wait_exposure_s": 90, "exposure_s": 120, "recovery_s": DEFAULT_RECOVERY_S}}

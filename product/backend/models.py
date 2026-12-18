@@ -118,5 +118,6 @@ class InferenceResult(Base):
     status: Mapped[str] = mapped_column(String(32), default="PENDING")
     synthetic: Mapped[bool] = mapped_column(default=False)
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    request_config: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")
     created_at: Mapped[int] = mapped_column(default=lambda: int(time.time()))
     finished_at: Mapped[int | None] = mapped_column(nullable=True)

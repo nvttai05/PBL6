@@ -47,3 +47,20 @@ body{color:#15243B;background:#F3F6FB}a{color:#0E7490}p{font-size:1rem;line-heig
 }
 .person-open{border:0;background:transparent;color:var(--cyan);font:inherit;font-weight:700;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:4px}.person-entry{border-bottom:1px solid var(--border)}.person-entry>article{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}.person-entry>article .button-row{margin:0}.person-reference{margin:0 0 24px;padding:24px;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}.person-reference .section-heading{gap:16px;align-items:center}.person-reference label{max-width:850px}.current-reference{padding:18px;background:#FFF;border:1px solid var(--border);border-radius:8px;margin:18px 0}.current-reference h4{margin:0 0 10px}.current-reference li{margin:10px 0}.current-reference a{margin-left:10px}
 @media(max-width:760px){.person-entry>article{flex-direction:column;align-items:stretch}.person-reference{padding:18px 14px}.person-reference .section-heading{align-items:flex-start;flex-direction:column}.person-reference .button-row{display:grid;grid-template-columns:1fr}.person-reference .button-row button{width:100%}.person-entry>article .button-row{flex-wrap:wrap}}
+
+
+.signal-window{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;width:auto;max-width:none;margin:0;font-size:.875rem;font-weight:600}
+.signal-window select{width:auto;min-width:112px;padding:6px 10px}
+.monitoring>.signal-window{margin:0 0 12px}
+.overview-trace{height:190px}
+.detailed-signals .trace,.monitoring .trace{height:96px;min-height:0}
+.sample-picker-scroll{max-height:290px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:8px;padding:0}
+.sample-picker-scroll .sample-table{margin:0}
+.sample-picker-scroll th{position:sticky;z-index:1;top:0;background:var(--surface-raised)}
+.sample-picker-scroll .sample-table :is(th,td){padding:5px 9px}
+.sample-picker-scroll .sample-table strong{line-height:1.2}
+.sample-picker-scroll .sample-table small{font-size:.7rem;line-height:1.15}
+.sample-picker-scroll .sample-table button{min-height:34px;padding:4px 10px}
+.sample-picker-scroll:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sample-picker-action{display:flex;justify-content:flex-end;margin:8px 0 12px}
+@media(max-width:760px){.overview-trace{height:155px}.sample-picker-scroll{max-height:240px}}

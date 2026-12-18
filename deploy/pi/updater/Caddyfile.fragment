@@ -1,0 +1,14 @@
+# Add inside the existing HTTPS site, before the Product fallback.
+@private_update_health path /api/v1/internal/update-status
+respond @private_update_health 404
+
+@update_upload {
+    method POST
+    path /admin/updates/api/upload
+}
+request_body @update_upload {
+    max_size 1GiB
+}
+
+@admin_updates path /admin/updates /admin/updates/*
+reverse_proxy @admin_updates 127.0.0.1:8011

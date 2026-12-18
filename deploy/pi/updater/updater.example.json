@@ -1,0 +1,12 @@
+{
+  "root": "/home/pi/robonose",
+  "seed": "/home/pi/robonose/releases/baseline",
+  "database": "/absolute/path/to/operational/product.sqlite3",
+  "product_config": "/home/pi/robonose/shared/product.local.json",
+  "keys": "/etc/robonose/trusted-release-keys",
+  "wheelhouses": ["/absolute/path/to/wheelhouse", "/absolute/path/to/wheelhouse-cpu"],
+  "unit": "robonose-product-managed.service",
+  "product_port": 8001,
+  "updater_port": 8011,
+  "origin": "https://192.168.50.142"
+}

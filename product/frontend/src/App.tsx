@@ -1,3 +1,4 @@
+import { ModelAdmin } from "./model-admin"
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
@@ -75,7 +76,7 @@ function Layout({ admin = false }: { admin?: boolean }) {
   const [logoutError, setLogoutError] = useState(''), [navOpen, setNavOpen] = useState(false)
   const prefix = admin ? '/admin' : '/app'
   const links = admin ? [
-    ['', 'grid', 'Tổng quan'], ['/device', 'wave', 'Thiết bị & tín hiệu'], ['/users', 'person', 'Tài khoản'], ['/persons', 'fingerprint', 'Hồ sơ danh tính'], ['/samples', 'database', 'Mẫu mùi'], ['/backups', 'shield', 'Sao lưu'], ['/logs', 'clock', 'Nhật ký'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
+    ['', 'grid', 'Tổng quan'], ['/device', 'wave', 'Thiết bị & tín hiệu'], ['/users', 'person', 'Tài khoản'], ['/persons', 'fingerprint', 'Hồ sơ danh tính'], ['/samples', 'database', 'Mẫu mùi'], ['/backups', 'shield', 'Sao lưu'], ['/models','settings','Quản lý model'], ['/logs', 'clock', 'Nhật ký'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
   ] : [
     ['', 'grid', 'Tổng quan'], ['/enroll', 'fingerprint', 'Đăng ký mẫu mùi'], ['/identify', 'scan', 'Nhận diện danh tính'], ['/coffee', 'wave', 'Phát hiện cà phê'], ['/history', 'database', 'Thư viện mẫu'], ['/persons', 'person', 'Hồ sơ danh tính'], ['/monitor', 'wave', 'Giám sát cảm biến'], ['/help', 'help', 'Hướng dẫn'], ['/account', 'settings', 'Tài khoản của tôi'],
   ]
@@ -88,7 +89,7 @@ function Layout({ admin = false }: { admin?: boolean }) {
     <a className="skip-link" href="#main-content">Đến nội dung chính</a>
     {navOpen && <button className="nav-backdrop" aria-label="Đóng menu" onClick={() => setNavOpen(false)} />}
     <aside className="sidebar" id="primary-navigation"><Link className="brand" to={prefix}><Mark /><span>RoboNose<span className="brand-sub">ELECTRONIC NOSE SYSTEM</span></span></Link>
-      <div className="nav-label">{admin ? 'OPERATIONS CENTER' : 'USER CONSOLE'}</div><nav aria-label="Điều hướng chính">{links.map(([path, icon, label]) => <NavLink className={() => selectedPath(path) ? 'active' : ''} key={path} to={prefix + path}><Glyph kind={icon} /><span>{label}</span></NavLink>)}</nav>
+      <div className="nav-label">{admin ? 'OPERATIONS CENTER' : 'USER CONSOLE'}</div><nav aria-label="Điều hướng chính">{links.map(([path, icon, label]) => <NavLink className={() => selectedPath(path) ? 'active' : ''} key={path} to={prefix + path}><Glyph kind={icon} /><span>{label}</span></NavLink>)}{admin && <a href="/admin/updates/"><Glyph kind="settings" /><span>Quản lý phiên bản</span></a>}</nav>
       {auth?.user.role === 'ADMIN' && <Link className="switch-space" to={admin ? '/app' : '/admin'}><Glyph kind="shield" />{admin ? 'Mở không gian User' : 'Mở quản trị'}</Link>}
       <div className="sidebar-bottom"><div className="station-note"><Glyph kind="chip" /><div><strong>RoboNose Station</strong><small>ESP32-S3 / 5 cảm biến</small></div></div><div className="identity-line"><span className="avatar">{auth?.user.display_name.slice(0, 1).toUpperCase()}</span><div><strong>{auth?.user.display_name}</strong><small>{admin ? 'Quản trị viên' : 'Người dùng'}</small></div><button className="icon-button" onClick={logout} aria-label="Đăng xuất"><Glyph kind="logout" /></button></div>{logoutError && <p className="error" role="alert">{logoutError}</p>}</div>
     </aside>
@@ -96,7 +97,7 @@ function Layout({ admin = false }: { admin?: boolean }) {
       <main className="main" id="main-content"><ModeBanner />{!location.pathname.includes('/measurements/') && <MeasurementTracker key={auth!.user.id} userId={auth!.user.id} compact />}
         <Routes><Route index element={admin ? <AdminDashboardView /> : <UserDashboard />} /><Route path="account" element={<Account />} /><Route path="help" element={<Help />} />
           <Route path="measurements/:identifier" element={<MeasurementPage userId={auth!.user.id} />} />
-          {admin ? <><Route path="users" element={<Accounts />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Quản lý thông tin và sự đồng ý sử dụng mẫu." /><People /></>} /><Route path="samples" element={<Library admin />} /><Route path="backups" element={<Backups />} /><Route path="device" element={<DevicePage />} /><Route path="logs" element={<Logs />} /></> : <><Route path="identity" element={<LegacyCaptureRoute />} /><Route path="enroll" element={<Capture key="enroll" />} /><Route path="identify" element={<Capture key="identify" purpose="IDENTIFICATION" />} /><Route path="coffee" element={<Capture key="coffee" coffee />} /><Route path="history" element={<Library />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Tạo hồ sơ trước khi đăng ký mẫu mùi." /><People /></>} /><Route path="monitor" element={<MonitoringPage />} /></>}
+          {admin ? <><Route path="users" element={<Accounts />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Quản lý thông tin và sự đồng ý sử dụng mẫu." /><People /></>} /><Route path="samples" element={<Library admin />} /><Route path="backups" element={<Backups />} /><Route path="device" element={<DevicePage />} /><Route path="logs" element={<Logs />} /><Route path="models" element={<ModelAdmin />} /></> : <><Route path="identity" element={<LegacyCaptureRoute />} /><Route path="enroll" element={<Capture key="enroll" />} /><Route path="identify" element={<Capture key="identify" purpose="IDENTIFICATION" />} /><Route path="coffee" element={<Capture key="coffee" coffee />} /><Route path="history" element={<Library />} /><Route path="persons" element={<><PageTitle title="Hồ sơ danh tính" text="Tạo hồ sơ trước khi đăng ký mẫu mùi." /><People /></>} /><Route path="monitor" element={<MonitoringPage />} /></>}
           <Route path="*" element={<Navigate to={prefix} replace />} />
         </Routes>
       </main><footer><span>RoboNose / AI-powered Electronic Nose System</span><span>PBL6 · Một trạm, một lượt đo</span></footer>

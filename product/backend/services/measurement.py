@@ -12,10 +12,11 @@ from sqlalchemy.exc import IntegrityError
 
 from robonose_s3.storage_layout import DatasetLease, trial_directory
 from ..adapters.hardware import HardwareAdapter
+from ..collection_protocol import collection_protocol
 from ..models import DeviceSession, Measurement, OdorSample, Person, Setting, SystemLog
 from .preview import CHANNELS
+from ..update_gate import synced_flag
 
-PROTOCOL = 'product_auto_60_90_120_60.v1'
 ACTIVE = ('CREATED', 'CAPTURING', 'FINALIZING', 'PENDING_SYNC')
 
 
@@ -23,6 +24,7 @@ class StationService:
     def __init__(self, settings, sessions):
         self.settings, self.sessions = settings, sessions
         self.gateway = HardwareAdapter(settings)
+        self.result_led = None
         self.lock = threading.RLock()
         self.stop = threading.Event()
         self.active_id = None
@@ -54,6 +56,8 @@ class StationService:
             if self.state == 'FAULT': raise ValueError('Phiên lỗi: kết thúc phiên, kiểm tra/reset thiết bị trước khi mở phiên mới')
             self.state='WARMING_UP'
             try:
+                if self.settings.mode == 'hardware':
+                    synced_flag(self.settings.update_root,'hardware-unconfirmed',True)
                 self.gateway.open(self.config)
                 s=self.gateway.session
                 with self.sessions() as db:
@@ -63,18 +67,18 @@ class StationService:
                             details={'config':self.config,'device':s.snapshot().get('device_info',{})}))
                         db.commit()
                 self.state='READY';self.error=None
-            except Exception as e:
-                self.state='FAULT';self.error=str(e)
+            except Exception:
+                self.state='FAULT';self.error='Không thể mở phiên thiết bị. Kiểm tra log tại Pi.'
                 self.gateway.close('startup error')
                 raise
 
-    def create(self, owner, purpose, person_id, name, key):
+    def create(self, owner, purpose, person_id, name, key, selection=None, model_key=None):
         if purpose not in ('ENROLLMENT','IDENTIFICATION','COFFEE','MAINTENANCE'):
             raise ValueError('Chức năng xác minh 1:1 đã bỏ')
         with self.lock, self.sessions() as db:
             existing=db.scalar(select(Measurement).where(Measurement.owner_id==owner.id,Measurement.idempotency_key==key))
             if existing:
-                if existing.purpose!=purpose or existing.person_id!=person_id:
+                if existing.purpose!=purpose or existing.person_id!=person_id or existing.config.get('requested_model')!=model_key:
                     raise ValueError('Idempotency key đã dùng cho yêu cầu khác')
                 return existing
             if purpose=='ENROLLMENT':
@@ -95,12 +99,16 @@ class StationService:
             m=Measurement(owner_id=owner.id,purpose=purpose,person_id=person_id,draft_name=name.strip(),
                 auto_name=f'sample{count}_{day}',idempotency_key=key,station_slot=1,
                 session_id=self.gateway.session.engine.recorder.session_id,
-                config={**self.config,'collection_protocol_version':PROTOCOL,'mode':self.settings.mode,
-                        'simulation_speed':self.settings.simulation_speed,'user_workflow_version':'simple_user.v1'})
+                config={**self.config,'collection_protocol_version':collection_protocol(self.config),'mode':self.settings.mode,
+                        'simulation_speed':self.settings.simulation_speed,'user_workflow_version':'simple_user.v1',
+                        'model_selection':selection,'requested_model':model_key})
             db.add(m)
             try: db.commit()
             except IntegrityError:
                 db.rollback();raise ValueError('Trạm đang được sử dụng')
+            if self.result_led is not None:
+                self.result_led.begin(m.id, hardware=self.settings.mode=='hardware',
+                                      identification=purpose=='IDENTIFICATION')
             self.active_id=m.id;self.state='BUSY'
             return m
 
@@ -110,6 +118,8 @@ class StationService:
             if not m or m.status not in ('CREATED','CAPTURING'):
                 raise ValueError('Lượt đã chốt hoặc không còn có thể hủy')
             m.cancel_requested=True;db.commit()
+            if self.result_led is not None:
+                self.result_led.clear(identifier)
 
     def clean(self, seconds, owner):
         # The core owns the filtered route in WAIT_NAME after ABORT. Keep the
@@ -133,6 +143,8 @@ class StationService:
     def end(self):
         with self.lock:
             self.closing=True
+            if self.result_led is not None:
+                self.result_led.clear()
             try:
                 s=self.gateway.close()
                 if self.active_id:
@@ -145,6 +157,11 @@ class StationService:
                             ds.status='ERROR' if s['writer']['error'] else 'CLOSED'
                             ds.details={**ds.details,'off_confirmed':s.get('off_confirmed'), 'last_snapshot':{k:s.get(k) for k in ('phase','pump_pwm_pct','valve_energized')}}
                             db.commit()
+                if self.settings.mode=='hardware' and self.settings.update_root and s:
+                    recorder=self.gateway.session.engine.recorder
+                    if (s.get('off_confirmed') is True and recorder.done.is_set() and
+                            not recorder.fault_reason and recorder.final_details.get('shutdown_drain_complete') is True):
+                        synced_flag(self.settings.update_root,'hardware-unconfirmed',False)
                 self.state='OFFLINE';return s
             finally: self.closing=False
 
@@ -159,14 +176,22 @@ class StationService:
             try:
                 with self.lock:
                     if self.active_id: self._advance()
-                    elif self.state in ('READY','WARMING_UP') and self.gateway.session and self.gateway.snapshot().get('phase')=='ERROR':
-                        self.state='FAULT';self.error='Phiên thiết bị lỗi';self.log(self.error,'DEVICE_FAULT')
+                    elif self.state in ('READY','WARMING_UP') and self.gateway.session:
+                        snapshot=self.gateway.snapshot()
+                        failed=snapshot.get('phase')=='ERROR'
+                        if self.result_led is not None and (failed or self.gateway.session.finished.is_set()
+                                                           or snapshot.get('writer',{}).get('error')):
+                            self.result_led.clear()
+                        if failed:
+                            self.state='FAULT';self.error='Phiên thiết bị lỗi';self.log(self.error,'DEVICE_FAULT')
             except Exception as e:
-                self.error=str(e);self.state='FAULT'
+                self.error='Lượt đo lỗi. Kiểm tra log phiên tại Pi.';self.state='FAULT'
+                if self.result_led is not None:
+                    self.result_led.clear()
                 try:
                     self.gateway.close('product workflow fault')
-                    if self.active_id: self._recover_one(self.active_id,str(e))
-                    self.log(str(e),'MEASUREMENT_FAULT')
+                    if self.active_id: self._recover_one(self.active_id,self.error)
+                    self.log(type(e).__name__,'MEASUREMENT_FAULT')
                 except Exception:
                     # Raw remains authoritative; restart reconcile retries pending records.
                     pass
@@ -263,7 +288,10 @@ class StationService:
             current=db.get(Measurement,m.id)
             current.status='CANCELLED' if m.cancel_requested else 'FAILED' if status!='COMPLETE' else 'COMPLETED'
             current.station_slot=None;current.ended_at=int(time.time())
-            db.commit();return True
+            db.commit()
+            if self.result_led is not None and current.status!='COMPLETED':
+                self.result_led.clear(m.id)
+            return True
 
     def _recover_one(self,identifier,error):
         with self.sessions() as db:
@@ -286,12 +314,12 @@ class StationService:
             db.commit()
         for m in pending:self._recover_one(m.id,'Backend interrupted; no automatic resume')
 
-    def snapshot(self,admin=False):
+    def snapshot(self,admin=False,history_seconds=120):
         s=self.gateway.snapshot()
         result={'mode':{'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[self.settings.mode],
             'synthetic':self.settings.mode!='hardware','station_status':self.state,'phase':s.get('phase') if s else None,
             'hardware_connected':bool(s and self.settings.mode=='hardware'),'capturing':bool(self.active_id),
-            'timestamp':int(time.time()),'channels':[],'history_seconds':60,'active_measurement_id':self.active_id,
+            'timestamp':int(time.time()),'channels':[],'history_seconds':history_seconds,'history_offsets_s':[],'active_measurement_id':self.active_id,
             'message':self.error or ('Thiết bị sẵn sàng' if self.state=='READY' else 'Mở phiên để theo dõi tín hiệu'),
             'pump_pwm_pct':s.get('pump_pwm_pct',0) if s else 0,'valve_energized':s.get('valve_energized',False) if s else False,
             'air_path_commanded':s.get('air_path_commanded') if s else None,'quality':s.get('quality') if s else {},
@@ -299,7 +327,10 @@ class StationService:
             'capabilities':{'measurement':True,'hardware':self.settings.hardware_enabled,'ai':True},
             'off_confirmed':s.get('off_confirmed') if s else None}
         if s:
-            history=s.get('history',())[-60:]
+            rows=s.get('history',())
+            latest=rows[-1]['mono_s'] if rows else 0
+            history=[row for row in rows if row['mono_s']>=latest-history_seconds]
+            result['history_offsets_s']=[round(row['mono_s']-latest,3) for row in history]
             keys=['tgs2602_voltage_v','mq3_1_voltage_v','mq135_2_voltage_v','mq3_2_voltage_v','gas_resistance_ohm','temperature_c','humidity_pct','pressure_hpa']
             for spec,key in zip(CHANNELS,keys):
                 values=[r.get(key) for r in history]

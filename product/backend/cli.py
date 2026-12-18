@@ -1,5 +1,6 @@
 import argparse
 import getpass
+import os
 import sys
 
 from sqlalchemy import select
@@ -44,6 +45,7 @@ def main():
     restore.add_argument('--archive', required=True)
     restore.add_argument('--destination', required=True)
     args = parser.parse_args()
+    os.umask(0o077)
     settings = Settings.load()
     if args.action == "migrate":
         migrate(settings.database_path)
@@ -70,7 +72,10 @@ def main():
         import uvicorn
         from .main import create_app
         # Object instance, single worker, no reload: no duplicate application owner.
-        uvicorn.run(create_app(settings), host=settings.host, port=settings.port, workers=1)
+        uvicorn.run(create_app(settings), host=settings.host, port=settings.port, workers=1,
+                    proxy_headers=bool(settings.trusted_proxy_ips),
+                    forwarded_allow_ips=",".join(settings.trusted_proxy_ips),
+                    access_log=False)
 
 
 if __name__ == "__main__":

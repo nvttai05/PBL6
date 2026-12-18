@@ -1,6 +1,7 @@
 """Versioned extension boundary. No built-in real algorithm or fixed feature size."""
 import hashlib
 import importlib
+from pathlib import Path
 import json
 import queue
 import threading
@@ -10,6 +11,10 @@ from typing import Protocol
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from ..models import InferenceResult, Measurement, OdorSample, Person, User
+from ..security import SecurityAudit
+from ..update_gate import admission
+from .registry import MODELS, Registry, worker_input
+from .result_led import logger as led_logger, result_pattern
 
 
 class AIAdapter(Protocol):
@@ -52,15 +57,18 @@ def load_adapter(settings):
 
 
 class AIService:
-    def __init__(self,settings,sessions):
+    def __init__(self,settings,sessions,result_led=None):
         self.settings,self.sessions=settings,sessions
+        self.result_led=result_led
         self.adapter=load_adapter(settings)
+        self.registry=Registry(settings,self.adapter)
+        self.security_audit=SecurityAudit()
         self.queue=queue.Queue(16);self.stop=threading.Event();self.stalled=False
         self.submit_lock=threading.Lock()
         self.enqueued=set();self.auto_offset=0
         with sessions() as db:
             for row in db.scalars(select(InferenceResult).where(InferenceResult.status.in_(('PENDING','RUNNING')))):
-                if row.idempotency_key.startswith('auto:'):
+                if row.idempotency_key.startswith('auto:') or row.request_config:
                     row.status='PENDING';row.payload={};row.finished_at=None
                 else:
                     row.status='FAILED';row.payload={'reason':'BACKEND_INTERRUPTED'};row.finished_at=int(time.time())
@@ -69,39 +77,63 @@ class AIService:
         self.automation=threading.Thread(target=self._automate,daemon=True,name='product-ai-workflow');self.automation.start()
 
     def status(self):
-        return {t:self.adapter.get_model_status(t) for t in ('IDENTIFICATION','COFFEE','REFERENCE')}
+        return {**{t:self.adapter.get_model_status(t) for t in ('IDENTIFICATION','REFERENCE')},
+                'COFFEE':self.registry.model_info('v6a')}
 
     def sample_input(self,db,sample):
         m=db.get(Measurement,sample.measurement_id)
         folder=(self.settings.data_root/sample.folder).resolve()
         if not folder.is_relative_to(self.settings.data_root.resolve()):raise ValueError('Invalid asset path')
-        raw=folder/'raw.csv'
+        raw=(folder/'raw.csv').resolve()
+        metadata_path=(folder/'metadata.json').resolve()
+        if raw.parent!=folder or metadata_path.parent!=folder:raise ValueError('Invalid asset path')
         if not sample.finalized or sample.process_status!='COMPLETE':raise ValueError('Sample is not complete/finalized')
-        if hashlib.sha256(raw.read_bytes()).hexdigest()!=sample.raw_sha256:raise ValueError('Raw hash mismatch')
-        metadata=json.loads((folder/'metadata.json').read_text(encoding='utf-8'))
+        with raw.open('rb') as stream:
+            if hashlib.file_digest(stream,'sha256').hexdigest()!=sample.raw_sha256:raise ValueError('Raw hash mismatch')
+        metadata=json.loads(metadata_path.read_text(encoding='utf-8'))
         if not metadata.get('export_finalized') or metadata.get('trial_id')!=m.trial_uuid:raise ValueError('Invalid export metadata')
         return {'id':sample.id,'person_id':sample.reference_person_id,'raw_path':str(raw),
             'metadata':metadata,'raw_sha256':sample.raw_sha256,'config':m.config,
             'phase_intervals':metadata.get('intervals',[]),'collection_protocol_version':m.config['collection_protocol_version'],
             'mode':sample.mode,'qc':{} if getattr(self.adapter,'prepare_existing',False) else sample.qc}
 
-    def submit(self,owner,sample,task,target,key):
+    def submit(self,owner,sample,task,target,key,selection=None,model_key=None,*,capture_id=None):
+        try:
+            with admission(self.settings.update_root):
+                return self._submit(owner,sample,task,target,key,selection,model_key,capture_id)
+        except BlockingIOError as error:
+            raise ValueError('RoboNose đang bảo trì') from error
+
+    def _submit(self,owner,sample,task,target,key,selection,model_key,capture_id=None):
         if task=='VERIFICATION':raise ValueError('Chức năng xác minh 1:1 đã bỏ; sử dụng nhận diện danh tính')
         with self.submit_lock,self.sessions() as db:
             previous=db.scalar(select(InferenceResult).where(InferenceResult.requested_by==owner.id,InferenceResult.idempotency_key==key))
             if previous:
-                if (previous.sample_id,previous.task,previous.target_person_id)!=(sample.id,task,target):raise ValueError('Idempotency key reused')
+                same_input=(previous.sample_id,previous.task,previous.target_person_id)==(sample.id,task,target)
+                if not same_input or (selection is not None and previous.request_config!=selection) or (
+                    selection is None and previous.request_config.get('requested_model')!=model_key
+                ):
+                    raise ValueError('Idempotency key reused')
                 return previous
+            if selection is None:
+                selection=self.registry.snapshot(db,sample.owner_id,task,model_key,query=sample)
+                if selection:
+                    selection['requested_model']=model_key
+            if task in ('IDENTIFICATION','COFFEE') and selection.get('model_key') not in MODELS:
+                raise ValueError('Model cũ chỉ còn trong lịch sử. Hãy chọn model hiện hành.')
             if self.stalled or self.queue.full():raise ValueError('AI worker is busy; retry later')
-            row=InferenceResult(sample_id=sample.id,requested_by=owner.id,task=task,target_person_id=target,idempotency_key=key)
-            db.add(row);db.commit();self.queue.put_nowait(row.id);self.enqueued.add(row.id);return row
+            row=InferenceResult(sample_id=sample.id,requested_by=owner.id,task=task,target_person_id=target,idempotency_key=key,request_config=selection)
+            db.add(row);db.commit()
+            if self.result_led is not None and capture_id is not None and task=='IDENTIFICATION':
+                self.result_led.bind(capture_id,row.id)
+            self.queue.put_nowait(row.id);self.enqueued.add(row.id);return row
 
     def _automate(self):
         while not self.stop.wait(.6):
             if self.stalled:continue
             try:
                 # Durable PENDING jobs survive a restart; never resume acquisition here.
-                with self.submit_lock,self.sessions() as db:
+                with admission(self.settings.update_root), self.submit_lock,self.sessions() as db:
                     for row in db.scalars(select(InferenceResult).where(InferenceResult.status=='PENDING').order_by(InferenceResult.created_at).limit(32)):
                         if row.id not in self.enqueued and not self.queue.full():
                             self.queue.put_nowait(row.id);self.enqueued.add(row.id)
@@ -123,13 +155,17 @@ class AIService:
                         elif automatic and m.purpose in ('IDENTIFICATION','COFFEE'):
                             task=m.purpose;target=None
                         else:continue
-                        status=self.adapter.get_model_status(task)
-                        if status.get('status')!='READY':continue
+                        selection=m.config.get('model_selection') if task!='REFERENCE' else None
+                        if task!='REFERENCE' and (not selection or selection.get('model_key') not in MODELS):
+                            continue
+                        status=(self.registry.model_info(selection['model_key']) if selection else
+                                self.adapter.get_model_status(task))
+                        if not selection and status.get('status')!='READY':continue
                         version=status.get('model_version') or 'configured'
                         key='auto:'+sample.id+':'+task+':'+hashlib.sha256(version.encode()).hexdigest()[:12] if task=='REFERENCE' else 'auto:'+m.id+':'+task
                         existing=db.scalar(select(InferenceResult.id).where(InferenceResult.requested_by==sample.owner_id,InferenceResult.idempotency_key==key))
                         if existing:continue
-                        if task=='IDENTIFICATION':
+                        if task=='IDENTIFICATION' and (not selection or selection['model_key']=='gallery'):
                             refs=list(db.scalars(select(OdorSample).where(OdorSample.owner_id==sample.owner_id,OdorSample.mode==sample.mode,OdorSample.reference_status=='REGISTERED')))
                             pending=False
                             for ref in refs:
@@ -142,7 +178,10 @@ class AIService:
                                 if not ref_job or ref_job.status in ('PENDING','RUNNING'):pending=True
                             if pending:continue
                         owner=db.get(User,sample.owner_id)
-                        if owner and owner.status=='ACTIVE':self.submit(owner,sample,task,target,key)
+                        if owner and owner.status=='ACTIVE':
+                            if selection:
+                                selection={**selection,'query':{'id':sample.id,'sha256':sample.raw_sha256}}
+                            self.submit(owner,sample,task,target,key,selection or {},capture_id=m.id)
             except (ValueError,OSError,RuntimeError,SQLAlchemyError):
                 # Persisted requests are revisited next tick, without losing raw or reopening COM.
                 continue
@@ -150,7 +189,16 @@ class AIService:
     def _compute(self,identifier):
         with self.sessions() as db:
             row=db.get(InferenceResult,identifier);sample=db.get(OdorSample,row.sample_id)
-            info=self.adapter.get_model_status(row.task)
+            selection=row.request_config
+            key=selection.get('model_key')
+            if (row.task in ('IDENTIFICATION','COFFEE') and key not in MODELS) or row.task=='VERIFICATION':
+                return 'UNAVAILABLE',{'reason':'MODEL_RETIRED'},False
+            extended=key in ('f2','v6a')
+            info=self.registry.model_info(key) if key else self.adapter.get_model_status(row.task)
+            if selection and (sample.owner_id!=selection['owner'] or sample.mode!=selection['mode'] or
+                              selection['query']!={'id':sample.id,'sha256':sample.raw_sha256}
+                              or (info.get('pipeline_fingerprint') or info.get('model_version'))!=selection['fingerprint']):
+                return 'UNAVAILABLE',{'reason':'MODEL_REQUEST_STALE'},False
             if info.get('status')!='READY':return 'MODEL_NOT_CONFIGURED',info,False
             query=self.sample_input(db,sample)
             person=db.get(Person,row.target_person_id) if row.target_person_id else None
@@ -158,19 +206,30 @@ class AIService:
                 return 'UNAVAILABLE',{'reason':'PERSON_REVOKED'},False
             refs=[]
             if row.task in ('VERIFICATION','IDENTIFICATION'):
-                rows=db.scalars(select(OdorSample).where(OdorSample.reference_status=='REGISTERED',OdorSample.mode==sample.mode))
+                entries=selection.get('references') if selection else None
+                rows=([db.get(OdorSample,x['id']) for x in entries] if entries is not None else
+                      db.scalars(select(OdorSample).where(OdorSample.reference_status=='REGISTERED',OdorSample.mode==sample.mode)))
+                expected={x['id']:x for x in entries or []}
+                seen={sample.raw_sha256}
                 for r in rows:
+                    if not r or r.owner_id!=sample.owner_id or r.mode!=sample.mode or r.reference_status!='REGISTERED':
+                        continue
+                    item=expected.get(r.id)
+                    if item and (item['sha256']!=r.raw_sha256 or item['person_id']!=r.reference_person_id):
+                        continue
                     p=db.get(Person,r.reference_person_id)
                     # Access scope is checked again at execution, including newly revoked consent.
                     if not p or not p.consent or p.status!='ACTIVE' or p.owner_id!=sample.owner_id:continue
                     if row.task=='VERIFICATION' and p.id!=row.target_person_id:continue
-                    if r.id==sample.id or r.raw_sha256==sample.raw_sha256:continue
-                    if getattr(self.adapter,'prepare_existing',False) and info['model_version'] not in r.qc.get('pipeline_artifacts',{}):continue
-                    try:refs.append(self.sample_input(db,r))
+                    if r.id==sample.id or r.raw_sha256 in seen:continue
+                    if not extended and getattr(self.adapter,'prepare_existing',False) and info['model_version'] not in r.qc.get('pipeline_artifacts',{}):continue
+                    try:
+                        refs.append(worker_input(db,self,r) if extended else self.sample_input(db,r))
+                        seen.add(r.raw_sha256)
                     except (ValueError,OSError,KeyError):continue
                 if not refs:return 'NO_REFERENCE',{'reason':'No usable reference in permitted gallery'},False
-            if row.task=='COFFEE':result=self.adapter.detect_coffee(query)
-            elif row.task=='VERIFICATION':result=self.adapter.verify(query,row.target_person_id,refs)
+            if extended:
+                result=self.registry.worker(key,{'query':worker_input(db,self,sample),'references':refs})
             elif row.task=='REFERENCE':
                 if sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id:
                     return 'UNAVAILABLE',{'reason':'REFERENCE_REVOKED'},False
@@ -183,12 +242,14 @@ class AIService:
                     raise ValueError('Adapter modified reference raw')
             if not isinstance(result,dict):raise ValueError('Adapter must return an object')
             if result.get('status') in ('UNAVAILABLE','NO_REFERENCE','MODEL_NOT_CONFIGURED','FAILED'):
+                if result.get('reason') == 'PIPELINE_CHANGED_RESTART_REQUIRED':
+                    self.security_audit.record('AI_MODEL_INTEGRITY_FAILURE')
                 json.dumps(result,allow_nan=False)
                 return result['status'],{**result,'model_version':info.get('model_version'),
                     'preprocessing_version':info.get('preprocessing_version'),
                     'raw_sha256':sample.raw_sha256,'collection_protocol_version':query['collection_protocol_version']},bool(info.get('synthetic'))
             decision=result.get('decision')
-            allowed={'IDENTIFICATION':{'MATCHED','UNKNOWN','RANKED_ONLY','UNCERTAIN'},'VERIFICATION':{'VERIFIED','NOT_VERIFIED','SIMILARITY_ONLY','UNCERTAIN'},'COFFEE':{'DETECTED','NOT_DETECTED'},'REFERENCE':{None}}
+            allowed={'IDENTIFICATION':{'RANKED_ONLY','UNCERTAIN'},'COFFEE':{'DETECTED','NOT_DETECTED','UNCERTAIN'},'REFERENCE':{None}}
             if decision not in allowed[row.task]:raise ValueError('Invalid adapter decision')
             payload={**result,'model_version':info.get('model_version'),'preprocessing_version':info.get('preprocessing_version'),
                 'raw_sha256':sample.raw_sha256,'collection_protocol_version':query['collection_protocol_version'],
@@ -200,6 +261,29 @@ class AIService:
             json.dumps(payload,allow_nan=False)
             return 'SUCCEEDED',payload,bool(info.get('synthetic'))
 
+    def _notify_result_led(self, identifier):
+        if self.result_led is None:
+            return
+        capture_id=self.result_led.capture_for(identifier)
+        if capture_id is None:
+            return
+        pattern=None
+        try:
+            with self.sessions() as db:
+                job=db.get(InferenceResult,identifier)
+                sample=db.get(OdorSample,job.sample_id)
+                measurement=db.get(Measurement,capture_id)
+                owner=db.get(User,job.requested_by)
+                if (sample and measurement and owner and job.task=='IDENTIFICATION'
+                        and sample.measurement_id==capture_id and sample.mode=='HARDWARE'
+                        and sample.finalized and sample.process_status=='COMPLETE'
+                        and measurement.status=='COMPLETED' and measurement.purpose=='IDENTIFICATION'
+                        and sample.owner_id==measurement.owner_id==owner.id and owner.status=='ACTIVE'):
+                    pattern=result_pattern(job.status,job.payload,job.synthetic)
+        except Exception as error:
+            led_logger.error('result_led could not read committed result: %s',type(error).__name__)
+        self.result_led.finish(capture_id,identifier,pattern)
+
     def _run(self):
         while not self.stop.is_set():
             try:identifier=self.queue.get(timeout=.1)
@@ -210,7 +294,9 @@ class AIService:
                 outcome=[]
                 def invoke():
                     try:outcome.append(self._compute(identifier))
-                    except Exception as e:outcome.append(('FAILED',{'reason':type(e).__name__,'message':str(e)},False))
+                    except Exception as e:
+                        self.security_audit.record('AI_TASK_FAILED',type(e).__name__)
+                        outcome.append(('FAILED',{'reason':'INFERENCE_FAILED','message':'Không thể xử lý mẫu. Kiểm tra log tại Pi.'},False))
                 if self.stalled:outcome=[('FAILED',{'reason':'ADAPTER_STALLED'},False)]
                 else:
                     worker=threading.Thread(target=invoke,daemon=True);worker.start();worker.join(self.settings.ai_timeout_s)
@@ -226,7 +312,7 @@ class AIService:
                             revoked=not p or not p.consent or p.status!='ACTIVE'
                         for ref in payload.get('reference_snapshot',[]):
                             s=db.get(OdorSample,ref['sample_id']);p=db.get(Person,ref['person_id'])
-                            revoked=revoked or not s or s.reference_status!='REGISTERED' or not p or not p.consent or p.status!='ACTIVE'
+                            revoked=revoked or not s or s.reference_status!='REGISTERED' or s.raw_sha256!=ref['raw_sha256'] or s.reference_person_id!=ref['person_id'] or not p or not p.consent or p.status!='ACTIVE'
                         if revoked:
                             row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_OR_CONSENT_REVOKED_DURING_JOB'}
                     if row.task=='REFERENCE' and row.status=='SUCCEEDED':
@@ -241,6 +327,7 @@ class AIService:
                         else:
                             row.status='UNAVAILABLE';row.payload={'reason':'REFERENCE_CHANGED_OR_REVOKED_DURING_JOB'}
                     db.commit()
+                self._notify_result_led(identifier)
             except Exception:
                 self.stalled=True
             finally:

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SensorOverview, UserStationControls } from './live'
+import { SignalWindowPicker, signalHistoryPath, type SignalWindow } from './signal-window'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Empty, Glyph, Trace } from './components'
 import { DeviceControls, Feedback, statusText, useResource } from './workflows'
@@ -42,13 +43,14 @@ export function AIEngine({ compact = false }: { compact?: boolean }) {
 }
 
 export function Telemetry({ compact = false, title = true, device: supplied }: { compact?: boolean; title?: boolean; device?: Device }) {
-  const { data, error } = useResource<Device>('/device/status', 1000), device = supplied || data
+  const [seconds, setSeconds] = useState<SignalWindow>(120)
+  const { data, error } = useResource<Device>(signalHistoryPath('/device/status', seconds), 1000), device = (seconds === 120 ? supplied : undefined) || data
   const [group, setGroup] = useState<'odor' | 'environment'>('odor')
   const channels = group === 'odor' ? device?.channels.slice(0, 5) : device?.channels.slice(5)
   return <section className="panel monitoring">{title && <div className="section-heading"><div><h2>Tín hiệu cảm biến trực tiếp</h2><p>Chọn nhóm tín hiệu cần theo dõi.</p></div><span className={`badge ${device?.synthetic ? 'amber' : 'green'}`}>{modeText(device?.mode)}</span></div>}
-    <div className="content-tabs" role="group" aria-label="Nhóm tín hiệu"><button aria-pressed={group === 'odor'} onClick={() => setGroup('odor')}>Tín hiệu mùi · 5 cảm biến</button><button aria-pressed={group === 'environment'} onClick={() => setGroup('environment')}>Môi trường · T / RH / P</button></div><Feedback error={error} />
+    <div className="content-tabs" role="group" aria-label="Nhóm tín hiệu"><button aria-pressed={group === 'odor'} onClick={() => setGroup('odor')}>Tín hiệu mùi · 5 cảm biến</button><button aria-pressed={group === 'environment'} onClick={() => setGroup('environment')}>Môi trường · T / RH / P</button></div><SignalWindowPicker seconds={seconds} onChange={setSeconds} /><Feedback error={error} />
     {!device && !error && <p role="status">Đang tải tín hiệu…</p>}
-    <div className="channels">{channels?.map(c => <Trace key={c.key} channel={c} />)}</div>
+    <div className="channels">{channels?.map(c => <Trace key={c.key} channel={c} offsets={device?.history_offsets_s} seconds={seconds} />)}</div>
     {device?.channels.length === 0 && <Empty title="Chưa có tín hiệu cảm biến">Bắt đầu thu mẫu simulation hoặc nhờ admin mở phiên thiết bị.</Empty>}
     <div className="signal-footer"><span>Chất lượng: <strong>{device?.quality.overall || 'Chưa đủ dữ liệu'}</strong></span><span>Khoảng trống giữ nguyên · Không nội suy</span></div>
   </section>
@@ -69,8 +71,9 @@ const actions = [
 ]
 export function UserDashboard() {
   const { data, error } = useResource<Dashboard>('/dashboard', 4000)
-  const device = useResource<Device>('/device/status', 1000)
-  return <div className="overview-page"><div className="page-title"><div><h1>Xin chào{data ? ', ' + data.display_name : ''}</h1><p>Chọn chức năng để bắt đầu.</p></div></div><Feedback error={error} /><ReadinessSummary device={device} /><UserStationControls device={device.data} reload={device.reload} /><SensorOverview device={device.data} />
+  const [seconds, setSeconds] = useState<SignalWindow>(120)
+  const device = useResource<Device>(signalHistoryPath('/device/status', seconds), 1000)
+  return <div className="overview-page"><div className="page-title"><div><h1>Xin chào{data ? ', ' + data.display_name : ''}</h1><p>Chọn chức năng để bắt đầu.</p></div></div><Feedback error={error} /><ReadinessSummary device={device} /><UserStationControls device={device.data} reload={device.reload} /><SensorOverview device={device.data} seconds={seconds} onSeconds={setSeconds} />
     <section className="primary-tasks" aria-label="Chức năng chính"><div className="action-grid">{actions.map(([id, icon, label, description, color, route]) => <Link key={id} to={route} className={`action-card ${color}`}><span className="action-icon"><Glyph kind={icon} /></span><div><h2>{label}</h2><p>{description}</p></div><span className="action-open">Mở chức năng</span></Link>)}</div></section>
     <section className="panel recent-panel"><div className="section-heading"><h2>Hoạt động gần đây</h2><Link to="/app/history">Xem tất cả</Link></div>{data?.recent_measurements.length ? <div className="recent-list">{data.recent_measurements.slice(0, 3).map(m => <article key={m.id}><span className="event-icon"><Glyph kind="wave" /></span><strong>{m.name}</strong><span className="badge">{statusText(m.status)}</span></article>)}</div> : <Empty title="Chưa có lượt đo">Chọn một chức năng để bắt đầu thu mẫu.</Empty>}</section>
   </div>

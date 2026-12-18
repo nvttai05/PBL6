@@ -1,17 +1,21 @@
 from collections import OrderedDict, deque
 import hashlib
 import hmac
+from ipaddress import ip_address
+import logging
 import secrets
 import threading
 import time
 
 from fastapi import Depends, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
 from .models import AuthSession, User
 
 COOKIE = "robonose_product_session"
+MAX_REQUEST_BYTES = 16 * 1024
 passwords = PasswordHash.recommended()
 DUMMY_HASH = passwords.hash("not-a-real-user-password")
 
@@ -79,3 +83,61 @@ class AuthLimiter:
             points.append(now)
             while len(self.entries) > 4096:
                 self.entries.popitem(last=False)
+
+
+def client_ip(request):
+    try:
+        return str(ip_address(request.client.host)) if request.client else "unknown"
+    except ValueError:
+        return "unknown"
+
+
+class SecurityAudit:
+    """Bound repeated events without logging URLs, payloads or supplied usernames."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.recent = {}
+        self.logger = logging.getLogger("robonose.product")
+
+    def record(self, event, source="-"):
+        now = time.monotonic()
+        with self.lock:
+            if now - self.recent.get(event, float("-inf")) < 5:
+                return
+            self.recent[event] = now
+        self.logger.warning("security_event=%s source=%s", event, source)
+
+
+class RequestBodyLimit:
+    """Bound bytes received even when the request has no Content-Length."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] in ("GET", "HEAD", "OPTIONS"):
+            await self.app(scope, receive, send)
+            return
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > MAX_REQUEST_BYTES:
+                await JSONResponse({"detail": "Yêu cầu quá lớn"}, status_code=413)(scope, receive, send)
+                return
+            body.extend(chunk)
+            if not message.get("more_body"):
+                break
+
+        async def replay():
+            nonlocal body
+            if body is None:
+                return await receive()
+            message = {"type": "http.request", "body": bytes(body), "more_body": False}
+            body = None
+            return message
+
+        await self.app(scope, replay, send)

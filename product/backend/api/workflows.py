@@ -1,7 +1,9 @@
 import hashlib
 import json
 from pathlib import Path
+from typing import Literal
 import uuid
+from zipfile import BadZipFile
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
@@ -26,6 +28,7 @@ class PersonInput(StrictInput):
 
 
 class MeasureInput(StrictInput):
+    model_key: str | None = Field(default=None,max_length=30)
     purpose: str = Field(pattern='^(ENROLLMENT|IDENTIFICATION|COFFEE)$')
     person_id: str | None = None
     name: str = Field(default='',max_length=100)
@@ -58,6 +61,8 @@ class TimingInput(StrictInput):
 
 
 class InferInput(StrictInput):
+    model_key: str | None = Field(default=None,max_length=30)
+    retry_job_id: str | None = Field(default=None,max_length=36)
     task: str = Field(pattern='^(REFERENCE|IDENTIFICATION|COFFEE)$')
     target_person_id: str | None = None
     idempotency_key: str = Field(min_length=8,max_length=100)
@@ -71,6 +76,10 @@ def owned(db,cls,identifier,user):
 
 def view(row,admin=False):
     result={c.name:getattr(row,c.name) for c in row.__table__.columns}
+    if isinstance(row,InferenceResult) and row.status=='FAILED' and row.payload.get('message'):
+        result['payload']={**row.payload,'message':'Không thể xử lý mẫu. Kiểm tra log tại Pi.'}
+    if isinstance(row,Measurement) and row.status=='FAILED' and row.error:
+        result['error']='Lượt đo lỗi. Kiểm tra log phiên tại Pi.'
     for key in ('folder','path','station_slot'):
         if not admin:result.pop(key,None)
     return result
@@ -194,8 +203,12 @@ def select_reference(identifier:str,data:ReferenceSelection,request:Request,user
 
 
 @router.post('/measurements',status_code=202)
-def measure(data:MeasureInput,request:Request,user:User=Depends(csrf_user)):
-    try:return view(request.app.state.station.create(user,data.purpose,data.person_id,data.name,data.idempotency_key))
+def measure(data:MeasureInput,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    try:
+        existing=db.scalar(select(Measurement).where(Measurement.owner_id==user.id,Measurement.idempotency_key==data.idempotency_key))
+        selection=(existing.config.get('model_selection') if existing else
+                   request.app.state.ai.registry.snapshot(db,user.id,data.purpose,data.model_key))
+        return view(request.app.state.station.create(user,data.purpose,data.person_id,data.name,data.idempotency_key,selection,data.model_key))
     except ValueError as e:bad_request(e)
 
 
@@ -210,18 +223,20 @@ def measurements(user:User=Depends(current_user),db:Session=Depends(db_session),
 
 
 @router.get('/measurements/{identifier}')
-def measurement(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session)):
+def measurement(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session),
+                history_seconds: Literal['120','600']='120'):
     m=owned(db,Measurement,identifier,user)
     sample=db.scalar(select(OdorSample).where(OdorSample.measurement_id==m.id))
-    s=request.app.state.station.snapshot(user.role=='ADMIN')
+    s=request.app.state.station.snapshot(user.role=='ADMIN',int(history_seconds)) if request.app.state.station.active_id==m.id else None
     person=db.get(Person,m.person_id) if m.person_id else None
     task='REFERENCE' if m.purpose=='ENROLLMENT' else m.purpose
     job=db.scalar(select(InferenceResult).where(InferenceResult.sample_id==sample.id,InferenceResult.task==task)
         .order_by(InferenceResult.created_at.desc(),literal_column('inference_results.rowid').desc())) if sample else None
     return {**view(m), 'sample_id':sample.id if sample else None,'person_name':person.display_name if person else None,
         'reference_status':sample.reference_status if sample else None,'workflow_job':view(job) if job else None,
-        'ai_status':request.app.state.ai.adapter.get_model_status(task),
-        'device':s if s['active_measurement_id']==m.id else None}
+        'ai_status':(request.app.state.ai.registry.model_info(m.config['model_selection']['model_key'])
+                     if m.config.get('model_selection') else request.app.state.ai.adapter.get_model_status(task)),
+        'device':s if s and s['active_measurement_id']==m.id else None}
 
 
 @router.patch('/measurements/{identifier}')
@@ -294,7 +309,17 @@ def infer(identifier:str,data:InferInput,request:Request,user:User=Depends(csrf_
         p=owned(db,Person,data.target_person_id,user)
         if not p.consent:raise HTTPException(409,'Đồng ý sử dụng hồ sơ đã thu hồi')
     elif data.target_person_id:raise HTTPException(422,'Task này không nhận danh tính đích')
-    try:return view(request.app.state.ai.submit(user,s,data.task,data.target_person_id,data.idempotency_key))
+    selection=None
+    if data.retry_job_id:
+        previous=db.get(InferenceResult,data.retry_job_id)
+        if not previous or previous.requested_by!=user.id or previous.sample_id!=s.id or previous.task!=data.task or data.model_key:
+            raise HTTPException(404,'Không tìm thấy job để thử lại')
+        selection=previous.request_config or None
+        if data.task in ('IDENTIFICATION','COFFEE'):
+            from ..services.registry import MODELS
+            if not selection or selection.get('model_key') not in MODELS:
+                raise HTTPException(409,'Model cũ chỉ còn trong lịch sử. Hãy tạo lượt phân tích mới.')
+    try:return view(request.app.state.ai.submit(user,s,data.task,data.target_person_id,data.idempotency_key,selection,data.model_key))
     except ValueError as e:bad_request(e)
 
 
@@ -325,7 +350,11 @@ def user_session_action(data:UserSessionAction,request:Request,user:User=Depends
             if data.action=='open':station.open()
             else:station.end()
             station.log(data.action+' by '+user.id,'USER_DEVICE_ACTION')
-        except (ValueError,RuntimeError,TimeoutError) as e:bad_request(e)
+        except (OSError,RuntimeError,ValueError) as e:
+            request.app.state.security_audit.record('DEVICE_ACTION_FAILED')
+            if station.state=='FAULT' or isinstance(e,(OSError,RuntimeError)):
+                raise HTTPException(409,'Thao tác thiết bị thất bại. Kiểm tra trạng thái và log tại Pi.') from e
+            bad_request(e)
         return station.snapshot(user.role=='ADMIN')
 
 
@@ -338,7 +367,11 @@ def action(data:ActionInput,request:Request,user:User=Depends(csrf_user)):
         elif data.action=='fault':station.gateway.simulate_fault()
         else:station.clean(data.seconds,user)
         station.log(data.action+' by '+user.id,'ADMIN_DEVICE_ACTION')
-    except (ValueError,RuntimeError,TimeoutError) as e:bad_request(e)
+    except (OSError,RuntimeError,ValueError) as e:
+        request.app.state.security_audit.record('DEVICE_ACTION_FAILED')
+        if station.state=='FAULT' or isinstance(e,(OSError,RuntimeError)):
+            raise HTTPException(409,'Thao tác thiết bị thất bại. Kiểm tra trạng thái và log tại Pi.') from e
+        bad_request(e)
     return station.snapshot(True)
 
 
@@ -349,7 +382,10 @@ def get_config(request:Request):return request.app.state.station.config
 @router.patch('/admin/settings',dependencies=[Depends(admin_user)])
 def set_config(data:TimingInput,request:Request,user:User=Depends(csrf_user)):
     try:request.app.state.station.configure(data.model_dump())
-    except (ValueError,RuntimeError) as e:bad_request(e)
+    except (OSError,ValueError,RuntimeError) as e:
+        if isinstance(e,ValueError):bad_request(e)
+        raise HTTPException(409,'Không thể áp dụng cấu hình thiết bị') from e
+    request.app.state.security_audit.record('STATION_CONFIG_UPDATED',user.id)
     return request.app.state.station.config
 
 
@@ -363,20 +399,23 @@ def backup(request:Request,user:User=Depends(csrf_user)):
     station=request.app.state.station
     with station.lock:
         if station.active_id or station.state!='OFFLINE':raise HTTPException(409,'Kết thúc phiên vận hành trước khi backup')
-        path=create_backup(request.app.state.settings);station.log('backup '+path.name,'BACKUP')
+        try:path=create_backup(request.app.state.settings)
+        except (ValueError,OSError) as e:raise HTTPException(409,'Không thể tạo bản sao dữ liệu') from e
+        station.log('backup '+path.name,'BACKUP')
     return {'id':path.stem,'bytes':path.stat().st_size}
 
 
 def backup_path(settings,identifier):
     if not all(c.isalnum() or c in '_-' for c in identifier):raise HTTPException(404,'Invalid backup ID')
     path=settings.backup_root/(identifier+'.zip')
-    if not path.is_file():raise HTTPException(404,'Backup không tồn tại')
+    if path.is_symlink() or not path.is_file():raise HTTPException(404,'Backup không tồn tại')
     return path
 
 
 @router.get('/admin/backups/{identifier}',dependencies=[Depends(admin_user)])
 def download_backup(identifier:str,request:Request):
     path=backup_path(request.app.state.settings,identifier)
+    request.app.state.security_audit.record('BACKUP_DOWNLOADED')
     return FileResponse(path,filename=path.name,media_type='application/zip')
 
 
@@ -385,7 +424,9 @@ def restore(identifier:str,request:Request,user:User=Depends(csrf_user)):
     settings=request.app.state.settings
     dest=settings.backup_root.parent/'restores'/uuid.uuid4().hex
     try:config=restore_backup(backup_path(settings,identifier),dest)
-    except ValueError as e:bad_request(e)
+    except (ValueError,OSError,BadZipFile,KeyError) as e:
+        raise HTTPException(409,'Không thể khôi phục bản sao. Kiểm tra định dạng và tính toàn vẹn.') from e
+    request.app.state.security_audit.record('BACKUP_RESTORED',user.id)
     return {'config_path':str(config),'message':'Đã khôi phục vào vùng mới; DB đang chạy không bị thay thế. Tắt server trước khi dùng cấu hình này.'}
 
 
@@ -393,5 +434,7 @@ def restore(identifier:str,request:Request,user:User=Depends(csrf_user)):
 def export(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session)):
     sample=owned(db,OdorSample,identifier,user)
     try:query=request.app.state.ai.sample_input(db,sample)
-    except (ValueError,OSError) as e:raise HTTPException(409,str(e))
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(409,'Không thể xuất mẫu. Kiểm tra dữ liệu đã chốt.') from e
+    request.app.state.security_audit.record('SAMPLE_EXPORTED')
     return FileResponse(query['raw_path'],filename=sample.id+'.csv',media_type='text/csv')

@@ -3,6 +3,9 @@ import json
 import os
 from pathlib import Path
 
+from .collection_protocol import DEFAULT_RECOVERY_S
+from .services.result_led import ResultLedConfig
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -24,7 +27,7 @@ class Settings:
     wait_prepare_s: int = 30
     wait_stabilize_s: int = 60
     exposure_s: int = 120
-    recovery_s: int = 60
+    recovery_s: int = DEFAULT_RECOVERY_S
     command_timeout_s: float = 8
     ai_adapter: str = "unconfigured"
     ai_timeout_s: float = 30
@@ -32,6 +35,11 @@ class Settings:
     ai_cpu_threads: int = 1
     session_hours: int = 8
     cookie_secure: bool = False
+    trusted_proxy_ips: tuple[str, ...] = ()
+    api_docs_enabled: bool = True
+    update_root: Path | None = None
+    model_extension_root: Path | None = None
+    result_led: ResultLedConfig = ResultLedConfig()
     allowed_origins: tuple[str, ...] = ("http://127.0.0.1:8001", "http://localhost:8001",
                                       "http://127.0.0.1:5173", "http://localhost:5173")
 
@@ -55,6 +63,8 @@ class Settings:
             raise ValueError('AI timeout must be in [.05,300] seconds')
         if type(self.ai_cpu_threads) is not int or not 1 <= self.ai_cpu_threads <= 8:
             raise ValueError('AI CPU threads must be in [1,8]')
+        if not set(self.trusted_proxy_ips) <= {"127.0.0.1", "::1"}:
+            raise ValueError("Product reverse proxies must use explicit loopback addresses")
         if not 1 <= self.port <= 65535 or not 1 <= self.session_hours <= 168:
             raise ValueError("Invalid port or session lifetime")
 
@@ -68,8 +78,17 @@ class Settings:
             if key in value:
                 candidate = Path(value[key])
                 value[key] = candidate if candidate.is_absolute() else ROOT / candidate
-        if "allowed_origins" in value:
-            value["allowed_origins"] = tuple(value["allowed_origins"])
+        if "result_led" in value:
+            value["result_led"] = ResultLedConfig(**value["result_led"])
+        if value.get("model_extension_root"):
+            value["model_extension_root"] = (ROOT / value["model_extension_root"]).resolve()
+        if value.get("update_root"):
+            value["update_root"] = Path(value["update_root"]).resolve()
+            if os.environ.get("ROBONOSE_RELEASE_ID"):
+                value["frontend_path"] = ROOT / "frontend"
+        for key in ("allowed_origins", "trusted_proxy_ips"):
+            if key in value:
+                value[key] = tuple(value[key])
         if os.environ.get("ROBONOSE_PRODUCT_SIMULATION") == "1":
             value["mode"] = "simulation"
         return cls(**value)

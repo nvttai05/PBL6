@@ -1,0 +1,18 @@
+[Unit]
+Description=RoboNose Admin updater
+After=network.target
+
+[Service]
+Type=exec
+WorkingDirectory=/opt/robonose-updater
+ExecStart=/opt/robonose-updater/.venv/bin/python -m product_updater.web /etc/robonose/updater.local.json
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=default.target

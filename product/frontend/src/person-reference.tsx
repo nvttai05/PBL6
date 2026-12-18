@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { api } from './api'
+import { createIdempotencyKey } from './idempotency'
 import { useList, ListToolbar, ListState, Pagination, SampleTable } from './lists'
 import type { SampleRow } from './lists'
 
@@ -19,7 +20,7 @@ export function PersonReference({ person, close }: { person: { id: string; displ
     return () => { alive = false; clearInterval(timer) }
   }, [job?.id, job?.status, list.reload])
   async function prepare(id: string) {
-    try { setJob(await api<Job>('/samples/' + id + '/inferences', 'POST', { task: 'REFERENCE', target_person_id: person.id, idempotency_key: crypto.randomUUID() })) }
+    try { setJob(await api<Job>('/samples/' + id + '/inferences', 'POST', { task: 'REFERENCE', target_person_id: person.id, idempotency_key: createIdempotencyKey() })) }
     catch (e) { setError((e as Error).message) }
   }
   async function change() {

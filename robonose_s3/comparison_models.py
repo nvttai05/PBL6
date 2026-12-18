@@ -10,9 +10,10 @@ import threading
 import uuid
 from .ensemble import MEMBERS, ENSEMBLES, validate_profile
 from .handoff_catalog import HANDOFF_KEYS, RECONSTRUCTED_KEYS, staged_entries
+from . import additional_models as additional
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = ('legacy_rescnn64', 'v3', 'v4', 'features36') + ENSEMBLES + HANDOFF_KEYS
+KEYS = ('legacy_rescnn64', 'v3', 'v4', 'features36') + ENSEMBLES + HANDOFF_KEYS + additional.IDENTITY
 FOLDERS = {'v3': '01_V3', 'v4': '02_V4', 'features36': '03_Features36_Euclid'}
 
 
@@ -46,6 +47,7 @@ class ComparisonModels:
         self._ensemble_preflight()
         self.items.update(staged_entries(ROOT, self.config))
         self._reconstructed_preflight()
+        self.items.update(additional.entries(self.config,self.python))
         model_dir=getattr(legacy,'model_dir',None) or getattr(legacy,'options',{}).get('model_dir')
         self.legacy_dir=Path(model_dir).resolve() if model_dir else None
         self.legacy_files={}
@@ -69,6 +71,8 @@ class ComparisonModels:
         return names
 
     def _verify(self, key):
+        if key in (*additional.IDENTITY,additional.COFFEE):
+            return additional.selection(self.config,key)['pipeline_fingerprint']
         if key=='v4_unfiltered':
             return hashlib.sha256((self._verify('v4')+'unfiltered_bundle.v1').encode()).hexdigest()
         if key in RECONSTRUCTED_KEYS:
@@ -214,7 +218,7 @@ class ComparisonModels:
                 item.update(status='UNAVAILABLE',reason=str(exc))
 
     def selection(self, key):
-        if key not in KEYS:raise ValueError('Unknown comparison model')
+        if key not in (*KEYS,additional.COFFEE):raise ValueError('Unknown comparison model')
         if key == 'legacy_rescnn64':
             item=self.describe()[0]
             if self.legacy_dir and self._legacy_hash()!=self.legacy_fingerprint:raise ValueError('Legacy assets changed')
@@ -232,6 +236,7 @@ class ComparisonModels:
         if not all(isinstance(k, str) for k in keys) or len(set(keys))!=len(keys):
             raise ValueError('Pipeline keys must be unique strings')
         selections = [self.selection(key) for key in keys]
+        if any(s['model_key']==additional.COFFEE for s in selections):raise ValueError('Coffee is a separate task')
         dependencies = {}
         for selection in selections:
             if selection['model_key'] in ENSEMBLES or selection['model_key'] in RECONSTRUCTED_KEYS:
@@ -240,10 +245,15 @@ class ComparisonModels:
                 dependencies[selection['model_key']] = selection
         value = {'selections': selections, 'dependencies': dependencies}
         fingerprint = hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
-        return dict(value, model_key='multi_pipeline', configuration='common_gallery_top3.v1',
+        return dict(value, model_key='multi_pipeline', configuration='common_gallery_all.v2',
                     pipeline_fingerprint=fingerprint)
 
     def _selection_fingerprint(self, selection):
+        if 'unknown_policy' in selection:
+            from .unknown_detection import snapshot
+            old=selection['unknown_policy']
+            if snapshot(self.config,old['variant'])['fingerprint']!=old['fingerprint']:
+                raise ValueError('Unknown decision policy changed after enqueue')
         key = selection['model_key']
         if key == 'multi_pipeline':
             for member in [*selection['selections'], *selection['dependencies'].values()]:
@@ -272,23 +282,26 @@ class ComparisonModels:
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             self.process=child
         try:
-            timeout = self.ensemble_timeout if key in ENSEMBLES or key in RECONSTRUCTED_KEYS or key=='multi_pipeline' else self.timeout
+            timeout = self.ensemble_timeout if key in (*ENSEMBLES,*RECONSTRUCTED_KEYS,*additional.IDENTITY,additional.COFFEE,'multi_pipeline') else self.timeout
             stdout,stderr=child.communicate(json.dumps(request).encode(),timeout=timeout)
             if child.returncode:raise ValueError(stderr.decode('utf-8',errors='replace').strip()[-2000:] or 'Comparison child failed')
             result=json.loads(stdout)
+            result.setdefault('requested_gallery',candidate_ids)
             actual=self._selection_fingerprint(selection)
             if actual!=selection['pipeline_fingerprint']:
                 raise ValueError('Comparison assets changed during inference')
-            if key in ENSEMBLES or key in RECONSTRUCTED_KEYS or key=='multi_pipeline':
-                self._save_trace(result)
+            if 'unknown_policy' in selection:
+                from .unknown_detection import apply
+                apply(result,selection['unknown_policy'])
+            self._save_trace(result)
             with self.lock:
                 if key in self.items:self.items[key]['status']='READY'
             return result
         except subprocess.TimeoutExpired as e:
-            child.kill();child.communicate()
+            self._terminate(child);child.communicate()
             raise TimeoutError('Comparison model timeout; child terminated') from e
         finally:
-            if child.poll() is None:child.kill();child.communicate()
+            if child.poll() is None:self._terminate(child);child.communicate()
             with self.lock:
                 self.process=None
                 if key in self.items and self.items[key]['status']=='LOADING':self.items[key]['status']='AVAILABLE_UNLOADED'
@@ -338,4 +351,15 @@ class ComparisonModels:
     def close(self):
         with self.lock:
             self.closed=True
-            if self.process and self.process.poll() is None:self.process.kill()
+            if self.process and self.process.poll() is None:self._terminate(self.process)
+
+    def freeze_unknown_policy(self,selection,variant):
+        from .unknown_detection import snapshot
+        return dict(deepcopy(selection),unknown_policy=snapshot(self.config,variant))
+
+    @staticmethod
+    def _terminate(child):
+        if os.name=='nt' and child.poll() is None:
+            subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True,
+                           creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        if child.poll() is None:child.kill()
