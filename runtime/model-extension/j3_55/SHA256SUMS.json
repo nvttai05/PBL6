@@ -1,0 +1,15 @@
+{
+  "j3/__init__.py": "6909745d8631129fddc21094a7e8fc01c70da3342c78d2fde81e0e7db042f50d",
+  "j3/calibration.py": "5eb147d6d59a45b076f5cfe4fee64f25cbc6531fc332fb36d2b09101ccefc05f",
+  "j3/config.py": "7e32abc81381eb414bf9d7fc5ae2c64ed4fdc915eb9a78765361328cf16009d9",
+  "j3/features.py": "9841ed5513e56993bd1b4d242b75775fa923786b02fbf54ffc6a9f6f0c015f6f",
+  "j3/pairwise_model.py": "35a05ea12882e5bc7a9e57e48f319d81573ab84c6aadeac0f10d5e45b02ea424",
+  "j3/parameters.py": "e5f5bb44d7e3101a23b3507a3fa9c31de559018a2461e7b02213d33c3d301dcb",
+  "j3/quality.py": "676a9eba44c391eca56bef86fed4ea4d7702b8793db3cb19fc5539914c72a87d",
+  "j3/session.py": "ad50be54bbd512cb3080f7b5dbd320c6160efbfb61141e08a1c4bf5d085e9fbc",
+  "j3/signals.py": "48b847303e924f1fdf77d85ec0f5117e481d3dc9ca47699f73ecd16c3932d2a3",
+  "model/J3.json": "e8123a288627d21f0cdf16fbbe3b494fe40c3a5e6aa8cee74c3be26d0eecacf9",
+  "requirements.txt": "33eb232b2ead4ffff0e3b1256e457b26477d2ea6eded746b44a2bbcb53463814",
+  "run.py": "d6d587054b32be4d15ca5f2276d6a356ddfedb796cba7435f526bf3f26bef93c",
+  "test_handoff.py": "67a5eed5300497e28cb5c8b183ec9977b04138c84f312d52be884b1c43c34b75"
+}

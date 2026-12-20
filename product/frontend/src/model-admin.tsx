@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { J3Admin } from './j3-admin'
 import { api } from './api'
 import { Feedback, useResource } from './workflows'
 
@@ -47,7 +46,6 @@ export function ModelAdmin() {
       <section className="panel"><h2>Phát hiện cà phê</h2>
         <p>V6A · {data.models.some(model=>model.key==='v6a' && model.status==='READY') ? 'Sẵn sàng' : 'Chưa sẵn sàng'}</p>
       </section>
-      <J3Admin />
     </>}
   </>
 }

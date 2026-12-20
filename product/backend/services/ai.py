@@ -207,22 +207,19 @@ class AIService:
                 return 'UNAVAILABLE',{'reason':'PERSON_REVOKED'},False
             if key=='j3':
                 try:
-                    profile=j3_profile.check(db,sample.owner_id,selection['j3_profile_id'])
-                    if db.get(Measurement,sample.measurement_id).session_id!=profile['device_session']:
-                        raise ValueError('Mẫu khác phiên của bộ chuẩn J3')
-                    j3_profile.validate_inputs(db,self,profile)
-                    result=self.registry.worker('j3',{'operation':'predict','record':profile['record'],
+                    profile=j3_profile.match_references(db,self,selection,sample)
+                    result=self.registry.worker('j3',{'operation':'predict','references':profile,
                                                     'query':j3_profile.worker_sample(query)})
                     if 'decision' not in result:
                         return 'UNAVAILABLE',result,False
-                    self.sample_input(db,sample)
-                    j3_profile.validate_inputs(db,self,profile)
                     for item in result['candidates']:
                         item['display_name']=db.get(Person,item['person_id']).display_name
-                    return 'SUCCEEDED',{**result,'profile_id':profile['id'],'model_version':info['model_version']},False
+                    return 'SUCCEEDED',{**result,'model_version':info['model_version'],
+                        'reference_snapshot':[{'sample_id':r['id'],'person_id':r['person'],'raw_sha256':r['sha']}
+                                              for r in profile]},False
                 except (ValueError,OSError,KeyError):
                     return 'UNAVAILABLE',{'reason':'J3_PROFILE_OR_INPUT_STALE',
-                        'message':'Kiểm tra phiên thu, bộ chuẩn và quyền sử dụng mẫu J3.'},False
+                        'message':'Kiểm tra phiên thu và mẫu đăng ký hiện hành cho J3.'},False
             refs=[]
             if row.task in ('VERIFICATION','IDENTIFICATION'):
                 entries=selection.get('references') if selection else None
@@ -329,9 +326,8 @@ class AIService:
                         if row.request_config.get('model_key')=='j3':
                             try:
                                 sample=db.get(OdorSample,row.sample_id)
-                                profile=j3_profile.check(db,sample.owner_id,row.request_config['j3_profile_id'])
+                                j3_profile.match_references(db,self,row.request_config,sample)
                                 self.sample_input(db,sample)
-                                j3_profile.validate_inputs(db,self,profile)
                             except (ValueError,OSError,KeyError):
                                 revoked=True
                         if row.target_person_id:

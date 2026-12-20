@@ -16,6 +16,7 @@ from ..models import DeviceSession, InferenceResult, Measurement, OdorSample, Pe
 from ..schemas import StrictInput
 from ..security import admin_user, csrf_user, current_user, db_session
 from ..services.backup import create_backup, restore_backup
+from ..services import j3_profile
 from ..lists import page
 
 router=APIRouter(prefix='/api/v1')
@@ -47,6 +48,12 @@ class ReferenceSelection(StrictInput):
 class ActionInput(StrictInput):
     action: str = Field(pattern='^(open|close|clean|fault)$')
     seconds: int = Field(default=60,ge=1,le=3600)
+
+
+class L2Selection(StrictInput):
+    session_id: str = Field(min_length=1,max_length=36)
+    samples: dict[str, list[str]]
+    preview: str | None = Field(default=None,min_length=64,max_length=64)
 
 
 class UserSessionAction(StrictInput):
@@ -160,6 +167,35 @@ def reference_options(identifier:str,request:Request,user:User=Depends(current_u
     return {**listing,'samples':listing['items'],'active_samples':[view(s) for s in active],'mode':mode}
 
 
+def replace_reference(db, ai, person, sample_id, actor_id):
+    sample=db.get(OdorSample,sample_id)
+    if not sample or sample.owner_id!=person.owner_id:raise HTTPException(404,'Không tìm thấy mẫu thuộc tài khoản của hồ sơ')
+    if sample.reference_person_id not in (None,person.id):
+        raise HTTPException(409,'Mẫu đã gắn với danh tính khác; không thể chuyển sang hồ sơ này')
+    if not sample.finalized or sample.process_status!='COMPLETE':
+        raise HTTPException(409,'Chỉ chọn mẫu COMPLETE đã chốt file và lưu database')
+    duplicate=db.scalar(select(OdorSample.id).where(OdorSample.owner_id==person.owner_id,
+        OdorSample.mode==sample.mode,OdorSample.raw_sha256==sample.raw_sha256,
+        OdorSample.reference_status=='REGISTERED',OdorSample.reference_person_id!=person.id))
+    if duplicate:raise HTTPException(409,'Cùng dữ liệu raw đã được đăng ký cho danh tính khác')
+    try:ai.sample_input(db,sample)
+    except (OSError,ValueError,KeyError):raise HTTPException(409,'File mẫu không đầy đủ, UUID hoặc hash không khớp; giữ nguyên mẫu để kiểm tra')
+    previous=list(db.scalars(select(OdorSample).where(OdorSample.reference_person_id==person.id,
+        OdorSample.mode==sample.mode,OdorSample.reference_status=='REGISTERED',OdorSample.id!=sample.id)))
+    changed=sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id or bool(previous)
+    for old in previous:
+        old.reference_status='REVOKED';old.qc={**old.qc,'ai_ready':False}
+    if sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id:
+        sample.qc={k:v for k,v in sample.qc.items() if k not in ('feature_artifact','model_version')}
+        sample.qc={**sample.qc,'ai_ready':False}
+    sample.reference_status='REGISTERED';sample.reference_person_id=person.id
+    if changed:
+        db.add(SystemLog(actor_id=actor_id,action='PERSON_REFERENCE_CHANGED',message=json.dumps({
+            'person_id':person.id,'sample_id':sample.id,'mode':sample.mode,'raw_sha256':sample.raw_sha256,
+            'replaced_sample_ids':[old.id for old in previous]},ensure_ascii=False)))
+    return sample, previous, changed
+
+
 @router.post('/persons/{identifier}/reference')
 def select_reference(identifier:str,data:ReferenceSelection,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
     actor_id,actor_role=user.id,user.role
@@ -172,43 +208,87 @@ def select_reference(identifier:str,data:ReferenceSelection,request:Request,user
         if not person or (actor_role!='ADMIN' and person.owner_id!=actor_id):
             raise HTTPException(404,'Không tìm thấy hồ sơ được phép truy cập')
         if not person.consent or person.status!='ACTIVE':raise HTTPException(409,'Hồ sơ chưa có sự đồng ý còn hiệu lực')
-        sample=db.get(OdorSample,data.sample_id)
-        if not sample or sample.owner_id!=person.owner_id:raise HTTPException(404,'Không tìm thấy mẫu thuộc tài khoản của hồ sơ')
-        if sample.reference_person_id not in (None,person.id):
-            raise HTTPException(409,'Mẫu đã gắn với danh tính khác; không thể chuyển sang hồ sơ này')
-        if not sample.finalized or sample.process_status!='COMPLETE':
-            raise HTTPException(409,'Chỉ chọn mẫu COMPLETE đã chốt file và lưu database')
-        duplicate=db.scalar(select(OdorSample.id).where(OdorSample.owner_id==person.owner_id,
-            OdorSample.mode==sample.mode,OdorSample.raw_sha256==sample.raw_sha256,
-            OdorSample.reference_status=='REGISTERED',OdorSample.reference_person_id!=person.id))
-        if duplicate:raise HTTPException(409,'Cùng dữ liệu raw đã được đăng ký cho danh tính khác')
-        try:request.app.state.ai.sample_input(db,sample)
-        except (OSError,ValueError,KeyError):raise HTTPException(409,'File mẫu không đầy đủ, UUID hoặc hash không khớp; giữ nguyên mẫu để kiểm tra')
-        previous=list(db.scalars(select(OdorSample).where(OdorSample.reference_person_id==person.id,
-            OdorSample.mode==sample.mode,OdorSample.reference_status=='REGISTERED',OdorSample.id!=sample.id)))
-        changed=sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id or bool(previous)
-        for old in previous:
-            old.reference_status='REVOKED';old.qc={**old.qc,'ai_ready':False}
-        if sample.reference_status!='REGISTERED' or sample.reference_person_id!=person.id:
-            sample.qc={k:v for k,v in sample.qc.items() if k not in ('feature_artifact','model_version')}
-            sample.qc={**sample.qc,'ai_ready':False}
-        sample.reference_status='REGISTERED';sample.reference_person_id=person.id
-        if changed:
-            db.add(SystemLog(actor_id=actor_id,action='PERSON_REFERENCE_CHANGED',message=json.dumps({
-                'person_id':person.id,'sample_id':sample.id,'mode':sample.mode,'raw_sha256':sample.raw_sha256,
-                'replaced_sample_ids':[old.id for old in previous]},ensure_ascii=False)))
+        sample, previous, changed=replace_reference(db,request.app.state.ai,person,data.sample_id,actor_id)
         db.commit()
         return {'sample':view(sample),'replaced_sample_ids':[old.id for old in previous],'changed':changed}
     except Exception:
         db.rollback();raise
 
 
+@router.get('/persons/{identifier}/reference-l2')
+def l2_catalog(identifier:str, request:Request, user:User=Depends(current_user), db:Session=Depends(db_session)):
+    person=owned(db,Person,identifier,user)
+    if not person.consent or person.status!='ACTIVE':
+        raise HTTPException(409,'Hồ sơ chưa có sự đồng ý còn hiệu lực')
+    registry=request.app.state.ai.registry
+    available=registry.mode=='HARDWARE' and registry.model_info('j3')['status']=='READY'
+    sessions=[session for session in j3_profile.catalog(db,person.owner_id)
+              if any(p['id']==identifier for p in session['people'])] if available else []
+    return {'available':available,'sessions':sessions}
+
+
+@router.post('/persons/{identifier}/reference-l2')
+def l2_preview_or_apply(identifier:str,data:L2Selection,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
+    ai=request.app.state.ai
+    actor_id,actor_role=user.id,user.role
+    anchor=owned(db,Person,identifier,user)
+    owner=anchor.owner_id
+    if (ai.registry.mode!='HARDWARE' or ai.registry.model_info('j3')['status']!='READY'
+            or not anchor.consent or anchor.status!='ACTIVE' or identifier not in data.samples):
+        raise HTTPException(409,'Chọn hồ sơ hiện tại trong bộ L2 ở chế độ phần cứng')
+    scope=[actor_id,identifier,owner,data.session_id]
+    try:
+        proposal=j3_profile.l2_inputs(db,ai,owner,data.session_id,data.samples)
+        banks,entries,by_trial,roster=proposal
+        result=ai.registry.worker('j3',{'operation':'suggest','banks':banks})
+        if 'selected' not in result:
+            raise ValueError(result.get('message','Không thể chạy L2 cho các mẫu đã chọn'))
+        selected=[{**entries[by_trial[info['trial_id']]],'Q':info['Q'],'weak':info['weak']}
+                  for info in result['selected'].values()]
+        token=j3_profile.proposal_digest(proposal,result,scope)
+        if data.preview is None:
+            current={person_id:db.get(OdorSample,sample_id).display_name for sample_id,person_id,_ in roster}
+            selected=[{**item,'current_name':current.get(item['person_id'])} for item in selected]
+            return {'selected':[{k:v for k,v in item.items() if k not in ('sha','metadata')} for item in selected],
+                    'preview':token,'search':result['selection']}
+        if token!=data.preview:
+            raise ValueError('Mẫu hoặc cấu hình đã đổi. Hãy tạo đề xuất L2 mới.')
+        db.rollback()
+        db.connection().exec_driver_sql('BEGIN IMMEDIATE')
+        account=db.get(User,actor_id)
+        if not account or account.status!='ACTIVE' or account.role!=actor_role:
+            raise ValueError('Quyền thao tác đã thay đổi')
+        if j3_profile.l2_inputs(db,ai,owner,data.session_id,data.samples)!=proposal:
+            raise ValueError('Ứng viên hoặc mẫu đăng ký đã thay đổi')
+        changed=[]
+        for item in selected:
+            person=db.get(Person,item['person_id'])
+            if not person or person.owner_id!=owner or not person.consent or person.status!='ACTIVE':
+                raise ValueError('Hồ sơ không còn đủ quyền sử dụng')
+            sample,_,modified=replace_reference(db,ai,person,item['sample_id'],actor_id)
+            if modified:
+                changed.append(sample.id)
+        db.add(SystemLog(actor_id=actor_id,action='L2_REFERENCES_APPLIED',message=json.dumps(changed)))
+        db.commit()
+        return {'applied':True,'changed':changed}
+    except (ValueError,OSError,KeyError) as error:
+        db.rollback()
+        message=str(error) if isinstance(error,ValueError) else 'Không đọc được ứng viên L2'
+        raise HTTPException(409,message) from error
+    except Exception:
+        db.rollback()
+        raise
+
+
 @router.post('/measurements',status_code=202)
 def measure(data:MeasureInput,request:Request,user:User=Depends(csrf_user),db:Session=Depends(db_session)):
     try:
         existing=db.scalar(select(Measurement).where(Measurement.owner_id==user.id,Measurement.idempotency_key==data.idempotency_key))
+        station=request.app.state.station
+        with station.lock:
+            device_session=station.j3_session()
         selection=(existing.config.get('model_selection') if existing else
-                   request.app.state.ai.registry.snapshot(db,user.id,data.purpose,data.model_key))
+                   request.app.state.ai.registry.snapshot(db,user.id,data.purpose,data.model_key,device_session=device_session))
         return view(request.app.state.station.create(user,data.purpose,data.person_id,data.name,data.idempotency_key,selection,data.model_key,j3_candidate=data.j3_candidate))
     except ValueError as e:bad_request(e)
 

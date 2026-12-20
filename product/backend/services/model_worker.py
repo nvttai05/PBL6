@@ -1,4 +1,4 @@
-"""Isolated worker for the pinned DSRM F2 and Coffee V6A runtimes."""
+"""Isolated worker for the pinned Product model runtimes."""
 import json
 import math
 from pathlib import Path
@@ -40,25 +40,56 @@ def score_v6a(request):
     return {**result,'source_decision':result['decision'],'decision':decisions[result['decision']]}
 
 
-def score_j3(request):
-    from j3.session import calibration, enroll, load, predict
+def distinct_trials(trials):
+    if len({(t.quality.session,t.boot) for t in trials})!=1:
+        raise ValueError('Mẫu đăng ký khác phiên hoặc khác lần khởi động ESP32')
+    if any(len({getattr(t.quality,k) for t in trials})!=len(trials) for k in ('uid','sha')) or len({t.signal_id for t in trials})!=len(trials):
+        raise ValueError('Trùng mẫu đăng ký')
 
-    cal=calibration(55)
+
+def fixed_j3(refs,cal):
+    """Prepare the native matcher from fixed references without L2 selection."""
+    from j3.session import PairwiseAdaptiveMatcher, clean, sha, quality_info
+
+    trials=list(refs.values())
+    distinct_trials(trials)
+    model=PairwiseAdaptiveMatcher(cal,mode='only_time')
+    model.enroll([dict(person=person,sid=t.quality.session,id=t.quality.uid,sha=t.quality.sha,
+                       signals=t.signals) for person,t in refs.items()])
+    body=clean(dict(version=1,segments=cal['windows'],calibration=sha(cal),
+                    session=trials[0].quality.session,boot=trials[0].boot,cutoff=max(t.end for t in trials),
+                    ids=[t.quality.uid for t in trials],raw_hashes=[t.quality.sha for t in trials],
+                    signals_used=[t.signal_id for t in trials],
+                    selected={person:quality_info(t) for person,t in refs.items()},state=model.state))
+    return dict(body=body,checksum=sha(body))
+
+
+def score_j3(request):
+    from j3.quality import separate
+    from j3.session import calibration, load, predict, quality_info
+
     def read(item):
-        trial=load(item['folder'])
+        try:
+            trial=load(item['folder'])
+        except (ValueError,KeyError,OSError) as exc:
+            raise ValueError('Mẫu không đạt điều kiện dữ liệu J3/L2 (nhịp, pha hoặc ADC)') from exc
         if trial.quality.sha!=item['sha'] or trial.quality.uid!=item['trial']:
-            raise ValueError('Dữ liệu J3 không khớp mã mẫu đã lưu')
+            raise ValueError('Dữ liệu không khớp mã mẫu đã lưu')
         return trial
     try:
-        if request['operation']=='enroll':
-            return {'record':enroll({person:[read(item) for item in group]
-                                     for person,group in request['banks'].items()},cal)}
-        result=predict(request['record'],cal,read(request['query']))
-    except (ValueError, KeyError) as err:
-        message=str(err)
-        if any('/' in part or chr(92) in part for part in message.split()):
-            message='Mẫu J3 sai điều kiện dữ liệu thô (nhịp, pha hoặc chất lượng ADC)'
-        return {'status':'UNAVAILABLE','reason':'J3_INPUT_INCOMPATIBLE','message':message}
+        if request['operation']=='suggest':
+            banks={person:[read(item) for item in group] for person,group in request['banks'].items()}
+            pool=[t for bank in banks.values() for t in bank]
+            distinct_trials(pool)
+            selected,similarity,method=separate([[t.quality for t in bank] for bank in banks.values()],details=True)
+            by_id={t.quality.uid:t for t in pool}
+            return {'selected':{person:quality_info(by_id[v.uid]) for person,v in zip(banks,selected)},
+                    'max_similarity':similarity,'selection':method}
+        cal=calibration(55)
+        refs={item['person']:read(item) for item in request['references']}
+        result=predict(fixed_j3(refs,cal),cal,read(request['query']))
+    except ValueError as err:
+        return {'status':'UNAVAILABLE','reason':'J3_INPUT_INCOMPATIBLE','message':str(err)}
     tie=result['rule']=='hash'
     return {'decision':'UNCERTAIN' if tie else 'RANKED_ONLY',
             'winner_person_id':None if tie else result['winner'],

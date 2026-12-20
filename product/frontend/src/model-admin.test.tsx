@@ -7,7 +7,7 @@ vi.mock('./api', () => ({ api: vi.fn() }))
 
 test('shows only the two identity defaults and the fixed V6A coffee model', async () => {
   const mock = vi.mocked(api)
-  mock.mockImplementation(async (path,method) => path==='/admin/j3' ? {owners:[],owner:'',people:[],session_open:false,available:false,approved:{},approved_current:false} : method==='POST' ?
+  mock.mockImplementation(async (_path,method) => method==='POST' ?
     { IDENTIFICATION:{default:'f2'}, COFFEE:{default:'v6a'} } : {
       policy:{IDENTIFICATION:{default:'gallery'},COFFEE:{default:'v6a'}},
       models:[

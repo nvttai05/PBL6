@@ -246,13 +246,16 @@ def test_telemetry_windows_use_device_time_and_preserve_gaps(lab, monkeypatch):
     assert client.get('/api/v1/device/status?history_seconds=9999').status_code==422
 
 
-def test_j3_admin_access_and_csrf(lab):
+def test_l2_profile_scope_and_csrf(lab):
     _,client,_,credentials=lab
     user,_=login(client,credentials,'alice')
-    assert client.get('/api/v1/admin/j3').status_code==403
-    request={'owner_id':'invalid','samples':{}}
-    assert client.post('/api/v1/admin/j3',json=request,headers=user).status_code==403
-    admin,_=login(client,credentials,'opsadmin')
-    assert client.get('/api/v1/admin/j3').json()['session_open'] is False
-    assert client.post('/api/v1/admin/j3',json=request).status_code==403
-    assert client.post('/api/v1/admin/j3',json=request,headers=admin).status_code==409
+    person=client.post('/api/v1/persons',json={'display_name':'L2 scope','consent':True},headers=user).json()
+    endpoint='/api/v1/persons/'+person['id']+'/reference-l2'
+    assert client.get(endpoint).json()=={'available':False,'sessions':[]}
+    request={'session_id':'fixture','samples':{person['id']:['x']}}
+    assert client.post(endpoint,json=request).status_code==403
+    assert client.post(endpoint,json=request,headers=user).status_code==409
+    other,_=login(client,credentials,'bobby')
+    assert client.get(endpoint).status_code==404
+    assert client.post(endpoint,json=request,headers=other).status_code==404
+    assert client.get('/api/v1/admin/j3').status_code==404

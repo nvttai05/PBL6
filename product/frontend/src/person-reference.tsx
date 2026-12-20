@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { ReferenceL2 } from './reference-l2'
 import { api } from './api'
 import { createIdempotencyKey } from './idempotency'
 import { useList, ListToolbar, ListState, Pagination, SampleTable } from './lists'
@@ -34,6 +35,10 @@ export function PersonReference({ person, close }: { person: { id: string; displ
     {error && <p className="error" role="alert">{error}</p>}{message && <p className="notice" role="status">{message}</p>}
     {!enabled && <p>Hồ sơ đã thu hồi sự đồng ý trước đây; không thể đổi mẫu đăng ký.</p>}
     <div className="current-reference"><h4>Mẫu đăng ký hiện tại</h4>{data?.active_samples.length ? <ul>{data.active_samples.map(s => <li key={s.id}><strong>{s.display_name}</strong> <Link to={library + '?sample=' + s.id}>Xem mẫu</Link></li>)}</ul> : <p>{data ? 'Chưa có mẫu đăng ký trong chế độ này.' : 'Đang tải…'}</p>}</div>
+    {data?.mode === 'HARDWARE' && <ReferenceL2 key={person.id} personId={person.id} disabled={!enabled || processing} onApplied={() => {
+      setMessage('Đã cập nhật bộ mẫu đăng ký theo đề xuất L2.')
+      list.reload(); window.dispatchEvent(new Event('persons-updated'))
+    }} />}
     <ListToolbar label="Tìm mẫu đã lưu" value={list.term} onChange={list.setSearch} />
     <ListState loading={list.loading} error={list.error} empty={!data?.items.length} retry={list.reload} />
     <SampleTable samples={data?.items || []} selected={selected} choose={setSelected} disabled={!enabled || processing || list.loading} />
