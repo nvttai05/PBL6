@@ -1,0 +1,15 @@
+[Unit]
+Description=RoboNose Product (managed release)
+After=network.target
+
+[Service]
+Type=exec
+ExecStart=/bin/sh /opt/robonose-updater/deploy/pi/updater/launch-product.sh %h/robonose %h/robonose/shared/product.local.json
+KillSignal=SIGINT
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=yes
+Restart=no
+
+[Install]
+WantedBy=default.target

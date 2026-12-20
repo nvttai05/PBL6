@@ -1,0 +1,22 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	default_sni 192.168.50.142
+}
+
+https://192.168.50.142 {
+	bind 192.168.50.142
+	tls internal
+
+	@upgrade header Upgrade *
+	respond @upgrade 400
+	@connect method CONNECT
+	respond @connect 405
+
+	reverse_proxy 127.0.0.1:8001 {
+		header_up X-Forwarded-For {remote_host}
+		header_up -Forwarded
+		header_up -X-Real-IP
+	}
+}

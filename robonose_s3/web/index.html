@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RoboNose Control</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RN</span>
+        <div><strong>RoboNose</strong><small>Dataset S3</small></div>
+      </div>
+      <nav class="nav" aria-label="Chức năng chính">
+        <button class="nav-item active" type="button" data-page="realtime"><span>01</span>Tín hiệu & thiết bị</button>
+        <button class="nav-item" type="button" data-page="control"><span>02</span>Điều khiển thu mẫu</button>
+        <button class="nav-item" type="button" data-page="identity"><span>03</span>Dự đoán danh tính</button>
+        <button class="nav-item" type="button" data-page="comparison"><span>04</span>Đối sánh</button>
+        <button class="nav-item" type="button" data-page="library"><span>05</span>Danh sách mẫu</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" id="sidebar-dot"></span>
+        <div><strong id="sidebar-status">Đang kết nối</strong><small>Web chỉ gửi lệnh qua core hiện có</small></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Bảng điều khiển cục bộ</p>
+          <h1 id="page-title">Tín hiệu realtime</h1>
+        </div>
+        <div class="top-status">
+          <span class="mode-badge" id="mode-badge">—</span>
+          <span class="phase-badge" id="phase-badge">ĐANG TẢI</span>
+        </div>
+      </header>
+
+      <div id="global-alert" class="global-alert" hidden></div>
+
+      <article class="panel stop-row" id="session-controls" hidden>
+        <div>
+          <strong id="session-state">Chưa mở phiên</strong>
+          <small id="session-feedback" aria-live="polite"></small>
+        </div>
+        <div class="hardware-buttons">
+          <button class="primary" type="button" data-session-action="begin_session" disabled>Bắt đầu phiên</button>
+          <button class="danger" type="button" data-session-action="end_session" disabled>Kết thúc phiên</button>
+        </div>
+      </article>
+
+      <section class="page active" id="page-realtime" aria-labelledby="page-title">
+        <div class="summary-grid">
+          <article class="summary-card accent">
+            <span>Trạng thái hệ thống</span>
+            <strong id="device-status">Đang kết nối</strong>
+            <small id="device-detail">Chờ snapshot đầu tiên</small>
+          </article>
+          <article class="summary-card">
+            <span>Bơm</span>
+            <strong id="pump-value">—</strong>
+            <small>Trạng thái được ra lệnh</small>
+          </article>
+          <article class="summary-card">
+            <span>Đường khí</span>
+            <strong id="route-value">—</strong>
+            <small id="valve-value">Van —</small>
+          </article>
+          <article class="summary-card">
+            <span>Ghi dữ liệu</span>
+            <strong id="writer-status">—</strong>
+            <small id="writer-detail">—</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">Realtime · 1 Hz</p><h2>5 cảm biến vật lý</h2><small>4 cảm biến analog + 1 BME688 (Gas, nhiệt độ, độ ẩm, áp suất)</small></div>
+          <div class="section-tools">
+            <span class="device-count" id="device-count">5 thiết bị · 8 đại lượng</span>
+            <label class="compact-field">Cửa sổ
+              <select id="window-select">
+                <option value="120">2 phút</option>
+                <option value="600" selected>10 phút</option>
+                <option value="1800">30 phút</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="signal-chart-grid" id="realtime-chart-grid" aria-live="polite"></div>
+
+        <div class="lower-grid">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Thiết bị</p><h2>Trạng thái chi tiết</h2></div></div>
+            <dl class="detail-list">
+              <div><dt>Heartbeat</dt><dd id="heartbeat-value">—</dd></div>
+              <div><dt>Số mẫu</dt><dd id="sample-count">—</dd></div>
+              <div><dt>Gap / stale / lỗi</dt><dd id="health-counts">—</dd></div>
+              <div><dt>Quality</dt><dd id="quality-value">—</dd></div>
+              <div><dt>Cổng / transport</dt><dd id="device-port">—</dd></div>
+              <div><dt>Firmware</dt><dd id="device-firmware">—</dd></div>
+              <div><dt>Boot ID</dt><dd class="path" id="device-boot">—</dd></div>
+              <div><dt>ADS1115</dt><dd id="device-ads">—</dd></div>
+              <div><dt>BME688</dt><dd id="device-bme">—</dd></div>
+              <div><dt>Profile / tần số</dt><dd id="device-profile">—</dd></div>
+              <div><dt>Thư mục phiên</dt><dd class="path" id="session-path">—</dd></div>
+            </dl>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Giám sát</p><h2>Cảnh báo</h2></div><span id="warning-count">0</span></div>
+            <div class="warning-list" id="warning-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-control" aria-labelledby="page-title" hidden>
+        <article class="phase-hero panel">
+          <div>
+            <p class="eyebrow">Pha hiện tại</p>
+            <h2 id="control-phase">—</h2>
+            <p id="phase-guidance">Đang tải trạng thái thiết bị.</p>
+          </div>
+          <div class="countdown"><strong id="countdown-value">—</strong><span>thời gian còn lại</span></div>
+        </article>
+
+        <div class="phase-track" id="phase-track" aria-label="Tiến trình các giai đoạn"></div>
+
+        <div class="section-heading collection-heading">
+          <div><p class="eyebrow">Quan sát khi thu</p><h2>8 biểu đồ realtime</h2><small>4 kênh analog và đầy đủ BME688 Gas, nhiệt độ, độ ẩm, áp suất.</small></div>
+          <label class="compact-field">Cửa sổ
+            <select id="control-window-select">
+              <option value="120">2 phút</option><option value="600" selected>10 phút</option><option value="1800">30 phút</option>
+            </select>
+          </label>
+        </div>
+        <div class="collection-chart-grid" id="collection-chart-grid"></div>
+
+        <article class="panel session-config">
+          <div class="panel-head"><div><p class="eyebrow">Cấu hình phiên</p><h2>Thời gian các giai đoạn</h2></div><span>Áp dụng tại MONITOR</span></div>
+          <div class="config-grid">
+            <div><span>Baseline</span><strong id="config-baseline">60 s</strong></div>
+            <div><span>Exposure</span><strong id="config-exposure">120 s</strong></div>
+            <div><span>Recovery</span><strong id="config-recovery">60 s</strong></div>
+            <div><span>Công suất bơm</span><strong id="config-pump">80%</strong></div>
+          </div>
+          <div class="duration-form">
+            <label>Baseline (giây)<input id="duration-baseline" type="number" min="1" max="3600" step="1" value="60"></label>
+            <label>Exposure (giây)<input id="duration-exposure" type="number" min="1" max="3600" step="1" value="120"></label>
+            <label>Recovery (giây)<input id="duration-recovery" type="number" min="1" max="3600" step="1" value="60"></label>
+            <button class="primary" type="button" id="duration-save">Áp dụng thời gian</button>
+          </div>
+          <p class="config-note" id="config-note">Chỉ đổi khi đang MONITOR và MCU/core phải xác nhận.</p>
+          <div class="action-feedback" id="duration-feedback" aria-live="polite"></div>
+        </article>
+
+        <div class="control-layout">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Điều khiển</p><h2>Chuyển giai đoạn</h2></div><span>MCU xác nhận</span></div>
+            <div class="command-grid">
+              <button class="primary" type="button" data-command="start">Bắt đầu baseline</button>
+              <button type="button" data-command="expose">Mẫu đã đặt · Exposure</button>
+              <button type="button" data-command="recover">Bắt đầu recovery</button>
+              <button type="button" data-command="finish">Hoàn thành lượt</button>
+            </div>
+            <div class="trial-end-row">
+              <div><strong>Kết thúc lượt hiện tại</strong><small>Lưu sau khi đã đặt tên/ghi chú, hoặc hủy sớm lượt thu.</small></div>
+              <div class="trial-end-buttons">
+                <button type="button" data-command="next">Lưu mẫu</button>
+                <button class="danger-ghost" type="button" data-command="abort">Hủy lượt</button>
+              </div>
+            </div>
+            <div class="action-feedback" id="collection-feedback" aria-live="polite"></div>
+            <div class="stop-row">
+              <div><strong>Phần cứng</strong><small>Tắt/bật lại bơm và van; web server và log vẫn chạy.</small></div>
+              <div class="hardware-buttons">
+                <button class="danger" type="button" data-command="pause">Dừng hệ thống</button>
+                <button class="primary" type="button" data-command="resume">Bật lại hệ thống</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Metadata</p><h2>Tên và ghi chú</h2></div><span>WAIT_NAME</span></div>
+            <label>Tên mẫu<input id="sample-name" type="text" maxlength="120" placeholder="Ví dụ: Mau1"></label>
+            <button type="button" id="name-button" data-command="name">Lưu tên mẫu</button>
+            <label>Ghi chú<textarea id="sample-notes" rows="4" maxlength="1000" placeholder="Điều kiện, người thao tác, quan sát..."></textarea></label>
+            <button type="button" id="notes-button" data-command="notes">Lưu ghi chú</button>
+            <div class="action-feedback" id="metadata-feedback" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <article class="panel saved-sample" id="saved-sample-card" hidden>
+          <div><p class="eyebrow">Mẫu vừa lưu</p><h2 id="saved-sample-name">—</h2></div>
+          <div class="saved-id"><span>trial_id</span><code id="saved-sample-id">—</code></div>
+          <div class="saved-actions">
+            <span id="saved-sample-status">—</span>
+            <button type="button" id="copy-trial-button">Sao chép trial_id</button>
+            <button class="primary" type="button" id="predict-saved-button">Kiểm tra danh tính</button>
+          </div>
+            <div class="action-feedback" id="saved-feedback" aria-live="polite"></div>
+        </article>
+
+        <div class="control-layout">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Event</p><h2>Đánh dấu sự kiện</h2></div></div>
+            <div class="inline-form">
+              <label>Nội dung marker<input id="marker-text" type="text" maxlength="240" placeholder="Ví dụ: Đặt mẫu vào buồng"></label>
+              <button type="button" id="mark-button" data-command="mark">Ghi sự kiện</button>
+            </div>
+            <div class="timeline" id="event-timeline"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">Xác nhận</p><h2>Phản hồi lệnh</h2></div><span id="message-sequence">0</span></div>
+            <div class="message-log" id="message-log" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-library" aria-labelledby="page-title" hidden>
+        <article class="panel library-head">
+          <div><p class="eyebrow">Sample Library · hardware ưu tiên</p><h2>Danh sách phiên và mẫu đã lưu</h2><small id="library-source">Đang đọc data/hardware trước các nguồn khác.</small></div>
+          <div class="library-tools">
+            <input id="library-search" type="search" aria-label="Tìm mẫu" placeholder="Tìm tên, UUID, ngày hoặc nguồn · có/không dấu">
+            <select id="library-status" aria-label="Lọc trạng thái">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="COMPLETE">COMPLETE</option>
+              <option value="ABORTED">ABORTED</option>
+            </select>
+            <button class="primary" type="button" id="save-comparison-selection" disabled>Lưu lựa chọn</button>
+            <button type="button" id="clear-comparison-selection" disabled>Bỏ chọn tất cả</button>
+            <small id="library-selection-status" role="status">Chưa có mẫu được lưu.</small>
+          </div>
+        </article>
+        <article class="panel library-panel">
+          <div class="sample-table-wrap" role="region" aria-label="Danh sách mẫu đã lưu" tabindex="0">
+            <table class="sample-table">
+              <thead><tr><th scope="col" class="select-trial-cell">Chọn mẫu</th><th scope="col">Tên mẫu</th><th scope="col">Trial ID</th><th scope="col">Nguồn</th><th scope="col">Trạng thái</th><th scope="col">QC</th><th scope="col">Thời gian</th><th scope="col">Thao tác</th></tr></thead>
+              <tbody id="sample-library-body"></tbody>
+            </table>
+            <div class="empty-state library-empty" id="library-empty" hidden>Chưa tìm thấy mẫu phù hợp.</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" id="page-identity" aria-labelledby="page-title" hidden>
+        <div class="mock-banner" id="identity-model-banner"><strong>ĐANG KIỂM TRA MODEL</strong><span>Chờ trạng thái backend.</span></div>
+        <div class="inference-layout">
+          <article class="panel inference-form">
+            <p class="eyebrow">Closed-set + Unknown</p>
+            <h2>Dự đoán danh tính mẫu ẩn danh</h2>
+            <p>Mẫu vừa lưu được dự đoán tự động. Bạn cũng có thể chọn mã của một mẫu đã lưu.</p>
+            <label>Mã trial / mẫu
+              <input id="identity-sample" list="trial-options" placeholder="Trial UUID">
+            </label>
+            <datalist id="trial-options"></datalist>
+            <button class="primary" type="button" id="identity-button">Chạy dự đoán</button>
+          </article>
+          <article class="panel result-panel" id="identity-result" aria-live="polite">
+            <p class="eyebrow">Kết quả gần nhất</p>
+            <div class="empty-state">Chưa có lượt dự đoán.</div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><h2>Kiểm tra mùi cà phê</h2></div>
+          <div id="coffee-result" aria-live="polite" class="result-trace">Chờ mẫu đã lưu.</div>
+        </article>
+      </section>
+
+      <section class="page" id="page-comparison" aria-labelledby="page-title" hidden>
+        <div class="mock-banner" id="comparison-model-banner"><strong>ĐANG KIỂM TRA MODEL</strong><span>Chờ trạng thái backend.</span></div>
+        <div class="inference-layout comparison-layout">
+          <article class="panel inference-form">
+            <h2>Mẫu cần đối sánh</h2>
+            <label>Model đối sánh<select id="comparison-model" aria-label="Model đối sánh"><option value="">Đang đọc model…</option></select></label>
+            <p id="comparison-model-detail" class="model-detail"></p>
+            <div class="desktop-multi-tools">
+              <label><input type="checkbox" id="comparison-multi-mode"> So sánh nhiều pipeline (Top 3)</label>
+              <div id="comparison-multi-controls" hidden>
+                <details open id="multi-pipeline-selector"><summary>Chọn các pipeline cần so sánh</summary>
+                <div class="comparison-actions"><button type="button" id="multi-select-available">Chọn tất cả khả dụng</button><button type="button" id="multi-clear">Bỏ chọn pipeline</button></div>
+                <fieldset id="comparison-pipeline-options"><legend>Pipeline đối sánh</legend></fieldset>
+                </details>
+              </div>
+              <details><summary>Trạng thái gói pipeline mới</summary><div id="handoff-availability"></div></details>
+            </div>
+            <label>Mẫu tham chiếu<input id="reference-id" list="trial-options" placeholder="Chọn hoặc nhập trial_id"></label>
+            <p id="comparison-selection-status"></p>
+            <div class="comparison-actions">
+              <button type="button" id="open-comparison-selection">Danh sách mẫu</button>
+              <button class="primary" type="button" id="comparison-button" disabled>Chạy đối sánh</button>
+            </div>
+          </article>
+          <article class="panel result-panel comparison-ranking">
+            <h2 id="comparison-ranking-title">Xếp hạng tương đồng</h2>
+            <div id="comparison-result" class="ranking-list" role="region" aria-labelledby="comparison-ranking-title" aria-live="polite" tabindex="0"><div class="empty-state">Chưa có kết quả đối sánh.</div></div>
+          </article>
+        </div>
+      </section>
+
+      <footer><span>RoboNose local control surface</span><span id="last-update">Chưa nhận dữ liệu</span></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

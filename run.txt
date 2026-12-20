@@ -1,0 +1,15 @@
+# Mở terminal tại thư mục Source_RoboNose. Các lệnh sau dùng venv Python đã cài.
+# Chạy mô phỏng với DB riêng trên máy đang thử.
+export ROBONOSE_PRODUCT_CONFIG="$PWD/configs/product.pi.example.json"
+.venv-product/bin/python -m product.backend.cli migrate
+.venv-product/bin/python -m product.backend.cli create-admin --username admin
+.venv-product/bin/python -m product.backend.cli serve
+# Mở http://127.0.0.1:8001/login. Ctrl+C để dừng backend chạy tay.
+
+# Trên Pi đã cấu hình OTA production, dùng các service sau.
+# Chạy nhánh này riêng, sau khi đã cài unit đúng vị trí theo deploy/pi/updater/README.md.
+# systemctl --user start robonose-product-managed.service robonose-updater.service
+# sudo systemctl start robonose-caddy.service
+# curl -fsS http://127.0.0.1:8001/api/v1/health
+# Kết thúc phiên thu, xác nhận bơm/van OFF và đợi xong tác vụ OTA trước khi dừng.
+# systemctl --user stop robonose-updater.service robonose-product-managed.service

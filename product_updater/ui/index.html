@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý phiên bản · RoboNose</title>
+<link rel="stylesheet" href="/admin/updates/console.css">
+<body>
+<header><a href="/admin">RoboNose · Quản trị</a></header>
+<main>
+<h1>Quản lý phiên bản</h1>
+<section><h2>Phiên bản đang phục vụ</h2><p id="current">Đang tải…</p><p id="station"></p>
+<button id="rollback" hidden>Quay lại bản ổn định</button></section>
+<section><h2>Gói cập nhật</h2>
+<form id="upload"><label for="package">Chọn file ZIP đã ký</label>
+<input id="package" type="file" accept=".zip,application/zip" required>
+<button>Kiểm tra gói</button></form><p id="error" role="alert"></p></section>
+<section><h2>Lịch sử cập nhật</h2><div id="jobs"></div></section>
+</main><script type="module" src="/admin/updates/console.js"></script>
+</body></html>

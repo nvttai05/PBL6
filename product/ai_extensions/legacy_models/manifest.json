@@ -1,0 +1,31 @@
+{
+  "schema": "robonose.product.legacy_models.v1",
+  "coffee_sha256": "4a32c9e3f3ac4e98574768533b9773ad01f8c2e9d22afe65fc9452281cd10270",
+  "identity_files": {
+    "artifact.json": "65583419a4d0e5729a1ff5b9891f2409e898cbf6792fe2f642825b3ab571a927",
+    "model.json": "d5674a73901b1662f8e19cc9fb8c227d74153625966daae9146dc5f1a78ed064",
+    "model.pt": "50e0d6ee1c2a3edd3c0b1f2cd794e83adffe6202395789190d7bb5a3c3d2ea4a",
+    "references.json": "35fa7fa4a3227ed77c689db4a464e16f0663c70ee2f7f11ff0271b70bd784d78",
+    "report.json": "f20b681b58d7f675da8d05e65961de4dae690590d63d4df7bf510374ba5cb7fd",
+    "training_history.json": "8e961844bca0e1fca190501ed30c00726fd333a9eb61408bc6944d2b0eb62558"
+  },
+  "compatibility": {
+    "schema": "robonose.dataset.v1",
+    "sampling_hz": 1,
+    "pump_pwm_pct": 80,
+    "channel_map": {
+      "A0": "tgs2602",
+      "A1": "mq3_1",
+      "A2": "mq135_2",
+      "A3": "mq3_2"
+    },
+    "ads_lsb_v": 0.0001875,
+    "divider_factor": 1,
+    "profile_id": "s3_bringup_300_100_t2h2p4.v1",
+    "heater_requested_c": 300,
+    "heater_requested_ms": 100,
+    "os_t_applied": 2,
+    "os_h_applied": 2,
+    "os_p_applied": 4
+  }
+}

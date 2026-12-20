@@ -1,0 +1,30 @@
+{
+  "database_path": "runtime/product/database/product.sqlite3",
+  "frontend_path": "frontend",
+  "log_path": "runtime/product/logs/api.log",
+  "host": "127.0.0.1",
+  "port": 8001,
+  "mode": "simulation",
+  "data_root": "data/product",
+  "backup_root": "runtime/product/backups",
+  "hardware_enabled": false,
+  "serial_port": "",
+  "serial_kind": "native-cdc",
+  "simulation_speed": 1,
+  "baseline_s": 60,
+  "wait_prepare_s": 30,
+  "wait_stabilize_s": 60,
+  "exposure_s": 120,
+  "recovery_s": 30,
+  "ai_adapter": "plugin:product.ai_extensions.gallery_z_bme:GalleryZBMEAI",
+  "ai_timeout_s": 180,
+  "ai_cpu_threads": 1,
+  "ai_model_dir": "models/rescnn64/20261119_053351_6b8717",
+  "session_hours": 8,
+  "cookie_secure": false,
+  "allowed_origins": [
+    "http://127.0.0.1:8001",
+    "http://localhost:8001"
+  ],
+  "model_extension_root": "runtime/model-extension"
+}

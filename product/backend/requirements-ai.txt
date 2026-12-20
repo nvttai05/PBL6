@@ -1,0 +1,12 @@
+# Optional legacy models; Python 3.11 x64 / CPU. Install after requirements-lock.txt.
+numpy==2.4.6
+torch==2.15.0
+filelock==4.3.2
+fsspec==2026.9.0
+Jinja2==3.1.6
+mpmath==1.3.0
+networkx==3.6.1
+setuptools==84.2.1
+sympy==1.14.0
+# Shared backend constraints (including MarkupSafe/typing-extensions).
+-c requirements-lock.txt
