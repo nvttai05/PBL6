@@ -19,23 +19,24 @@ export function Capture({ purpose = 'ENROLLMENT', coffee = false }: { purpose?: 
   const [personId, setPersonId] = useState(''), [name, setName] = useState(''), [source, setSource] = useState(params.has('sample') ? 'saved' : 'new')
   const [sampleId, setSampleId] = useState(params.get('sample') || ''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [createPerson, setCreatePerson] = useState(false), [hasReference, setHasReference] = useState(false)
   const [requestKey, setRequestKey] = useState(() => createIdempotencyKey()), [jobId, setJobId] = useState(params.get('job') || '')
-  const [seconds, setSeconds] = useState<SignalWindow>(120)
+  const [j3Candidate,setJ3Candidate]=useState(false)
+  const [seconds, setSeconds] = useState<SignalWindow>(60)
   const people = useResource<Person[]>('/persons'), device = useResource<Device>(signalHistoryPath('/device/status', seconds), 1200)
   const [selectedSample, setSelectedSample] = useState<SampleRow | null>(null)
   const job = useResource<SimpleJob>(jobId ? '/inferences/' + jobId : '/models/status', jobId ? 750 : 0)
   const models = useResource<Record<string, { status: string }>>('/models/status', 5000)
   const [modelKey,setModelKey] = useState('')
-  const choices = useResource<{default: string; options: {key:string;label:string;ready:boolean;reason:string|null}[]}>(
+  const choices = useResource<{default: string; options: {key:string;label:string;ready:boolean;reason:string|null;people?:string[];ready_new?:boolean}[]}>(
     task === 'ENROLLMENT' ? '/models/status' : '/models/options?task=' + task, 5000)
   const selectedModel = modelKey || choices.data?.default || ''
   const selectedOption = choices.data?.options?.find(item => item.key === selectedModel)
-  const blocked = selectedOption?.ready === false
+  const blocked = selectedOption?.ready === false || (source==='new' && selectedOption?.ready_new===false)
 
   useEffect(() => { let active = true; setHasReference(false); if (personId) api<{ active_samples: unknown[] }>('/persons/' + personId + '/reference-options').then(d => { if (active) setHasReference(d.active_samples.length > 0) }).catch(() => undefined); return () => { active = false } }, [personId])
   async function start(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError('')
     try {
-      const m = await api<{ id: string }>('/measurements', 'POST', { purpose: task, person_id: task === 'ENROLLMENT' ? personId : null, name, idempotency_key: requestKey, ...(selectedModel ? {model_key:selectedModel} : {}) })
+      const m = await api<{ id: string }>('/measurements', 'POST', { purpose: task, person_id: task === 'ENROLLMENT' ? personId : null, name, idempotency_key: requestKey, ...(selectedModel ? {model_key:selectedModel} : {}), ...(task==='ENROLLMENT' && j3Candidate ? {j3_candidate:true} : {}) })
       setRequestKey(createIdempotencyKey()); window.dispatchEvent(new CustomEvent('measurement-started', { detail: m.id })); navigate('/app/measurements/' + m.id)
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
@@ -55,9 +56,11 @@ export function Capture({ purpose = 'ENROLLMENT', coffee = false }: { purpose?: 
         onChange={event=>{setModelKey(event.target.value); setRequestKey(createIdempotencyKey())}}>
         {choices.data.options.map(item=><option key={item.key} value={item.key} disabled={!item.ready}>{item.label}{item.reason?' · '+item.reason:''}</option>)}
       </select></label>}
+      {selectedModel==='j3' && !!selectedOption?.people?.length && <p>J3 so sánh trong bộ ba: {selectedOption.people.join(', ')}.</p>}
+      {source==='new' && selectedModel==='j3' && selectedOption?.ready_new===false && <p>Duyệt bộ chuẩn J3 cho phiên đang mở trước khi thu mẫu đối sánh.</p>}
       {task === 'COFFEE' && <p className="muted">Model cà phê V6A{blocked ? ' · Chưa sẵn sàng' : ''}</p>}
       {source === 'new' ? <form onSubmit={start}>
-        {task === 'ENROLLMENT' ? <><label>Hồ sơ đăng ký<select aria-label="Hồ sơ đăng ký" required value={personId} onChange={e => setPersonId(e.target.value)} disabled={busy}><option value="">Chọn hồ sơ</option>{people.data?.filter(p => p.consent && p.status === 'ACTIVE').map(p => <option key={p.id} value={p.id}>{p.display_name}</option>)}</select></label><button type="button" className="button subtle" onClick={() => setCreatePerson(!createPerson)}>Tạo hồ sơ mới</button>{hasReference && <p className="notice">Hồ sơ này đã đăng ký. Thu mẫu mới sẽ thay thế mẫu đăng ký hiện tại.</p>}</> : null}
+        {task === 'ENROLLMENT' ? <><label>Hồ sơ đăng ký<select aria-label="Hồ sơ đăng ký" required value={personId} onChange={e => setPersonId(e.target.value)} disabled={busy}><option value="">Chọn hồ sơ</option>{people.data?.filter(p => p.consent && p.status === 'ACTIVE').map(p => <option key={p.id} value={p.id}>{p.display_name}</option>)}</select></label><button type="button" className="button subtle" onClick={() => setCreatePerson(!createPerson)}>Tạo hồ sơ mới</button>{device.data?.mode==='HARDWARE' && <label className="j3-check"><input type="checkbox" checked={j3Candidate} onChange={e=>{setJ3Candidate(e.target.checked);setRequestKey(createIdempotencyKey())}} />Thu làm ứng viên J3</label>}{j3Candidate && <p>Mẫu được giữ riêng để Admin duyệt J3. Mẫu tham chiếu hiện tại vẫn dùng cho Gallery Z+BME và F2.</p>}{hasReference && !j3Candidate && <p className="notice">Hồ sơ này đã đăng ký. Thu mẫu mới sẽ thay thế mẫu đăng ký hiện tại.</p>}</> : null}
         <label>Tên mẫu (tùy chọn)<input value={name} onChange={e => setName(e.target.value)} maxLength={100} placeholder="Để trống để tự đặt tên" /></label>
         {offline && <button type="button" className="button subtle" disabled={busy} onClick={async () => { setBusy(true); setError(''); try { await api('/device/actions', 'POST', { action: 'open' }); device.reload() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }}>Bật hệ thống thu mùi</button>}
         <button className="button primary start-button" disabled={busy || blocked || !device.data || !!device.data.capturing || ['OFFLINE', 'FAULT', 'WARMING_UP'].includes(device.data?.station_status || '')}>{busy ? 'Đang bắt đầu…' : 'Bắt đầu thu'}</button>

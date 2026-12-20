@@ -43,8 +43,8 @@ export function AIEngine({ compact = false }: { compact?: boolean }) {
 }
 
 export function Telemetry({ compact = false, title = true, device: supplied }: { compact?: boolean; title?: boolean; device?: Device }) {
-  const [seconds, setSeconds] = useState<SignalWindow>(120)
-  const { data, error } = useResource<Device>(signalHistoryPath('/device/status', seconds), 1000), device = (seconds === 120 ? supplied : undefined) || data
+  const [seconds, setSeconds] = useState<SignalWindow>(60)
+  const { data, error } = useResource<Device>(signalHistoryPath('/device/status', seconds), 1000), device = (seconds === 60 ? supplied : undefined) || data
   const [group, setGroup] = useState<'odor' | 'environment'>('odor')
   const channels = group === 'odor' ? device?.channels.slice(0, 5) : device?.channels.slice(5)
   return <section className="panel monitoring">{title && <div className="section-heading"><div><h2>Tín hiệu cảm biến trực tiếp</h2><p>Chọn nhóm tín hiệu cần theo dõi.</p></div><span className={`badge ${device?.synthetic ? 'amber' : 'green'}`}>{modeText(device?.mode)}</span></div>}
@@ -71,7 +71,7 @@ const actions = [
 ]
 export function UserDashboard() {
   const { data, error } = useResource<Dashboard>('/dashboard', 4000)
-  const [seconds, setSeconds] = useState<SignalWindow>(120)
+  const [seconds, setSeconds] = useState<SignalWindow>(60)
   const device = useResource<Device>(signalHistoryPath('/device/status', seconds), 1000)
   return <div className="overview-page"><div className="page-title"><div><h1>Xin chào{data ? ', ' + data.display_name : ''}</h1><p>Chọn chức năng để bắt đầu.</p></div></div><Feedback error={error} /><ReadinessSummary device={device} /><UserStationControls device={device.data} reload={device.reload} /><SensorOverview device={device.data} seconds={seconds} onSeconds={setSeconds} />
     <section className="primary-tasks" aria-label="Chức năng chính"><div className="action-grid">{actions.map(([id, icon, label, description, color, route]) => <Link key={id} to={route} className={`action-card ${color}`}><span className="action-icon"><Glyph kind={icon} /></span><div><h2>{label}</h2><p>{description}</p></div><span className="action-open">Mở chức năng</span></Link>)}</div></section>

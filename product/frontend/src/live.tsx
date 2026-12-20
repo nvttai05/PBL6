@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { api } from './api'
 import { Glyph, Trace } from './components'
 import type { Channel, Device } from './types'
-import { SignalWindowPicker, signalDomain, signalPath, type SignalWindow } from './signal-window'
+import { SignalWindowPicker, type SignalWindow } from './signal-window'
 
 const colors = ['#0E7490', '#4F46E5', '#7E22CE', '#B45309', '#047857']
 const specs = [
@@ -15,7 +15,6 @@ function channelsOf(device: Device | null | undefined) {
   return specs.map(([key, label, source, unit], i) => device?.channels.find(c => c.key === key) ||
     { key, label, source, unit, color: colors[i % colors.length], value: null, values: [] } as Channel)
 }
-const finite = (v: number | null): v is number => v !== null && Number.isFinite(v)
 const qualityText = (value?: string) => ({ STABLE: 'Ổn định', WARN: 'Cần theo dõi', INSUFFICIENT: 'Thiếu dữ liệu', WARMING_UP: 'Đang tích lũy dữ liệu', UNCONFIGURED: 'Chưa có tiêu chí đánh giá' }[value || ''] || value || 'Chưa đủ dữ liệu')
 
 export function UserStationControls({ device, reload }: { device: Device | null; reload: () => void }) {
@@ -33,29 +32,17 @@ export function UserStationControls({ device, reload }: { device: Device | null;
 
 type WindowProps = { seconds?: SignalWindow; onSeconds?: (seconds: SignalWindow) => void }
 
-export function SensorOverview({ device, seconds = 120, onSeconds }: { device: Device | null } & WindowProps) {
-  const plot = useRef<SVGSVGElement>(null), [width, setWidth] = useState(900)
-  useEffect(() => {
-    const node = plot.current
-    if (!node || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(() => setWidth(Math.max(320, Math.round(node.clientWidth))))
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
+export function SensorOverview({ device, seconds = 60, onSeconds }: { device: Device | null } & WindowProps) {
   const channels = channelsOf(device).slice(0, 5)
-  const voltages = channels.slice(0, 4).flatMap(c => c.values.filter(finite))
-  const gas = channels[4].values.filter(finite)
-  const left = signalDomain(voltages, .2), right = signalDomain(gas, 8)
-  const hasData = channels.some(c => c.values.some(finite))
-  const paths = channels.map((c, index) => {
-    const [lo, hi] = index === 4 ? right : left
-    return signalPath(c.values, device?.history_offsets_s, seconds, 60, width - 120,
-      value=>210 - (value - lo) / (hi - lo) * 180)
-  })
-  return <section className="panel sensor-overview" aria-label="Tổng quan tín hiệu năm cảm biến"><div className="section-heading"><div><h2>Tín hiệu 5 cảm biến</h2><p>Trục trái: điện áp V · Trục phải: BME gas kΩ</p></div>{onSeconds && <SignalWindowPicker seconds={seconds} onChange={onSeconds} />}</div><svg ref={plot} viewBox={`0 0 ${width} 250`} className="overview-trace" role="img" aria-label="Biểu đồ chung 5 cảm biến: 4 đường điện áp và 1 đường BME gas"><title>Hai trục Y theo đơn vị thật; không chuẩn hóa tín hiệu</title>{[0, .5, 1].map(t => <g key={t}><path d={`M60 ${210 - t * 180}H${width - 60}`} className="chart-grid" strokeDasharray="4 4" /><text x="50" y={214 - t * 180} textAnchor="end">{voltages.length ? (left[0] + t * (left[1] - left[0])).toFixed(2) : '—'}</text><text x={width - 50} y={214 - t * 180}>{gas.length ? (right[0] + t * (right[1] - right[0])).toFixed(1) : '—'}</text></g>)}<text x="60" y="17">V</text><text x={width - 60} y="17" textAnchor="end">kΩ</text>{paths.map((d, i) => <path key={channels[i].key} data-sensor={channels[i].key} d={d} fill="none" stroke={colors[i]} strokeWidth="2" vectorEffect="non-scaling-stroke" />)}<text x="60" y="240">{seconds} giây trước</text><text x={width - 60} y="240" textAnchor="end">Mẫu mới nhất</text>{!hasData && <text x={width / 2} y="120" textAnchor="middle">Chưa có tín hiệu · Bật hệ thống để theo dõi</text>}</svg><ul className="sensor-legend" aria-label="Giá trị năm cảm biến">{channels.map((c, i) => <li key={c.key}><span className="legend-swatch" style={{ backgroundColor: colors[i] }} /><span>{c.label}<strong>{c.value !== null && Number.isFinite(c.value) ? c.value.toLocaleString('vi-VN', { maximumFractionDigits: 3 }) : '—'} {c.unit}</strong></span></li>)}</ul><p className="panel-foot">Hai trục có thang đo khác nhau. Khoảng thiếu giữ trống; xem từng tín hiệu ở trang đăng ký để đánh giá ổn định.</p></section>
+  return <section className="panel sensor-overview" aria-label="Tổng quan tín hiệu năm cảm biến">
+    <div className="section-heading"><div><h2>Tín hiệu 5 cảm biến</h2><p>Mỗi cảm biến có thang dọc riêng. Xem Min–max để so biên độ.</p></div>
+      {onSeconds && <SignalWindowPicker seconds={seconds} onChange={onSeconds} />}</div>
+    <div className="channels">{channels.map(channel => <Trace key={channel.key} channel={channel} offsets={device?.history_offsets_s} seconds={seconds} />)}</div>
+    {!channels.some(channel => channel.values.some(value => value !== null)) && <p>Chưa có tín hiệu · Bật hệ thống để theo dõi</p>}
+  </section>
 }
 
-export function DetailedSignals({ device, error, seconds = 120, onSeconds }: { device: Device | null | undefined; error?: string } & WindowProps) {
+export function DetailedSignals({ device, error, seconds = 60, onSeconds }: { device: Device | null | undefined; error?: string } & WindowProps) {
   const channels = channelsOf(device)
   const keys: Record<string, string> = { tgs2602: 'tgs2602_voltage_v', mq3_1: 'mq3_1_voltage_v', mq135_2: 'mq135_2_voltage_v', mq3_2: 'mq3_2_voltage_v', gas: 'gas_resistance_ohm', temperature: 'temperature_c', humidity: 'humidity_pct', pressure: 'pressure_hpa' }
   return <section className="panel detailed-signals" aria-label="Tám tín hiệu thu mùi"><div className="section-heading"><div><h2>Độ ổn định tín hiệu · 8 biểu đồ</h2><p>5 tín hiệu mùi và nhiệt độ, độ ẩm, áp suất</p></div>{onSeconds && <SignalWindowPicker seconds={seconds} onChange={onSeconds} />}</div>{error && <p className="error" role="alert">{error}</p>}<p className="signal-quality-summary">Chất lượng chung: <strong>{qualityText(device?.quality.overall) || 'Chưa đủ dữ liệu'}</strong>. Xem khoảng min–max bên dưới từng biểu đồ.</p><div className="channels registration-channels">{channels.map(c => <div key={c.key} className="signal-detail"><Trace channel={c} offsets={device?.history_offsets_s} seconds={seconds} /><p className="signal-quality">Đánh giá: {qualityText(device?.quality.signals?.[keys[c.key]]?.status) || 'Chưa đủ dữ liệu'}</p></div>)}</div><p className="panel-foot">Cảnh báo chất lượng mang tính tham khảo, không tự kéo dài lượt đo. Không nội suy hoặc thay giá trị thiếu bằng 0.</p></section>

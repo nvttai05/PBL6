@@ -11,20 +11,25 @@ from sqlalchemy import select
 
 from ..collection_protocol import uses_score_phases
 from ..models import Measurement, OdorSample, Person, Setting
+from . import j3_profile
 
 MODE = {'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}
 DEFAULT = {'IDENTIFICATION':'gallery','COFFEE':'v6a'}
 MODELS = {
     'gallery':('IDENTIFICATION','Gallery Z+BME',None,None),
     'f2':('IDENTIFICATION','DSRM F2','dsrm_v2','response720.midpoint'),
+    'j3':('IDENTIFICATION','J3 + L2 · 3 người cùng phiên','j3','j3.only_time_l2.55.v1'),
     'v6a':('COFFEE','Cà phê V6A','coffee_top3','coffee.v6.review'),
 }
 PINS = {
+    'j3':'0ba5237cecd9d34a586217630b9e6876162892909db151938fd09691dfa3e793',
     'coffee_top3':'1853de351761032eefe7e5e19b76aedf00188fe3185fcec92a38e7ef3fb7d3e9',
     'dsrm_v2':'e5ac7a454838afde2224f76e2c58155a2be0d4e34cc6ea544d0187c512ad842f',
 }
 # Verify the original manifests and precisely the files loaded by the two workers.
 RUNTIME_FILES = {
+    'j3':('CAU_HINH.json','models/SHA256.json','models/J3_055.json',
+          *('j3/'+name+'.py' for name in ('__init__','calibration','config','features','pairwise_model','quality','session','signals'))),
     'dsrm_v2': ('dsrm/__init__.py','dsrm/preprocessing.py','artifacts/response720.json','models/F2.json'),
     'coffee_top3': (
         'coffee/__init__.py','coffee/features.py','coffee/features_v6.py','coffee/predict.py',
@@ -95,7 +100,7 @@ class Registry:
         stored=row_setting(db,'product_model_policy') or {}
         identity=stored.get('IDENTIFICATION',{}).get('default')
         return {
-            'IDENTIFICATION':{'enabled':['gallery','f2'],'default': identity if identity in ('gallery','f2') else 'gallery'},
+            'IDENTIFICATION':{'enabled':['gallery','f2','j3'],'default': identity if identity in ('gallery','f2') else 'gallery'},
             'COFFEE':{'enabled':['v6a'],'default':'v6a'},
         }
 
@@ -106,14 +111,24 @@ class Registry:
                    OdorSample.process_status=='COMPLETE',Person.status=='ACTIVE',Person.consent.is_(True))
             .order_by(Person.id,OdorSample.id)))
 
-    def choices(self,db,task):
+    def choices(self,db,task,owner=None):
         policy=self.policy(db)[task]
         options=[]
         for key in policy['enabled']:
             info=self.model_info(key)
             ready=info['status']=='READY'
-            options.append({'key':key,'label':info['label'],'ready':ready,
-                            'reason':None if ready else 'Model chưa sẵn sàng'})
+            reason=None if ready else 'Model chưa sẵn sàng'
+            roster=[]
+            if key=='j3' and ready:
+                try:
+                    if self.mode!='HARDWARE':
+                        raise ValueError('J3 chỉ dùng mẫu phần cứng')
+                    profile=j3_profile.current(db,owner)
+                    j3_profile.check(db,owner,profile['id'] if profile else None)
+                    roster=[person.display_name for person in j3_profile.people(db,owner)]
+                except ValueError as e:
+                    ready=False; reason=str(e)
+            options.append({'key':key,'label':info['label'],'ready':ready,'reason':reason,**({'people':roster} if key=='j3' else {})})
         return {'default':policy['default'],'options':options}
 
     def snapshot(self,db,owner,task,key=None,query=None):
@@ -122,7 +137,7 @@ class Registry:
                 raise ValueError('Lượt đăng ký không chọn model')
             return {}
         mode=query.mode if query else self.mode
-        choice=self.choices(db,task)
+        choice=self.choices(db,task,owner)
         key=key or choice['default']
         info=self.model_info(key) if key in MODELS and MODELS[key][0]==task else None
         option=next((option for option in choice['options'] if option['key']==key),None)
@@ -130,13 +145,21 @@ class Registry:
             raise ValueError(option['reason'] if option else 'Model không đúng tác vụ')
         if key not in self.policy(db)[task]['enabled']:
             raise ValueError('Admin chưa bật model này')
-        refs=[ref_entry(s) for s in self.gallery(db,owner,mode)] if task=='IDENTIFICATION' else []
+        profile={}
+        if key=='j3':
+            approved=j3_profile.current(db,owner)
+            if query:
+                m=db.get(Measurement,query.measurement_id)
+                if not m or m.session_id!=approved['device_session']:
+                    raise ValueError('Mẫu khác phiên của bộ chuẩn J3')
+            profile={'j3_profile_id':approved['id'],'device_session':approved['device_session']}
+        refs=[ref_entry(s) for s in self.gallery(db,owner,mode)] if task=='IDENTIFICATION' and key!='j3' else []
         if len(refs)>MAX_REFERENCES and key=='f2':
             raise ValueError('Gallery vượt giới hạn của model này')
         return {'model_key':key,'model_version':info.get('model_version'),
                 'preprocessing_version':info.get('preprocessing_version'),
                 'fingerprint':info.get('pipeline_fingerprint') or info.get('model_version'),
-                'owner':owner,'mode':mode,'references':refs,
+                'owner':owner,'mode':mode,'references':refs,**profile,
                 'query':{'id':query.id,'sha256':query.raw_sha256} if query else None}
 
     def worker(self,key,request):

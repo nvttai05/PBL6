@@ -1,4 +1,4 @@
-import { signalDomain, signalPath, type SignalWindow } from './signal-window'
+import { signalDomain, signalPath, visibleSignalValues, type SignalWindow } from './signal-window'
 import type { Channel } from './types'
 
 export function Mark({ small = false }: { small?: boolean }) {
@@ -30,12 +30,12 @@ export function Glyph({ kind }: { kind: string }) {
   return <svg aria-hidden="true" className="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[kind] || paths.wave} /></svg>
 }
 
-export function Trace({ channel, offsets, seconds = 120 }: { channel: Channel; offsets?: number[]; seconds?: SignalWindow }) {
+export function Trace({ channel, offsets, seconds = 60 }: { channel: Channel; offsets?: number[]; seconds?: SignalWindow }) {
   const color = ({ A0: '#0E7490', A1: '#4F46E5', A2: '#7E22CE', A3: '#B45309', BME: '#0369A1' } as Record<string, string>)[channel.source] || '#0E7490'
-  const valid = channel.values.filter((v): v is number => v !== null && Number.isFinite(v))
+  const valid = visibleSignalValues(channel.values, offsets, seconds)
   const lo = valid.length ? Math.min(...valid) : 0, hi = valid.length ? Math.max(...valid) : 0
-  const minimumSpans: Record<string, number> = { V: .15, 'kΩ': 8, '°C': 2, '%RH': 5, hPa: 3 }
-  const [bottom, top] = signalDomain(valid, minimumSpans[channel.unit] || .1)
+  const flatSpans: Record<string, number> = { V: .001, 'kΩ': .1, '°C': .1, '%RH': .1, hPa: .1 }
+  const [bottom, top] = signalDomain(valid, flatSpans[channel.unit] || .1)
   const points = signalPath(channel.values, offsets, seconds, 0, 280, value=>102 - (value - bottom) / (top - bottom) * 83)
   return <article className="channel-card">
     <div className="channel-head"><span>{channel.label}</span><span className="source">{channel.source}</span></div>

@@ -64,3 +64,6 @@ body{color:#15243B;background:#F3F6FB}a{color:#0E7490}p{font-size:1rem;line-heig
 .sample-picker-scroll:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .sample-picker-action{display:flex;justify-content:flex-end;margin:8px 0 12px}
 @media(max-width:760px){.overview-trace{height:155px}.sample-picker-scroll{max-height:240px}}
+
+.j3-check { display: flex; flex-direction: row; align-items: center; margin: 6px 0; }
+.j3-check input[type="checkbox"] { width: auto; min-height: auto; margin: 0; }

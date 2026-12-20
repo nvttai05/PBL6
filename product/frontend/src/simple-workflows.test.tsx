@@ -72,7 +72,7 @@ it('requests the extended history when the chart window is changed', async () =>
   mockAPI()
   render(<MemoryRouter><Capture purpose="IDENTIFICATION" /></MemoryRouter>)
   const control = screen.getByLabelText('Khoảng thời gian')
-  expect(control).toHaveValue('120')
+  expect(control).toHaveValue('60')
   fireEvent.change(control, { target: { value: '600' } })
   await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith('/device/status?history_seconds=600'))).toBe(true))
   expect(screen.getAllByText('600 giây trước')).toHaveLength(8)

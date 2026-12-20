@@ -29,6 +29,7 @@ class PersonInput(StrictInput):
 
 class MeasureInput(StrictInput):
     model_key: str | None = Field(default=None,max_length=30)
+    j3_candidate: bool = False
     purpose: str = Field(pattern='^(ENROLLMENT|IDENTIFICATION|COFFEE)$')
     person_id: str | None = None
     name: str = Field(default='',max_length=100)
@@ -208,7 +209,7 @@ def measure(data:MeasureInput,request:Request,user:User=Depends(csrf_user),db:Se
         existing=db.scalar(select(Measurement).where(Measurement.owner_id==user.id,Measurement.idempotency_key==data.idempotency_key))
         selection=(existing.config.get('model_selection') if existing else
                    request.app.state.ai.registry.snapshot(db,user.id,data.purpose,data.model_key))
-        return view(request.app.state.station.create(user,data.purpose,data.person_id,data.name,data.idempotency_key,selection,data.model_key))
+        return view(request.app.state.station.create(user,data.purpose,data.person_id,data.name,data.idempotency_key,selection,data.model_key,j3_candidate=data.j3_candidate))
     except ValueError as e:bad_request(e)
 
 
@@ -224,7 +225,7 @@ def measurements(user:User=Depends(current_user),db:Session=Depends(db_session),
 
 @router.get('/measurements/{identifier}')
 def measurement(identifier:str,request:Request,user:User=Depends(current_user),db:Session=Depends(db_session),
-                history_seconds: Literal['120','600']='120'):
+                history_seconds: Literal['60','120','600']='60'):
     m=owned(db,Measurement,identifier,user)
     sample=db.scalar(select(OdorSample).where(OdorSample.measurement_id==m.id))
     s=request.app.state.station.snapshot(user.role=='ADMIN',int(history_seconds)) if request.app.state.station.active_id==m.id else None
@@ -233,7 +234,7 @@ def measurement(identifier:str,request:Request,user:User=Depends(current_user),d
     job=db.scalar(select(InferenceResult).where(InferenceResult.sample_id==sample.id,InferenceResult.task==task)
         .order_by(InferenceResult.created_at.desc(),literal_column('inference_results.rowid').desc())) if sample else None
     return {**view(m), 'sample_id':sample.id if sample else None,'person_name':person.display_name if person else None,
-        'reference_status':sample.reference_status if sample else None,'workflow_job':view(job) if job else None,
+        'reference_status':sample.reference_status if sample else None,'j3_candidate':bool(m.config.get('j3_candidate')),'workflow_job':view(job) if job else None,
         'ai_status':(request.app.state.ai.registry.model_info(m.config['model_selection']['model_key'])
                      if m.config.get('model_selection') else request.app.state.ai.adapter.get_model_status(task)),
         'device':s if s and s['active_measurement_id']==m.id else None}

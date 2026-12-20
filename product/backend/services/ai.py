@@ -14,6 +14,7 @@ from ..models import InferenceResult, Measurement, OdorSample, Person, User
 from ..security import SecurityAudit
 from ..update_gate import admission
 from .registry import MODELS, Registry, worker_input
+from . import j3_profile
 from .result_led import logger as led_logger, result_pattern
 
 
@@ -204,6 +205,24 @@ class AIService:
             person=db.get(Person,row.target_person_id) if row.target_person_id else None
             if row.task in ('VERIFICATION','REFERENCE') and (not person or not person.consent or person.status!='ACTIVE'):
                 return 'UNAVAILABLE',{'reason':'PERSON_REVOKED'},False
+            if key=='j3':
+                try:
+                    profile=j3_profile.check(db,sample.owner_id,selection['j3_profile_id'])
+                    if db.get(Measurement,sample.measurement_id).session_id!=profile['device_session']:
+                        raise ValueError('Mẫu khác phiên của bộ chuẩn J3')
+                    j3_profile.validate_inputs(db,self,profile)
+                    result=self.registry.worker('j3',{'operation':'predict','record':profile['record'],
+                                                    'query':j3_profile.worker_sample(query)})
+                    if 'decision' not in result:
+                        return 'UNAVAILABLE',result,False
+                    self.sample_input(db,sample)
+                    j3_profile.validate_inputs(db,self,profile)
+                    for item in result['candidates']:
+                        item['display_name']=db.get(Person,item['person_id']).display_name
+                    return 'SUCCEEDED',{**result,'profile_id':profile['id'],'model_version':info['model_version']},False
+                except (ValueError,OSError,KeyError):
+                    return 'UNAVAILABLE',{'reason':'J3_PROFILE_OR_INPUT_STALE',
+                        'message':'Kiểm tra phiên thu, bộ chuẩn và quyền sử dụng mẫu J3.'},False
             refs=[]
             if row.task in ('VERIFICATION','IDENTIFICATION'):
                 entries=selection.get('references') if selection else None
@@ -307,6 +326,14 @@ class AIService:
                     row=db.get(InferenceResult,identifier);row.status=status;row.payload=payload;row.synthetic=synthetic;row.finished_at=int(time.time())
                     revoked=False
                     if status=='SUCCEEDED':
+                        if row.request_config.get('model_key')=='j3':
+                            try:
+                                sample=db.get(OdorSample,row.sample_id)
+                                profile=j3_profile.check(db,sample.owner_id,row.request_config['j3_profile_id'])
+                                self.sample_input(db,sample)
+                                j3_profile.validate_inputs(db,self,profile)
+                            except (ValueError,OSError,KeyError):
+                                revoked=True
                         if row.target_person_id:
                             p=db.get(Person,row.target_person_id)
                             revoked=not p or not p.consent or p.status!='ACTIVE'

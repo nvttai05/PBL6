@@ -202,7 +202,7 @@ def create_app(settings: Settings | None = None):
 
     @app.get("/api/v1/device/status")
     def device_status(request: Request, user: User = Depends(current_user), db: Session = Depends(db_session),
-                      history_seconds: Literal['120','600'] = '120'):
+                      history_seconds: Literal['60','120','600'] = '60'):
         station=request.app.state.station
         with station.lock:
             result=station.snapshot(user.role == 'ADMIN',int(history_seconds))

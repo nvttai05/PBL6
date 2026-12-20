@@ -232,7 +232,7 @@ def test_telemetry_windows_use_device_time_and_preserve_gaps(lab, monkeypatch):
         for second in range(701) if second not in (110, 690)
     ]
     monkeypatch.setattr(app.state.station.gateway,'snapshot',lambda:{'phase':'MONITOR','history':rows})
-    for window,expected_count in ((120,120),(600,599)):
+    for window,expected_count in ((60,60),(120,120),(600,599)):
         reply=client.get('/api/v1/device/status',params={'history_seconds': window})
         assert reply.status_code==200,reply.text
         data=reply.json()
@@ -244,3 +244,15 @@ def test_telemetry_windows_use_device_time_and_preserve_gaps(lab, monkeypatch):
         assert next(c for c in data['channels'] if c['key']=='gas')['value']==80
         assert next(c for c in data['channels'] if c['key']=='mq3_1')['value'] is None
     assert client.get('/api/v1/device/status?history_seconds=9999').status_code==422
+
+
+def test_j3_admin_access_and_csrf(lab):
+    _,client,_,credentials=lab
+    user,_=login(client,credentials,'alice')
+    assert client.get('/api/v1/admin/j3').status_code==403
+    request={'owner_id':'invalid','samples':{}}
+    assert client.post('/api/v1/admin/j3',json=request,headers=user).status_code==403
+    admin,_=login(client,credentials,'opsadmin')
+    assert client.get('/api/v1/admin/j3').json()['session_open'] is False
+    assert client.post('/api/v1/admin/j3',json=request).status_code==403
+    assert client.post('/api/v1/admin/j3',json=request,headers=admin).status_code==409

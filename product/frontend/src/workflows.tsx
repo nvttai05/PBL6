@@ -13,7 +13,7 @@ import { Empty, Glyph } from './components'
 import type { Device } from './types'
 
 type Person = { id: string; display_name: string; code: string; consent: boolean; status: string }
-type Measurement = { id: string; purpose: string; status: string; draft_name: string; auto_name: string; error: string | null; sample_id?: string; device?: Device; created_at: number; config?: Record<string, number>; person_name?: string; reference_status?: string; workflow_job?: SimpleJob; ai_status?: { status: string } }
+type Measurement = { id: string; purpose: string; status: string; draft_name: string; auto_name: string; error: string | null; sample_id?: string; device?: Device; created_at: number; config?: Record<string, number>; j3_candidate?: boolean; person_name?: string; reference_status?: string; workflow_job?: SimpleJob; ai_status?: { status: string } }
 type Sample = { id: string; display_name: string; mode: string; process_status: string; finalized: boolean; reference_status: string; reference_person_id: string | null; raw_sha256: string; qc: { ai_ready: boolean; quality?: string; reasons?: string[] }; created_at: number; eligible_for_inference?: boolean }
 type Result = { id: string; task: string; status: string; synthetic: boolean; payload: Record<string, unknown> }
 const active = ['CREATED', 'CAPTURING', 'FINALIZING', 'PENDING_SYNC']
@@ -45,8 +45,8 @@ function WorkflowOutcome({ row }: { row: Measurement }) {
   if (row.purpose === 'VERIFICATION') return <div className="completion-state"><div><h2>Lượt xác minh 1:1 (lịch sử)</h2><p>Chức năng này đã bỏ; dữ liệu và kết quả cũ vẫn được giữ.</p>{job && <details><summary>Kết quả đã lưu</summary><pre>{JSON.stringify(job.payload, null, 2)}</pre></details>}</div></div>
   async function retry() { setBusy(true); setError(''); try { await api('/samples/' + row.sample_id + '/inferences', 'POST', { task: enrollment ? 'REFERENCE' : row.purpose, target_person_id: null, idempotency_key: createIdempotencyKey(), retry_job_id: job?.id }) } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
   return <div className="workflow-outcome">
-    {enrollment ? <div className="completion-state success"><Glyph kind="check" /><div><h2>{row.reference_status === 'REGISTERED' ? 'Đã đăng ký mẫu mùi cho ' + (row.person_name || 'hồ sơ đã chọn') : 'Đã lưu mẫu; chưa thay mẫu đăng ký'}</h2>{row.reference_status === 'REGISTERED' && <p>{job?.status === 'SUCCEEDED' ? 'Mẫu sẵn sàng để nhận diện.' : !job || ['PENDING', 'RUNNING'].includes(job.status) ? row.ai_status?.status === 'READY' ? 'Đang chuẩn bị AI…' : 'AI chưa sẵn sàng; mẫu vẫn được liên kết với hồ sơ.' : 'Mẫu đã liên kết. Chưa thể chuẩn bị AI.'}</p>}</div></div> : job ? <ResultCard key={job.id} job={job} /> : <p>{row.ai_status?.status === 'READY' ? 'Đã lưu mẫu. Đang chờ phân tích…' : 'Đã lưu mẫu. AI chưa sẵn sàng.'}</p>}
-    {job && (enrollment || ['gallery','f2','v6a'].includes(job.request_config?.model_key || '')) && !['PENDING', 'RUNNING', 'SUCCEEDED'].includes(job.status) && <button className="button subtle" disabled={busy} onClick={retry}>Thử lại AI</button>}<Feedback error={error} />
+    {enrollment ? <div className="completion-state success"><Glyph kind="check" /><div><h2>{row.j3_candidate ? 'Đã lưu ứng viên J3 cho ' + (row.person_name || 'hồ sơ đã chọn') : row.reference_status === 'REGISTERED' ? 'Đã đăng ký mẫu mùi cho ' + (row.person_name || 'hồ sơ đã chọn') : 'Đã lưu mẫu; chưa thay mẫu đăng ký'}</h2>{row.reference_status === 'REGISTERED' && <p>{job?.status === 'SUCCEEDED' ? 'Mẫu sẵn sàng để nhận diện.' : !job || ['PENDING', 'RUNNING'].includes(job.status) ? row.ai_status?.status === 'READY' ? 'Đang chuẩn bị AI…' : 'AI chưa sẵn sàng; mẫu vẫn được liên kết với hồ sơ.' : 'Mẫu đã liên kết. Chưa thể chuẩn bị AI.'}</p>}</div></div> : job ? <ResultCard key={job.id} job={job} /> : <p>{row.ai_status?.status === 'READY' ? 'Đã lưu mẫu. Đang chờ phân tích…' : 'Đã lưu mẫu. AI chưa sẵn sàng.'}</p>}
+    {job && (enrollment || ['gallery','f2','v6a','j3'].includes(job.request_config?.model_key || '')) && !['PENDING', 'RUNNING', 'SUCCEEDED'].includes(job.status) && <button className="button subtle" disabled={busy} onClick={retry}>Thử lại AI</button>}<Feedback error={error} />
   </div>
 }
 
@@ -57,7 +57,7 @@ export function MeasurementTracker({ userId, compact = false, measurementId }: {
   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [actionError, setActionError] = useState('')
   const running = data?.find(m => active.includes(m.status))
   const id = measurementId || running?.id || selected
-  const [historySeconds, setHistorySeconds] = useState<SignalWindow>(120)
+  const [historySeconds, setHistorySeconds] = useState<SignalWindow>(60)
   const detail = useResource<Measurement>(id ? signalHistoryPath('/measurements/' + id, historySeconds) : '/measurements', id ? 750 : 0)
   const row = id && detail.data && !Array.isArray(detail.data) ? detail.data : null
   useEffect(() => { const fn = (e: Event) => { const id = (e as CustomEvent<string>).detail; setSelected(id); sessionStorage.setItem('measurement:' + userId, id); setMessage('') }; window.addEventListener('measurement-started', fn); return () => window.removeEventListener('measurement-started', fn) }, [userId])

@@ -72,13 +72,13 @@ class StationService:
                 self.gateway.close('startup error')
                 raise
 
-    def create(self, owner, purpose, person_id, name, key, selection=None, model_key=None):
+    def create(self, owner, purpose, person_id, name, key, selection=None, model_key=None, *, j3_candidate=False):
         if purpose not in ('ENROLLMENT','IDENTIFICATION','COFFEE','MAINTENANCE'):
             raise ValueError('Chức năng xác minh 1:1 đã bỏ')
         with self.lock, self.sessions() as db:
             existing=db.scalar(select(Measurement).where(Measurement.owner_id==owner.id,Measurement.idempotency_key==key))
             if existing:
-                if existing.purpose!=purpose or existing.person_id!=person_id or existing.config.get('requested_model')!=model_key:
+                if existing.purpose!=purpose or existing.person_id!=person_id or existing.config.get('requested_model')!=model_key or bool(existing.config.get('j3_candidate'))!=j3_candidate:
                     raise ValueError('Idempotency key đã dùng cho yêu cầu khác')
                 return existing
             if purpose=='ENROLLMENT':
@@ -91,6 +91,10 @@ class StationService:
                 self.open()
             if self.state!='READY' or self.active_id or self.closing:
                 raise ValueError('Trạm chưa sẵn sàng hoặc đang bận')
+            if j3_candidate and (purpose!='ENROLLMENT' or self.settings.mode!='hardware'):
+                raise ValueError('Ứng viên J3 cần lượt đăng ký phần cứng')
+            if selection and selection.get('model_key')=='j3' and selection['device_session']!=self.j3_session():
+                raise ValueError('Cần duyệt bộ chuẩn J3 cho phiên thu hiện tại')
             day=datetime.now(timezone(timedelta(hours=7))).strftime('%Y-%m-%d')
             counter=db.get(Setting,'counter:'+day)
             count=int(counter.value)+1 if counter else 1
@@ -101,7 +105,7 @@ class StationService:
                 session_id=self.gateway.session.engine.recorder.session_id,
                 config={**self.config,'collection_protocol_version':collection_protocol(self.config),'mode':self.settings.mode,
                         'simulation_speed':self.settings.simulation_speed,'user_workflow_version':'simple_user.v1',
-                        'model_selection':selection,'requested_model':model_key})
+                        'model_selection':selection,'requested_model':model_key,**({'j3_candidate':True} if j3_candidate else {})})
             db.add(m)
             try: db.commit()
             except IntegrityError:
@@ -260,7 +264,7 @@ class StationService:
             status=meta['status']
             existing=db.scalar(select(OdorSample).where(OdorSample.measurement_id==m.id))
             if not existing:
-                ref=m.purpose=='ENROLLMENT' and status=='COMPLETE' and not m.cancel_requested
+                ref=m.purpose=='ENROLLMENT' and status=='COMPLETE' and not m.cancel_requested and not m.config.get('j3_candidate')
                 person=db.get(Person,m.person_id) if ref else None
                 ref=bool(ref and person and person.consent and person.status=='ACTIVE')
                 invalid_reference=None
@@ -314,7 +318,13 @@ class StationService:
             db.commit()
         for m in pending:self._recover_one(m.id,'Backend interrupted; no automatic resume')
 
-    def snapshot(self,admin=False,history_seconds=120):
+    def j3_session(self):
+        session=self.gateway.session
+        if self.settings.mode=='hardware' and self.state=='READY' and session and not session.finished.is_set():
+            return session.engine.recorder.session_id
+        return None
+
+    def snapshot(self,admin=False,history_seconds=60):
         s=self.gateway.snapshot()
         result={'mode':{'simulation':'SIMULATED','emulation':'EMULATED','hardware':'HARDWARE'}[self.settings.mode],
             'synthetic':self.settings.mode!='hardware','station_status':self.state,'phase':s.get('phase') if s else None,

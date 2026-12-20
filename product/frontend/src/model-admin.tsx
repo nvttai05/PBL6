@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { J3Admin } from './j3-admin'
 import { api } from './api'
 import { Feedback, useResource } from './workflows'
 
@@ -36,7 +37,7 @@ export function ModelAdmin() {
     {data && <>
       <section className="panel"><h2>Nhận diện danh tính</h2>
         <label>Phương pháp mặc định<select value={value} disabled={busy} onChange={e=>setSelected(e.target.value)}>
-          {data.models.filter(model=>model.task==='IDENTIFICATION').map(model=>
+          {data.models.filter(model=>model.task==='IDENTIFICATION' && model.key!=='j3').map(model=>
             <option value={model.key} key={model.key} disabled={model.status!=='READY'}>
               {model.label}{model.status==='READY' ? '' : ' · Chưa sẵn sàng'}
             </option>)}
@@ -46,6 +47,7 @@ export function ModelAdmin() {
       <section className="panel"><h2>Phát hiện cà phê</h2>
         <p>V6A · {data.models.some(model=>model.key==='v6a' && model.status==='READY') ? 'Sẵn sàng' : 'Chưa sẵn sàng'}</p>
       </section>
+      <J3Admin />
     </>}
   </>
 }

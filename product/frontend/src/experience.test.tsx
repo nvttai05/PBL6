@@ -52,7 +52,7 @@ describe('AI / IoT redesign keeps system state honest', () => {
     }
     expect(screen.queryByRole('link', { name: /Xác minh danh tính/ })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Phát hiện cà phê/ })).toHaveAttribute('href', '/app/coffee')
-    expect(screen.getByRole('img', { name: /Biểu đồ chung 5 cảm biến/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Biểu đồ tgs2602|Biểu đồ TGS2602/ })).toBeInTheDocument()
     expect(screen.queryByText('AI INFERENCE')).not.toBeInTheDocument()
   })
   it('shows odor and environmental signals in separate views', async () => {
